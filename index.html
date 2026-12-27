@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>توزيع لجان الامتحانات - نسخة أوفلاين</title>
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:#eef2f5; --surface:#fff; --surface-alt:#f4f7fa; --text:#1f2937; --dim:#5b6b7c;
+    --border:#d7e0e8; --accent:#1b3a5c; --accent-soft:#e3ecf5; --on-accent:#fff;
+    --gold:#96690a; --gold-soft:#faf0d7; --danger:#b91c1c; --danger-soft:#fdecec;
+    --success:#15803d; --success-soft:#e6f4ea; --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0d141c; --surface:#16212d; --surface-alt:#1c2a39; --text:#e8eef4; --dim:#9db0c2;
+      --border:#2b3d4f; --accent:#7fb0dd; --accent-soft:#1e344c; --on-accent:#0d1b2a;
+      --gold:#e0b34c; --gold-soft:#3a2f14; --danger:#f87171; --danger-soft:#3d1a1a;
+      --success:#4ade80; --success-soft:#14301f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","IBM Plex Sans Arabic",Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,select,summary,input:not([type=checkbox],[type=radio]){min-height:2.5rem}
+  button{font:inherit;cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  input,select,textarea{font:inherit;color:var(--text)}
+  h1,h2,h3{margin:0;line-height:1.35}
+  p{margin:0}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 12px 40px}
+  .topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--border);
+    padding-top:env(safe-area-inset-top,0px)}
+  .tabs{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px 10px}
+  .tab{border:0;background:transparent;color:var(--dim);font-weight:700;border-radius:10px;padding:8px 14px;font-size:15px}
+  .tab[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:14px}
+  .card h2{font-size:19px;margin-bottom:6px}
+  .card h3{font-size:16px}
+  .muted{color:var(--dim);font-size:14px;line-height:1.7}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .grow{flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    padding:8px 14px;font-weight:700;font-size:15px;text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.gold{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+  .btn.danger{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+  .btn.big{padding:12px 22px;font-size:17px}
+  .btn.small{padding:5px 10px;font-size:13px;min-height:2.25rem}
+  .btn.icon{padding:7px 9px;min-height:2.5rem;min-width:2.5rem}
+  .btn.locked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+  .chip.accent{background:var(--accent-soft);color:var(--accent)}
+  .chip.gold{background:var(--gold-soft);color:var(--gold)}
+  .chip.danger{background:var(--danger-soft);color:var(--danger)}
+  .chip.success{background:var(--success-soft);color:var(--success)}
+  .chip.dim{background:var(--surface-alt);color:var(--dim)}
+  .notice{display:flex;gap:8px;align-items:flex-start;border-radius:var(--radius);padding:13px 15px;
+    margin-top:14px;font-weight:600;line-height:1.7;border:1px solid}
+  .notice.success{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+  .notice.error{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+  .notice.info{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+  .notice button{background:none;border:0;color:inherit;font-size:18px;line-height:1;padding:2px 6px;min-height:2rem}
+  label.f{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+  .inp{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:10px;
+    padding:8px 11px;font-size:16px;outline:none}
+  .inp:focus{border-color:var(--accent)}
+  select.inp{width:auto;max-width:100%}
+  select.inp.full{width:100%}
+  select.exception{border-color:var(--gold);background:var(--gold-soft);font-weight:700}
+  select.empty{border-style:dashed;color:var(--dim)}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .check{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;padding:6px 2px;min-height:2.5rem}
+  .check input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
+  .checks{display:flex;flex-wrap:wrap;gap:4px 16px}
+  .steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .step{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--surface-alt);
+    border:0;border-radius:12px;padding:11px 13px;color:var(--text)}
+  .step .n{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;background:var(--accent-soft);color:var(--accent)}
+  .step.done .n{background:var(--success-soft);color:var(--success)}
+  .bar{height:10px;border-radius:99px;background:var(--surface-alt);overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .bar>i.full{background:var(--success)}
+  .alertbox{border-radius:var(--radius);padding:14px 16px;margin-top:14px;border:1px solid;line-height:1.75}
+  .alertbox.gold{background:var(--gold-soft);border-color:var(--gold)}
+  .alertbox.gold h3{color:var(--gold)}
+  .alertbox.danger{background:var(--danger-soft);border-color:var(--danger)}
+  .alertbox.danger h3{color:var(--danger)}
+  .alertbox ul{margin:8px 0 0;padding-inline-start:20px;font-size:14px}
+  .dayhead{background:var(--accent-soft);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-top:18px}
+  .dayhead h2{color:var(--accent);font-size:20px}
+  .floorblock{border-top:1px solid var(--border);padding:12px 0 4px;margin-top:12px}
+  .floorblock:first-of-type{border-top:0;margin-top:4px}
+  .slotrow{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:start;padding:7px 0}
+  @media(max-width:560px){.slotrow{grid-template-columns:1fr;gap:4px}}
+  .slotlabel{font-weight:700;padding-top:9px}
+  .slotctl{display:flex;gap:6px;align-items:flex-start}
+  .slotctl select{flex:1;min-width:0}
+  .exc{color:var(--gold);font-size:13px;font-weight:700;margin-top:4px;line-height:1.6}
+  .person,.periodrow,.floorrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    background:var(--surface-alt);border-radius:12px;padding:10px 12px;margin-top:8px}
+  .emptybox{border:1.5px dashed var(--border);border-radius:var(--radius);background:var(--surface);
+    padding:26px 18px;text-align:center;color:var(--dim);margin-top:14px;line-height:1.8}
+  .hero{margin-top:14px;background:var(--accent);color:var(--on-accent);border-radius:18px;padding:20px}
+  .hero h1{font-size:23px}
+  .hero p{line-height:1.85;margin-top:6px;font-size:15px;opacity:.95}
+  .hero .btn{background:var(--on-accent);color:var(--accent);border-color:transparent}
+  .hero .btn.ghosty{background:transparent;color:var(--on-accent);border-color:var(--on-accent)}
+  .saved{font-size:13px;font-weight:700;opacity:.9}
+  textarea.inp{min-height:110px;resize:vertical;line-height:1.7}
+  .print-area{background:#fff;color:#111;border-radius:8px;padding:22px;margin-top:14px;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+  .print-area table{border-collapse:collapse;width:100%;margin-top:6px}
+  .print-area th,.print-area td{border:1px solid #555;padding:5px 7px;text-align:right;background:#fff;color:#000;vertical-align:middle}
+  .print-area th{background:#eee;font-weight:800}
+  .print-area .compact th,.print-area .compact td{padding:3px 5px;font-size:11px;line-height:1.45}
+  .print-area .normal th,.print-area .normal td{font-size:13px}
+  .print-head{border-bottom:2px solid #222;padding-bottom:8px;text-align:center}
+  .print-day{margin-top:16px}
+  .print-period{margin-top:10px;break-inside:avoid}
+  .print-foot{margin-top:26px;display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+  details.editbox summary{cursor:pointer;font-weight:800;font-size:16px;min-height:2.5rem;display:flex;align-items:center;gap:8px}
+  .noteinp{font-size:14px;background:var(--surface-alt)}
+  .manual-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .manual-row .inp{flex:1;min-width:170px}
+  .manual-tag{color:var(--dim);font-size:13px;font-weight:700;margin-top:4px}
+  @media print{
+    .no-print{display:none!important}
+    body{background:#fff!important;padding:0}
+    .wrap{max-width:none;padding:0}
+    .print-area{box-shadow:none;border-radius:0;margin:0;padding:0}
+  }
+</style>
+<style id="page-style">@page{size:A4 landscape;margin:9mm}</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden />
+<script id="app-script">
+"use strict";
+/* توزيع لجان الامتحانات — نسخة أوفلاين كاملة في ملف واحد.
+   لا موارد خارجية إطلاقًا. البيانات تُحفظ في متصفح هذا الجهاز،
+   ويمكن تصديرها/استيرادها كنسخة احتياطية JSON لنقلها بين الأجهزة. */
+var LS_KEY = "exam-committees-offline-v1";
+var ROLE_LABEL = { observer: "ملاحظ", supervisor: "مراقب دور", security: "فرد أمن" };
+
+function defaultState() {
+  return {
+    version: 1,
+    settings: { schoolName: "", termName: "", chiefName: "", outputNote: "", observersPerCommittee: 2, supervisorsPerFloor: 1, allowExceptions: true },
+    floors: [], committees: [], people: [], periods: [], assignments: [], daySecurity: [],
+    dayNotes: {}, committeeNotes: {},
+    nextId: { floor: 1, committee: 1, person: 1, period: 1, assignment: 1 }
+  };
+}
+function normalizeState(raw) {
+  var s = defaultState();
+  if (!raw || typeof raw !== "object") return s;
+  if (raw.settings) {
+    s.settings.schoolName = String(raw.settings.schoolName || "");
+    s.settings.termName = String(raw.settings.termName || "");
+    s.settings.chiefName = String(raw.settings.chiefName || "");
+    s.settings.outputNote = String(raw.settings.outputNote || "");
+    s.settings.observersPerCommittee = Math.min(4, Math.max(1, parseInt(raw.settings.observersPerCommittee, 10) || 2));
+    s.settings.supervisorsPerFloor = Math.min(3, Math.max(1, parseInt(raw.settings.supervisorsPerFloor, 10) || 1));
+    s.settings.allowExceptions = raw.settings.allowExceptions !== false;
+  }
+  ["floors","committees","people","periods","assignments","daySecurity"].forEach(function(k){
+    if (Array.isArray(raw[k])) s[k] = raw[k];
+  });
+  if (raw.dayNotes && typeof raw.dayNotes === "object" && !Array.isArray(raw.dayNotes)) s.dayNotes = raw.dayNotes;
+  if (raw.committeeNotes && typeof raw.committeeNotes === "object" && !Array.isArray(raw.committeeNotes)) s.committeeNotes = raw.committeeNotes;
+  s.periods.forEach(function(per){ if (typeof per.note !== "string") per.note = ""; });
+  s.assignments.forEach(function(a){ if (typeof a.manualName !== "string" || !a.manualName) a.manualName = null; });
+  function maxId(list){ return list.reduce(function(m,x){ return Math.max(m, x.id||0); }, 0) + 1; }
+  s.nextId = {
+    floor: Math.max(maxId(s.floors), (raw.nextId&&raw.nextId.floor)||1),
+    committee: Math.max(maxId(s.committees), (raw.nextId&&raw.nextId.committee)||1),
+    person: Math.max(maxId(s.people), (raw.nextId&&raw.nextId.person)||1),
+    period: Math.max(maxId(s.periods), (raw.nextId&&raw.nextId.period)||1),
+    assignment: Math.max(maxId(s.assignments), (raw.nextId&&raw.nextId.assignment)||1)
+  };
+  sortPeriods(s);
+  return s;
+}
+function sortPeriods(s){
+  s.periods.sort(function(a,b){
+    return a.date.localeCompare(b.date) ||
+      (a.startTime||"99:99").localeCompare(b.startTime||"99:99") || a.id-b.id;
+  });
+}
+var S = (function(){
+  try {
+    var saved = localStorage.getItem(LS_KEY);
+    if (saved) return normalizeState(JSON.parse(saved));
+  } catch(e) {}
+  if (window.__EMBEDDED_DATA__) {
+    var seeded = normalizeState(window.__EMBEDDED_DATA__);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(seeded)); } catch(e) {}
+    return seeded;
+  }
+  return defaultState();
+})();
+var saveOk = true;
+function save(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); saveOk = true; }
+  catch(e){ saveOk = false; }
+}
+var ui = {
+  tab: "distribution", notice: null, printMode: false,
+  orientation: "landscape", compact: true, keepLocked: true,
+  confirmClear: false, confirmClearAll: false, confirmClearSchedule: false, confirmDemo: false,
+  editingPersonId: null, personSearch: "", filterRole: "all", confirmDeletePersonId: null,
+  editingPeriodId: null, confirmDeletePeriodId: null,
+  manualSecurityDate: null, manualSecurityName: "",
+  manualSlotKey: null, manualSlotName: ""
+};
+function esc(v){
+  return String(v==null?"":v).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function normalizeArabic(v){
+  return String(v||"").trim()
+    .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
+    .replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/\s+/g," ").toLowerCase();
+}
+function formatDate(date){
+  var p = new Date(date + "T00:00:00");
+  if (isNaN(p.getTime())) return date;
+  try {
+    return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(p);
+  } catch(e){ return date; }
+}
+function personById(id){ return S.people.find(function(p){return p.id===id;}); }
+function floorById(id){ return S.floors.find(function(f){return f.id===id;}); }
+function committeeById(id){ return S.committees.find(function(c){return c.id===id;}); }
+function activeCommittees(period){
+  if (!period.committeeIds || period.committeeIds.length===0) return S.committees;
+  var wanted = {}; period.committeeIds.forEach(function(id){wanted[id]=true;});
+  return S.committees.filter(function(c){return wanted[c.id];});
+}
+function slotsForPeriod(period){
+  var committees = activeCommittees(period), slots = [], seen = {};
+  committees.forEach(function(c){
+    if (seen[c.floorId]) return; seen[c.floorId]=true;
+    var floor = floorById(c.floorId);
+    for (var s=1;s<=S.settings.supervisorsPerFloor;s++){
+      slots.push({kind:"supervisor",committeeId:null,floorId:c.floorId,slot:s,
+        label:"مراقب "+(floor?floor.name:"الدور")+(S.settings.supervisorsPerFloor>1?" ("+s+")":"")});
+    }
+  });
+  committees.forEach(function(c){
+    for (var s=1;s<=S.settings.observersPerCommittee;s++){
+      slots.push({kind:"observer",committeeId:c.id,floorId:c.floorId,slot:s,
+        label:"ملاحظ "+s+" — "+c.name});
+    }
+  });
+  return slots;
+}
+function assignmentFor(periodId, slot){
+  return S.assignments.find(function(a){
+    return a.periodId===periodId && a.kind===slot.kind && a.slot===slot.slot &&
+      (slot.kind==="observer" ? a.committeeId===slot.committeeId : a.floorId===slot.floorId);
+  });
+}
+/* موانع قابلة للتجاوز اضطراريًا: قرابة / مادة يدرّسها / دور آخر */
+function barrierReasons(person, period, slot){
+  var reasons = [];
+  if (person.role !== slot.kind){
+    reasons.push(person.role==="security" ? "فرد أمن وليس من فريق الملاحظة والمراقبة"
+      : slot.kind==="observer" ? "مراقب دور أُسند ملاحظًا" : "ملاحظ أُسند مراقب دور");
+  }
+  if (person.subject && person.subject.trim() &&
+      normalizeArabic(person.subject) === normalizeArabic(period.subject)){
+    reasons.push("يدرّس مادة " + period.subject + " في فترة امتحانها");
+  }
+  if (slot.kind==="observer" && slot.committeeId!==null &&
+      (person.relativeCommitteeIds||[]).indexOf(slot.committeeId) >= 0){
+    var c = committeeById(slot.committeeId);
+    reasons.push("له قريب في " + (c ? c.name : "هذه اللجنة"));
+  }
+  if (slot.kind==="supervisor" && slot.floorId!==null){
+    var rel = (person.relativeCommitteeIds||[]).map(committeeById)
+      .find(function(c){ return c && c.floorId===slot.floorId; });
+    if (rel) reasons.push("له قريب في " + rel.name + " بهذا الدور");
+  }
+  return reasons;
+}
+function barrierWeight(reasons){
+  var w=0;
+  reasons.forEach(function(r){
+    if (r.indexOf("قريب")>=0) w+=100; else if (r.indexOf("يدرّس")>=0) w+=60; else w+=30;
+  });
+  return w;
+}
+function notice(type,text){ ui.notice = {type:type,text:text}; }
+/* ===== توليد التوزيع ===== */
+function generateAssignments(periodId, keepLocked){
+  var targets = periodId===null ? S.periods.slice() : S.periods.filter(function(p){return p.id===periodId;});
+  var targetIds = {}; targets.forEach(function(p){targetIds[p.id]=true;});
+  var kept = S.assignments.filter(function(a){
+    return !targetIds[a.periodId] || (keepLocked && a.locked);
+  });
+  S.assignments = kept.slice();
+  var load = {}, history = {};
+  kept.forEach(function(a){
+    load[a.personId]=(load[a.personId]||0)+1;
+    if (a.committeeId!==null){
+      var k=a.personId+":"+a.committeeId; history[k]=(history[k]||0)+1;
+    }
+  });
+  var assigned=0, exceptions=0, missing=0, prevMap={};
+  targets.forEach(function(period){
+    var committees = activeCommittees(period);
+    var keptHere = kept.filter(function(a){return a.periodId===period.id;});
+    var busy = {}; keptHere.forEach(function(a){busy[a.personId]=true;});
+    var filled = {};
+    keptHere.forEach(function(a){
+      filled[a.kind+":"+(a.kind==="observer"?a.committeeId:"")+":"+(a.kind==="supervisor"?a.floorId:"")+":"+a.slot]=true;
+    });
+    var open = slotsForPeriod(period).filter(function(slot){
+      return !filled[slot.kind+":"+(slot.kind==="observer"?slot.committeeId:"")+":"+(slot.kind==="supervisor"?slot.floorId:"")+":"+slot.slot];
+    });
+    var thisMap = {};
+    keptHere.forEach(function(a){ thisMap[a.personId]={committeeId:a.committeeId,floorId:a.floorId}; });
+    function score(person, slot){
+      var v=(load[person.id]||0)*10, prev=prevMap[person.id];
+      if (prev){
+        v+=1;
+        if (slot.committeeId!==null && prev.committeeId===slot.committeeId) v+=6;
+        if (slot.kind==="supervisor" && prev.floorId===slot.floorId) v+=6;
+      }
+      if (slot.committeeId!==null) v+=(history[person.id+":"+slot.committeeId]||0)*2;
+      v+=(((person.id*31+period.id*17)%100)/100)*0.9;
+      return v;
+    }
+    function candidates(slot, allowBarrier){
+      return S.people
+        .filter(function(p){ return p.role!=="security" && p.active && !busy[p.id]; })
+        .map(function(p){ return {person:p, barriers:barrierReasons(p,period,slot)}; })
+        .filter(function(c){ return allowBarrier ? c.barriers.length>0 : c.barriers.length===0; })
+        .sort(function(a,b){
+          return barrierWeight(a.barriers)-barrierWeight(b.barriers) ||
+            score(a.person,slot)-score(b.person,slot) ||
+            a.person.name.localeCompare(b.person.name,"ar");
+        });
+    }
+    function tryAssign(slot, allowBarrier){
+      var list = candidates(slot, allowBarrier);
+      if (!list.length) return false;
+      var chosen = list[0];
+      var reason = chosen.barriers.length ? chosen.barriers.join("؛ ") : null;
+      S.assignments.push({
+        id:S.nextId.assignment++, periodId:period.id, kind:slot.kind,
+        committeeId: slot.kind==="observer"?slot.committeeId:null,
+        floorId: slot.kind==="supervisor"?slot.floorId:null,
+        slot:slot.slot, personId:chosen.person.id, manualName:null, locked:false, exceptionReason:reason
+      });
+      busy[chosen.person.id]=true;
+      load[chosen.person.id]=(load[chosen.person.id]||0)+1;
+      if (slot.kind==="observer" && slot.committeeId!==null){
+        var k=chosen.person.id+":"+slot.committeeId; history[k]=(history[k]||0)+1;
+      }
+      thisMap[chosen.person.id]={
+        committeeId: slot.kind==="observer"?slot.committeeId:null, floorId:slot.floorId };
+      assigned++; if (reason) exceptions++;
+      return true;
+    }
+    /* المرحلة الأولى: التزام كامل، والخانات الأكثر تقييدًا أولًا */
+    var ordered = open.slice().sort(function(a,b){
+      return candidates(a,false).length - candidates(b,false).length;
+    });
+    var unfilled = [];
+    ordered.forEach(function(slot){ if (!tryAssign(slot,false)) unfilled.push(slot); });
+    /* المرحلة الثانية: استثناء اضطراري مميز بدل ترك المكان فارغًا */
+    unfilled.forEach(function(slot){
+      if (!S.settings.allowExceptions || !tryAssign(slot,true)) missing++;
+    });
+    prevMap = thisMap;
+  });
+  save();
+  return {assigned:assigned, exceptions:exceptions, missing:missing, periods:targets.length};
+}
+function autoAssignSecurity(){
+  var people = S.people.filter(function(p){return p.role==="security"&&p.active;});
+  var days = uniqueDays();
+  if (!people.length){ notice("error","لا يوجد أفراد أمن متاحون — أضفهم أولًا من تبويب الأشخاص."); return; }
+  var assigned=0, cursor=0;
+  days.forEach(function(date){
+    var cur = S.daySecurity.find(function(d){return d.date===date;});
+    if (cur && cur.name) return;
+    var person = people[cursor % people.length]; cursor++;
+    setDaySecurity(date, person.id, person.name, true);
+    assigned++;
+  });
+  save();
+  notice("success", assigned>0 ? "تم تعيين فرد أمن لـ "+assigned+" يوم بالتناوب."
+    : "كل أيام الامتحانات معيّن لها فرد أمن أصلًا.");
+}
+function setDaySecurity(date, personId, name, silent){
+  S.daySecurity = S.daySecurity.filter(function(d){return d.date!==date;});
+  if (personId!==null || (name && name.trim())){
+    S.daySecurity.push({date:date, personId:personId, name:(name||"").trim()});
+  }
+  if (!silent) save();
+}
+function uniqueDays(){
+  var seen={}, days=[];
+  S.periods.forEach(function(p){ if(!seen[p.date]){seen[p.date]=true;days.push(p.date);} });
+  return days.sort();
+}
+function emptySlotReason(period, slot){
+  var pool = S.people.filter(function(p){return p.role===slot.kind;});
+  var active = pool.filter(function(p){return p.active;});
+  var busy = {};
+  S.assignments.filter(function(a){return a.periodId===period.id;})
+    .forEach(function(a){busy[a.personId]=true;});
+  var subj=0, rel=0, busyCount=0;
+  active.forEach(function(p){
+    var r = barrierReasons(p,period,slot);
+    if (r.some(function(x){return x.indexOf("يدرّس")>=0;})) subj++;
+    if (r.some(function(x){return x.indexOf("قريب")>=0;})) rel++;
+    if (busy[p.id]) busyCount++;
+  });
+  var parts=[];
+  if (!pool.length) parts.push("لا يوجد "+ROLE_LABEL[slot.kind]+"ون مدخلون أصلًا");
+  if (subj) parts.push(subj+" مستبعدون لأنهم يدرّسون مادة "+period.subject);
+  if (rel) parts.push(rel+" لهم قريب يمنعهم هنا");
+  if (busyCount) parts.push(busyCount+" مسندون أصلًا في هذه الفترة");
+  if (!S.settings.allowExceptions) parts.push("الاستثناء الاضطراري موقوف من الإعدادات");
+  return parts.length ? parts.join("، ") : "العدد المتاح لا يكفي";
+}
+function exceptionList(){
+  var out=[];
+  S.assignments.forEach(function(a){
+    var period = S.periods.find(function(p){return p.id===a.periodId;});
+    var person = personById(a.personId);
+    if (!period || !person) return;
+    var slot = slotsForPeriod(period).find(function(s){
+      return s.kind===a.kind && s.slot===a.slot &&
+        (s.kind==="observer" ? s.committeeId===a.committeeId : s.floorId===a.floorId);
+    });
+    if (!slot) return;
+    var live = barrierReasons(person,period,slot);
+    var reason = a.exceptionReason || (live.length ? live.join("؛ ") : null);
+    if (reason) out.push({assignment:a,period:period,slot:slot,person:person,reason:reason});
+  });
+  return out;
+}
+function committeeNote(periodId, committeeId){
+  return S.committeeNotes[periodId+":"+committeeId] || "";
+}
+function dayNote(date){ return S.dayNotes[date] || ""; }
+function setManualSlot(periodId, kind, slotNum, committeeId, floorId, name){
+  var existing = S.assignments.find(function(a){
+    return a.periodId===periodId && a.kind===kind && a.slot===slotNum &&
+      (kind==="observer" ? a.committeeId===committeeId : a.floorId===floorId);
+  });
+  if (existing){
+    existing.personId = null; existing.manualName = name;
+    existing.locked = true; existing.exceptionReason = null;
+  } else {
+    S.assignments.push({id:S.nextId.assignment++, periodId:periodId, kind:kind,
+      committeeId: kind==="observer"?committeeId:null,
+      floorId: kind==="supervisor"?floorId:null,
+      slot:slotNum, personId:null, manualName:name, locked:true, exceptionReason:null});
+  }
+  save();
+}
+function slotPersonLabel(period, slot){
+  var a = assignmentFor(period.id, slot);
+  if (!a) return "— فارغ —";
+  if (a.manualName) return a.manualName;
+  var p = personById(a.personId);
+  var name = p ? p.name : "—";
+  var live = p ? barrierReasons(p,period,slot) : [];
+  var reason = a.exceptionReason || (live.length ? live.join("؛ ") : null);
+  return reason ? name+" ⚠" : name;
+}
+/* ===== تنزيل / تصدير / استيراد ===== */
+function downloadBlob(content, filename, type){
+  var blob = new Blob([content], {type:type});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+function downloadOfflineFile(){
+  var clone = document.documentElement.cloneNode(true);
+  var app = clone.querySelector("#app"); if (app) app.innerHTML="";
+  var embedded = JSON.stringify(S).replace(/</g,"\\u003c");
+  var script = document.createElement("script");
+  script.textContent = "window.__EMBEDDED_DATA__ = " + embedded + ";";
+  var main = clone.querySelector("#app-script");
+  if (main) clone.querySelector("body").insertBefore(script, main);
+  else clone.querySelector("body").appendChild(script);
+  downloadBlob("<!doctype html>\n" + clone.outerHTML,
+    "توزيع-لجان-الامتحانات-أوفلاين.html", "text/html;charset=utf-8");
+  notice("success","تم تنزيل ملف الأداة. انقله لأي كمبيوتر (فلاشة أو غيرها) وافتحه بالمتصفح — سيعمل دون إنترنت، وبياناتك الحالية مضمّنة فيه.");
+}
+function exportBackup(){
+  downloadBlob(JSON.stringify({app:"exam-committees-offline",exportedAt:new Date().toISOString(),data:S},null,2),
+    "نسخة-احتياطية-توزيع-اللجان.json","application/json;charset=utf-8");
+  notice("success","تم تنزيل النسخة الاحتياطية. استوردها من أي نسخة أخرى للأداة لاستعادة بياناتك.");
+}
+function importBackup(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var parsed = JSON.parse(String(reader.result||""));
+      var data = parsed && parsed.data ? parsed.data : parsed;
+      if (!data || !Array.isArray(data.people) || !Array.isArray(data.periods)) throw new Error("bad");
+      S = normalizeState(data); save();
+      ui.editingPersonId=null; ui.editingPeriodId=null;
+      notice("success","تم استيراد البيانات بنجاح: "+S.people.length+" شخص، "+S.committees.length+" لجنة، "+S.periods.length+" فترة.");
+    } catch(e){
+      notice("error","تعذر قراءة الملف — تأكد أنه نسخة احتياطية مصدّرة من هذه الأداة.");
+    }
+    render();
+  };
+  reader.readAsText(file);
+}
+function buildTextExport(){
+  var lines=[];
+  if (S.settings.schoolName) lines.push(S.settings.schoolName);
+  lines.push("توزيع لجان الامتحانات"+(S.settings.termName?" — "+S.settings.termName:""));
+  if (S.settings.chiefName) lines.push("المراقب الأول: "+S.settings.chiefName);
+  if (S.settings.outputNote) lines.push(S.settings.outputNote);
+  uniqueDays().forEach(function(day){
+    var sec = S.daySecurity.find(function(d){return d.date===day;});
+    lines.push("", formatDate(day)+" — فرد أمن اليوم: "+(sec&&sec.name?sec.name:"— لم يُعيّن —"));
+    if (dayNote(day)) lines.push("ملاحظة اليوم: "+dayNote(day));
+    S.periods.filter(function(p){return p.date===day;}).forEach(function(period){
+      lines.push(period.periodLabel+": "+period.subject+(period.grade?" — "+period.grade:"")+
+        (period.startTime?" ("+period.startTime+(period.endTime?" ← "+period.endTime:"")+")":""));
+      if (period.note) lines.push("  ملاحظة الفترة: "+period.note);
+      var committees = activeCommittees(period), seen={};
+      committees.forEach(function(c){
+        if (!seen[c.floorId]){
+          seen[c.floorId]=true;
+          var floor=floorById(c.floorId), sups=[];
+          for (var s=1;s<=S.settings.supervisorsPerFloor;s++)
+            sups.push(slotPersonLabel(period,{kind:"supervisor",committeeId:null,floorId:c.floorId,slot:s}));
+          lines.push("  مراقب "+(floor?floor.name:"الدور")+": "+sups.join("، "));
+        }
+        var obs=[];
+        for (var i=1;i<=S.settings.observersPerCommittee;i++)
+          obs.push(slotPersonLabel(period,{kind:"observer",committeeId:c.id,floorId:c.floorId,slot:i}));
+        lines.push("  "+c.name+": "+obs.join("، ")+(committeeNote(period.id,c.id)?" — ملاحظة: "+committeeNote(period.id,c.id):""));
+      });
+      var exc = exceptionList().filter(function(x){return x.period.id===period.id;});
+      if (exc.length) lines.push("  ⚠ استثناءات اضطرارية: "+
+        exc.map(function(x){return x.person.name+" ("+x.reason+")";}).join("؛ "));
+    });
+  });
+  return lines.join("\n");
+}
+function buildCsv(){
+  function q(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
+  var head=["التاريخ","اليوم","الفترة","المادة","الصف","من","إلى","الدور","مراقب الدور","اللجنة"];
+  for (var i=1;i<=S.settings.observersPerCommittee;i++) head.push("ملاحظ "+i);
+  head.push("فرد أمن اليوم","ملاحظة اللجنة","ملاحظة الفترة","ملاحظة اليوم");
+  var rows=[head.map(q).join(",")];
+  S.periods.forEach(function(period){
+    var sec=S.daySecurity.find(function(d){return d.date===period.date;});
+    activeCommittees(period).forEach(function(c){
+      var floor=floorById(c.floorId), sups=[], obs=[];
+      for (var s=1;s<=S.settings.supervisorsPerFloor;s++)
+        sups.push(slotPersonLabel(period,{kind:"supervisor",committeeId:null,floorId:c.floorId,slot:s}));
+      for (var j=1;j<=S.settings.observersPerCommittee;j++)
+        obs.push(slotPersonLabel(period,{kind:"observer",committeeId:c.id,floorId:c.floorId,slot:j}));
+      rows.push([period.date,formatDate(period.date),period.periodLabel,period.subject,period.grade,
+        period.startTime,period.endTime,floor?floor.name:"",sups.join("، "),c.name]
+        .concat(obs).concat([sec?sec.name:"",committeeNote(period.id,c.id),period.note||"",dayNote(period.date)]).map(q).join(","));
+    });
+  });
+  return "﻿"+rows.join("\r\n");
+}
+
+/* ===== تصدير DOCX (Word) دون أي مكتبة خارجية — يعمل أوفلاين =====
+   نبني ملف OOXML (ZIP بطريقة التخزين) يدويًا: جداول عربية RTL،
+   A4 بالاتجاه المختار في معاينة الطباعة، مع كل الملاحظات والاستثناءات. */
+function xmlEsc(v){
+  return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function docxRun(text, o){
+  o = o || {};
+  var size = o.size || 22;
+  return '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Traditional Arabic"/>'+
+    (o.bold ? '<w:b/><w:bCs/>' : "")+
+    '<w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/><w:rtl/></w:rPr>'+
+    '<w:t xml:space="preserve">'+xmlEsc(text)+'</w:t></w:r>';
+}
+function docxPara(text, o){
+  o = o || {};
+  return '<w:p><w:pPr><w:bidi/>'+(o.keepNext ? '<w:keepNext/>' : "")+
+    '<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after==null?80:o.after)+'" w:line="300" w:lineRule="auto"/>'+
+    '<w:jc w:val="'+(o.align||"right")+'"/></w:pPr>'+docxRun(text,o)+'</w:p>';
+}
+function docxParas(text, o){
+  return String(text||"").split(/\r?\n/).filter(function(l){return l.trim();})
+    .map(function(l){ return docxPara(l,o); }).join("");
+}
+function docxCell(text, o){
+  o = o || {};
+  return '<w:tc><w:tcPr><w:tcW w:w="'+o.width+'" w:type="dxa"/>'+
+    (o.vMerge ? '<w:vMerge w:val="'+o.vMerge+'"/>' : "")+
+    '<w:vAlign w:val="center"/>'+
+    (o.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="'+o.shade+'"/>' : "")+
+    '</w:tcPr>'+docxPara(text,{bold:o.bold,size:o.size||20,align:o.align||"right",after:20})+'</w:tc>';
+}
+function docxPeriodTable(period, totalWidth){
+  var committees = activeCommittees(period);
+  /* تجميع اللجان حسب الدور حتى يصح دمج خلايا الدور والمراقب رأسيًا */
+  var floorOrder = [], ordered = [];
+  committees.forEach(function(c){ if (floorOrder.indexOf(c.floorId)<0) floorOrder.push(c.floorId); });
+  floorOrder.forEach(function(fid){
+    committees.forEach(function(c){ if (c.floorId===fid) ordered.push(c); });
+  });
+  var obsCount = S.settings.observersPerCommittee;
+  var floorW = Math.round(totalWidth*0.11), supW = Math.round(totalWidth*0.17),
+      comW = Math.round(totalWidth*0.13), noteW = Math.round(totalWidth*0.17);
+  var obsW = Math.floor((totalWidth-floorW-supW-comW-noteW)/obsCount);
+  noteW += totalWidth - (floorW+supW+comW+obsW*obsCount+noteW);
+  var widths = [floorW,supW,comW], i;
+  for (i=0;i<obsCount;i++) widths.push(obsW);
+  widths.push(noteW);
+  var head = ["الدور","مراقب الدور","اللجنة"];
+  for (i=1;i<=obsCount;i++) head.push("ملاحظ "+i);
+  head.push("ملاحظات");
+  var borders = ["top","left","bottom","right","insideH","insideV"].map(function(b){
+    return '<w:'+b+' w:val="single" w:sz="6" w:space="0" w:color="555555"/>';
+  }).join("");
+  var xml = '<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="'+totalWidth+'" w:type="dxa"/>'+
+    '<w:tblBorders>'+borders+'</w:tblBorders>'+
+    '<w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/>'+
+    '<w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>'+
+    '<w:tblGrid>'+widths.map(function(w){return '<w:gridCol w:w="'+w+'"/>';}).join("")+'</w:tblGrid>';
+  xml += '<w:tr><w:trPr><w:tblHeader/></w:trPr>'+head.map(function(h,idx){
+    return docxCell(h,{width:widths[idx],bold:true,shade:"E3ECF5",align:"center"});
+  }).join("")+'</w:tr>';
+  var seen = {};
+  ordered.forEach(function(c){
+    var floorCommittees = ordered.filter(function(x){return x.floorId===c.floorId;});
+    var first = !seen[c.floorId]; seen[c.floorId] = true;
+    var merge = floorCommittees.length>1;
+    xml += '<w:tr>';
+    if (first){
+      var floor = floorById(c.floorId), sups = [];
+      for (var si=1;si<=S.settings.supervisorsPerFloor;si++)
+        sups.push(slotPersonLabel(period,{kind:"supervisor",committeeId:null,floorId:c.floorId,slot:si}));
+      xml += docxCell(floor?floor.name:"دور",{width:floorW,bold:true,vMerge:merge?"restart":null})+
+             docxCell(sups.join("، "),{width:supW,bold:true,vMerge:merge?"restart":null});
+    } else {
+      xml += docxCell("",{width:floorW,vMerge:"continue"})+
+             docxCell("",{width:supW,vMerge:"continue"});
+    }
+    xml += docxCell(c.name,{width:comW,bold:true});
+    for (var j=1;j<=obsCount;j++)
+      xml += docxCell(slotPersonLabel(period,{kind:"observer",committeeId:c.id,floorId:c.floorId,slot:j}),{width:obsW});
+    xml += docxCell(committeeNote(period.id,c.id),{width:noteW,size:18});
+    xml += '</w:tr>';
+  });
+  return xml+'</w:tbl>';
+}
+var CRC_TABLE = null;
+function crc32(bytes){
+  if (!CRC_TABLE){
+    CRC_TABLE = [];
+    for (var n=0;n<256;n++){
+      var c = n;
+      for (var k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
+      CRC_TABLE[n] = c>>>0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for (var i=0;i<bytes.length;i++) crc = CRC_TABLE[(crc^bytes[i])&0xFF] ^ (crc>>>8);
+  return (crc ^ 0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+  var now = new Date();
+  var dosTime = ((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  var dosDate = (((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  files.forEach(function(f){
+    var name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    var local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true); local.setUint16(4,20,true);
+    local.setUint16(6,0x0800,true); local.setUint16(8,0,true);
+    local.setUint16(10,dosTime,true); local.setUint16(12,dosDate,true);
+    local.setUint32(14,crc,true); local.setUint32(18,size,true); local.setUint32(22,size,true);
+    local.setUint16(26,name.length,true); local.setUint16(28,0,true);
+    chunks.push(new Uint8Array(local.buffer), name, f.data);
+    var cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true); cen.setUint16(10,0,true);
+    cen.setUint16(12,dosTime,true); cen.setUint16(14,dosDate,true);
+    cen.setUint32(16,crc,true); cen.setUint32(20,size,true); cen.setUint32(24,size,true);
+    cen.setUint16(28,name.length,true); cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer), name);
+    offset += 30 + name.length + size;
+  });
+  var centralSize = central.reduce(function(sum,c){return sum+c.length;},0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true); end.setUint32(16,offset,true);
+  var all = chunks.concat(central,[new Uint8Array(end.buffer)]);
+  var total = all.reduce(function(sum,c){return sum+c.length;},0);
+  var out = new Uint8Array(total), pos = 0;
+  all.forEach(function(c){ out.set(c,pos); pos += c.length; });
+  return out;
+}
+function buildDocxBytes(){
+  var landscape = ui.orientation !== "portrait";
+  var pageW = landscape?16838:11906, pageH = landscape?11906:16838, margin = 720;
+  var totalWidth = pageW - margin*2, body = "";
+  if (S.settings.schoolName) body += docxPara(S.settings.schoolName,{bold:true,size:28,align:"center",after:40});
+  body += docxPara("توزيع لجان الامتحانات"+(S.settings.termName?" — "+S.settings.termName:""),
+    {bold:true,size:32,align:"center",after:40});
+  if (S.settings.chiefName) body += docxPara("المراقب الأول: "+S.settings.chiefName,{size:22,align:"center",after:80});
+  if (S.settings.outputNote) body += docxParas(S.settings.outputNote,{size:22,align:"center",after:60});
+  var days = uniqueDays();
+  if (!days.length) body += docxPara("لا توجد فترات امتحان بعد.",{size:24,align:"center",before:400});
+  days.forEach(function(day){
+    var sec = S.daySecurity.find(function(d){return d.date===day;});
+    body += docxPara(formatDate(day)+" — فرد أمن اليوم: "+(sec&&sec.name?sec.name:"— لم يُعيّن —"),
+      {bold:true,size:26,before:280,after:60,keepNext:true});
+    if (dayNote(day)) body += docxPara("ملاحظة اليوم: "+dayNote(day),{size:20,after:60});
+    S.periods.filter(function(p){return p.date===day;}).forEach(function(period){
+      body += docxPara(period.periodLabel+": "+period.subject+
+        (period.grade?" — "+period.grade:"")+
+        (period.startTime?" ("+period.startTime+(period.endTime?" ← "+period.endTime:"")+")":""),
+        {bold:true,size:24,before:180,after:60,keepNext:true});
+      if (period.note) body += docxPara("ملاحظة الفترة: "+period.note,{size:20,after:60});
+      body += docxPeriodTable(period,totalWidth);
+      var exc = exceptionList().filter(function(x){return x.period.id===period.id;});
+      if (exc.length)
+        body += docxPara("⚠ استثناءات اضطرارية: "+
+          exc.map(function(x){return x.person.name+" ("+x.reason+")";}).join("؛ "),
+          {bold:true,size:18,before:60,after:60});
+    });
+  });
+  body += docxPara("المراقب الأول: "+(S.settings.chiefName||"……………………")+
+    "          التوقيع: ……………………",{bold:true,size:22,before:520});
+  var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+
+    '<w:sectPr><w:pgSz w:w="'+pageW+'" w:h="'+pageH+'" w:orient="'+(landscape?"landscape":"portrait")+'"/>'+
+    '<w:pgMar w:top="'+margin+'" w:right="'+margin+'" w:bottom="'+margin+'" w:left="'+margin+'" w:header="360" w:footer="360" w:gutter="0"/>'+
+    '<w:cols w:space="720"/><w:docGrid w:linePitch="360"/></w:sectPr></w:body></w:document>';
+  var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+
+    '<w:docDefaults><w:rPrDefault><w:rPr>'+
+    '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Traditional Arabic"/>'+
+    '<w:sz w:val="22"/><w:szCs w:val="22"/><w:rtl/>'+
+    '<w:lang w:val="ar-EG" w:bidi="ar-EG"/></w:rPr></w:rPrDefault>'+
+    '<w:pPrDefault><w:pPr><w:bidi/></w:pPr></w:pPrDefault></w:docDefaults>'+
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>'+
+    '<w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr></w:style></w:styles>';
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'+
+    '</Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'+
+    '</Relationships>';
+  var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+    '</Relationships>';
+  var enc = new TextEncoder();
+  return zipStore([
+    {name:"[Content_Types].xml", data:enc.encode(contentTypes)},
+    {name:"_rels/.rels", data:enc.encode(rels)},
+    {name:"word/document.xml", data:enc.encode(documentXml)},
+    {name:"word/styles.xml", data:enc.encode(stylesXml)},
+    {name:"word/_rels/document.xml.rels", data:enc.encode(docRels)}
+  ]);
+}
+function exportDocx(){
+  downloadBlob(buildDocxBytes(), "توزيع-لجان-الامتحانات.docx",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  notice("success","تم تنزيل ملف Word (DOCX) بالتوزيع كاملًا مع ملاحظاتك والاستثناءات — افتحه في Word وعدّل أي بيان فيه ثم اطبعه A4 "+
+    (ui.orientation==="portrait"?"رأسيًا":"أفقيًا")+".");
+}
+/* ===== مثال تجريبي ===== */
+function loadDemo(){
+  var s = defaultState();
+  s.settings = {schoolName:"مدرسة تجريبية",termName:"الفصل الدراسي الأول",chiefName:"",
+    observersPerCommittee:2,supervisorsPerFloor:1,allowExceptions:true};
+  var f1=s.nextId.floor++, f2=s.nextId.floor++;
+  s.floors=[{id:f1,name:"الدور الأول"},{id:f2,name:"الدور الثاني"}];
+  var cids=[];
+  for (var i=1;i<=4;i++){
+    var cid=s.nextId.committee++; cids.push(cid);
+    s.committees.push({id:cid,name:"لجنة "+i,floorId:i<=2?f1:f2});
+  }
+  var subjects=["الرياضيات","اللغة العربية","العلوم","اللغة الإنجليزية","الدراسات الاجتماعية",""];
+  for (var o=1;o<=11;o++){
+    s.people.push({id:s.nextId.person++,name:"ملاحظ تجريبي "+o,role:"observer",
+      subject:subjects[(o-1)%subjects.length],active:true,
+      relativeCommitteeIds:o===3?[cids[0]]:[]});
+  }
+  for (var v=1;v<=3;v++){
+    s.people.push({id:s.nextId.person++,name:"مراقب تجريبي "+v,role:"supervisor",
+      subject:v===1?"الرياضيات":"",active:true,relativeCommitteeIds:v===2?[cids[2]]:[]});
+  }
+  s.people.push({id:s.nextId.person++,name:"فرد أمن تجريبي 1",role:"security",subject:"",active:true,relativeCommitteeIds:[]});
+  s.people.push({id:s.nextId.person++,name:"فرد أمن تجريبي 2",role:"security",subject:"",active:true,relativeCommitteeIds:[]});
+  function day(offset){
+    var d=new Date(); d.setDate(d.getDate()+offset);
+    return d.toISOString().slice(0,10);
+  }
+  s.periods=[
+    {id:s.nextId.period++,date:day(1),periodLabel:"الفترة الأولى",subject:"الرياضيات",grade:"الصف الأول",startTime:"09:00",endTime:"11:00",committeeIds:[]},
+    {id:s.nextId.period++,date:day(1),periodLabel:"الفترة الثانية",subject:"اللغة العربية",grade:"الصف الأول",startTime:"12:00",endTime:"14:00",committeeIds:[]},
+    {id:s.nextId.period++,date:day(2),periodLabel:"الفترة الأولى",subject:"العلوم",grade:"الصف الأول",startTime:"09:00",endTime:"11:00",committeeIds:[]}
+  ];
+  S=normalizeState(s); save();
+  var r=generateAssignments(null,false); autoAssignSecuritySilent();
+  notice("info","تم تحميل مثال تجريبي بأسماء وهمية وتوليد توزيعه ("+r.assigned+" خانة) للتجربة فقط — امسحه من الإعدادات قبل إدخال بياناتك الحقيقية.");
+}
+function autoAssignSecuritySilent(){
+  var people=S.people.filter(function(p){return p.role==="security"&&p.active;});
+  uniqueDays().forEach(function(date,i){
+    if (people.length) setDaySecurity(date,people[i%people.length].id,people[i%people.length].name,true);
+  });
+  save();
+}
+/* ===== العرض ===== */
+var TABS=[
+  {id:"distribution",label:"التوزيع"},
+  {id:"schedule",label:"جدول الامتحانات"},
+  {id:"people",label:"الأشخاص"},
+  {id:"building",label:"الأدوار واللجان"},
+  {id:"settings",label:"الإعدادات والنسخ"}
+];
+function heroHtml(){
+  var isFile = location.protocol==="file:";
+  return '<section class="hero no-print"><h1>توزيع لجان الامتحانات — نسخة أوفلاين</h1>'+
+    '<p>'+(isFile
+      ? "أنت تعمل الآن من الملف المحلي على هذا الجهاز، دون أي اتصال بالإنترنت. بياناتك تُحفظ تلقائيًا في متصفح هذا الجهاز."
+      : "نزّل هذه الأداة كملف HTML واحد واعمل عليها على أي كمبيوتر غير متصل بالإنترنت: افتح الملف بالمتصفح فقط، دون تثبيت. بياناتك الحالية تُضمّن داخل الملف المنزّل، وتُحفظ بعد ذلك تلقائيًا في متصفح الجهاز الذي تعمل عليه.")+
+    '</p><div class="row" style="margin-top:12px">'+
+    '<button type="button" class="btn big" data-act="download-offline">⬇ تنزيل ملف الأداة (HTML واحد)</button>'+
+    '<button type="button" class="btn ghosty" data-act="export-backup">نسخة احتياطية من البيانات</button>'+
+    '<button type="button" class="btn ghosty" data-act="import-backup">استيراد نسخة احتياطية</button>'+
+    '<span class="saved">'+(saveOk?"✓ الحفظ المحلي يعمل":"⚠ المتصفح يمنع الحفظ المحلي — صدّر نسخة احتياطية بعد كل تعديل")+'</span>'+
+    '</div></section>';
+}
+function slotSelectHtml(period, slot){
+  var a = assignmentFor(period.id, slot);
+  var busy={};
+  S.assignments.filter(function(x){return x.periodId===period.id && (!a||x.id!==a.id);})
+    .forEach(function(x){busy[x.personId]=true;});
+  var candidates = S.people.filter(function(p){return p.role!=="security";})
+    .map(function(p){
+      var barriers=barrierReasons(p,period,slot);
+      var disabled=!!busy[p.id]||!p.active;
+      return {p:p,barriers:barriers,disabled:disabled,
+        why:!p.active?"غير متاح":busy[p.id]?"مسند في نفس الفترة":""};
+    })
+    .sort(function(x,y){
+      function rank(c){return c.disabled?3:c.barriers.length===0?0:c.p.role===slot.kind?1:2;}
+      return rank(x)-rank(y)||x.p.name.localeCompare(y.p.name,"ar");
+    });
+  var person = a?personById(a.personId):null;
+  var live = person?barrierReasons(person,period,slot):[];
+  var reason = a ? (a.exceptionReason||(live.length?live.join("؛ "):null)) : null;
+  var manualName=a&&a.manualName?a.manualName:"";
+  var slotKey=[period.id,slot.kind,slot.slot,slot.committeeId||"",slot.floorId||""].join(":");
+  var editingManual=ui.manualSlotKey===slotKey;
+  var opts='<option value="">— فارغ —</option>'+candidates.map(function(c){
+    var label=(c.barriers.length&&!c.disabled?"⚠ ":"")+c.p.name+
+      (c.p.role!==slot.kind?" ("+ROLE_LABEL[c.p.role]+")":"")+
+      (c.disabled?" — "+c.why:c.barriers.length?" — استثناء: "+c.barriers.join("؛ "):"");
+    return '<option value="'+c.p.id+'"'+(a&&a.personId===c.p.id?" selected":"")+
+      (c.disabled&&!(a&&a.personId===c.p.id)?" disabled":"")+'>'+esc(label)+'</option>';
+  }).join("")+
+  '<option value="manual"'+(manualName||editingManual?" selected":"")+'>'+
+    esc(manualName?"✏ اسم يدوي: "+manualName:"✏ إدخال اسم يدويًا (غير مسجل)…")+'</option>';
+  return '<div><div class="slotctl">'+
+    '<select class="inp full'+(reason?" exception":"")+(a?"":" empty")+'" aria-label="'+esc(slot.label)+'" '+
+    'data-change="slot" data-period="'+period.id+'" data-kind="'+slot.kind+'" data-slot="'+slot.slot+'" '+
+    'data-committee="'+(slot.committeeId||"")+'" data-floor="'+(slot.floorId||"")+'">'+opts+'</select>'+
+    (a?'<button type="button" class="btn icon'+(a.locked?" locked":"")+'" data-act="toggle-lock" data-id="'+a.id+'" '+
+      'title="'+(a.locked?"مثبت — لن يتغير عند إعادة التوليد":"تثبيت حتى لا يتغير عند إعادة التوليد")+'" '+
+      'aria-label="'+(a.locked?"إلغاء تثبيت ":"تثبيت ")+esc(slot.label)+'">'+(a.locked?"🔒":"🔓")+'</button>':"")+
+    (manualName&&!editingManual
+      ? '<button type="button" class="btn icon" data-act="edit-manual-slot" data-id="'+a.id+'" '+
+        'title="تعديل الاسم اليدوي" aria-label="تعديل الاسم اليدوي في '+esc(slot.label)+'">✏</button>' : "")+
+    '</div>'+
+    (editingManual
+      ? '<div class="manual-row"><input class="inp" id="manual-slot-name" maxlength="80" '+
+        'placeholder="اسم '+(slot.kind==="observer"?"الملاحظ":"المراقب")+' البديل" value="'+esc(ui.manualSlotName)+'">'+
+        '<button type="button" class="btn primary" data-act="save-manual-slot" data-period="'+period.id+'" '+
+        'data-kind="'+slot.kind+'" data-slot="'+slot.slot+'" data-committee="'+(slot.committeeId||"")+'" '+
+        'data-floor="'+(slot.floorId||"")+'">حفظ الاسم</button>'+
+        '<button type="button" class="btn" data-act="cancel-manual-slot">إلغاء</button></div>' : "")+
+    (manualName&&!editingManual
+      ? '<p class="manual-tag">✏ اسم مدخل يدويًا في الناتج ومثبت 🔒 حتى لا يضيع عند إعادة التوليد.</p>' : "")+
+    (reason?'<p class="exc">⚠ استثناء اضطراري: '+esc(reason)+
+      (a&&a.locked?" — مثبت 🔒 حتى لا يتغير عند إعادة التوليد":"")+'</p>':"")+'</div>';
+}
+function daySecurityHtml(date){
+  var cur=S.daySecurity.find(function(d){return d.date===date;});
+  var people=S.people.filter(function(p){return p.role==="security";});
+  var manual = ui.manualSecurityDate===date;
+  var value = manual?"manual":cur&&cur.personId?String(cur.personId):cur&&cur.name?"manual":"";
+  var html='<div class="row"><span style="font-weight:800">🛡 فرد أمن اليوم:</span>'+
+    '<select class="inp'+(cur&&cur.name?"":" empty")+'" aria-label="فرد أمن اليوم" data-change="security" data-date="'+date+'">'+
+    '<option value="">— لم يُعيّن —</option>'+
+    people.map(function(p){
+      return '<option value="'+p.id+'"'+(String(p.id)===value?" selected":"")+(p.active?"":" disabled")+'>'+
+        esc(p.name)+(p.active?"":" — غير متاح")+'</option>';
+    }).join("")+
+    '<option value="manual"'+(value==="manual"?" selected":"")+'>إدخال اسم يدويًا…</option></select>';
+  if (manual){
+    html+='<input class="inp" style="width:190px" id="manual-security-name" placeholder="اسم فرد الأمن" value="'+esc(ui.manualSecurityName)+'">'+
+      '<button type="button" class="btn primary" data-act="save-manual-security" data-date="'+date+'">حفظ</button>'+
+      '<button type="button" class="btn" data-act="cancel-manual-security">إلغاء</button>';
+  } else if (cur&&cur.name){
+    html+='<span class="chip accent">'+esc(cur.name)+'</span>';
+  }
+  return html+'</div>';
+}
+function resultEditHtml(){
+  var st=S.settings;
+  function field(id,label,fieldName,value,maxlength,placeholder){
+    return '<div><label class="f" for="'+id+'">'+label+'</label>'+
+      '<input class="inp" id="'+id+'" data-input="result-field" data-field="'+fieldName+'" maxlength="'+maxlength+'" '+
+      'placeholder="'+placeholder+'" value="'+esc(value||"")+'"></div>';
+  }
+  return '<section class="card"><details class="editbox"><summary>✏ تعديل بيانات الناتج وإضافة بيان</summary>'+
+    '<p class="muted" style="margin-top:6px">عدّل اسم المدرسة أو الفصل أو المراقب الأول، وأضف ملاحظة عامة تظهر في رأس الناتج بالطباعة وDOCX — وكل تعديل يُحفظ تلقائيًا أثناء الكتابة.</p>'+
+    '<p class="muted" style="margin-top:6px"><strong>تغيير ملاحظ أو مراقب:</strong> غيّره من خانته في التوزيع بالأسفل ثم ثبّته 🔒 حتى لا يتغير عند إعادة التوليد. '+
+    '<strong>وإن غاب حد أو لم يوجد بديل</strong> واضطررت لإدخال ملاحظ لجنةً لا يصح أن يدخلها (له قريب فيها أو يدرّس مادة الفترة)، اختره من نفس الخانة — ستجده معلّمًا بـ⚠ مع سبب المنع — فيُسجَّل كاستثناء اضطراري بسببه، ويُثبَّت تلقائيًا، ويظهر مميزًا في الطباعة وDOCX لمراجعتك. '+
+    'وإن كان البديل من خارج المسجلين اختر «✏ إدخال اسم يدويًا» واكتب اسمه. ولكل يوم وفترة ولجنة خانة ملاحظة خاصة بها بالأسفل.</p>'+
+    '<div class="grid g3" style="margin-top:10px">'+
+    field("r-school","اسم المدرسة (رأس الناتج)","schoolName",st.schoolName,120,"اسم المدرسة")+
+    field("r-term","الفصل الدراسي","termName",st.termName,80,"مثال: الفصل الدراسي الأول")+
+    field("r-chief","المراقب الأول","chiefName",st.chiefName,80,"اسم المراقب الأول")+
+    '</div><div style="margin-top:10px"><label class="f" for="output-note">ملاحظة عامة في رأس الناتج</label>'+
+    '<textarea class="inp noteinp" id="output-note" data-input="output-note" maxlength="500" style="min-height:64px" '+
+    'placeholder="مثال: الحضور قبل بدء اللجنة بنصف ساعة">'+esc(st.outputNote||"")+'</textarea></div>'+
+    '</details></section>';
+}
+function committeeNotesHtml(period, committees){
+  if (!committees.length) return "";
+  var count=committees.filter(function(c){return committeeNote(period.id,c.id);}).length;
+  return '<details class="editbox" style="margin-top:8px"'+(count?" open":"")+'>'+
+    '<summary>✏ ملاحظات اللجان في هذه الفترة'+(count?' <span class="chip accent">'+count+'</span>':"")+'</summary>'+
+    '<p class="muted">اكتب بيانًا بجانب أي لجنة — يظهر في عمود «ملاحظات» بالطباعة وملف DOCX، ويُحفظ تلقائيًا أثناء الكتابة.</p>'+
+    committees.map(function(c){
+      return '<div class="slotrow"><div class="slotlabel">'+esc(c.name)+'</div>'+
+        '<input class="inp noteinp" data-input="committee-note" data-period="'+period.id+'" data-committee="'+c.id+'" '+
+        'maxlength="200" aria-label="ملاحظة '+esc(c.name)+'" placeholder="ملاحظة '+esc(c.name)+' (اختياري)" '+
+        'value="'+esc(committeeNote(period.id,c.id))+'"></div>';
+    }).join("")+'</details>';
+}
+function periodCardHtml(period){
+  var committees=activeCommittees(period);
+  var slots=slotsForPeriod(period);
+  var filled=slots.filter(function(s){return assignmentFor(period.id,s);}).length;
+  var busy={};
+  S.assignments.filter(function(a){return a.periodId===period.id;}).forEach(function(a){busy[a.personId]=true;});
+  var reserve=S.people.filter(function(p){
+    return p.active&&p.role!=="security"&&!busy[p.id]&&
+      !(p.subject&&normalizeArabic(p.subject)===normalizeArabic(period.subject));
+  });
+  var seen={}, floorsHtml="";
+  committees.forEach(function(c){
+    if (seen[c.floorId]) return; seen[c.floorId]=true;
+    var floor=floorById(c.floorId);
+    var floorCommittees=committees.filter(function(x){return x.floorId===c.floorId;});
+    floorsHtml+='<div class="floorblock"><h3>'+esc(floor?floor.name:"دور")+'</h3>';
+    for (var s=1;s<=S.settings.supervisorsPerFloor;s++){
+      var supSlot={kind:"supervisor",committeeId:null,floorId:c.floorId,slot:s,
+        label:"مراقب "+(floor?floor.name:"الدور")+(S.settings.supervisorsPerFloor>1?" ("+s+")":"")};
+      floorsHtml+='<div class="slotrow"><div class="slotlabel">'+esc(supSlot.label)+'</div>'+slotSelectHtml(period,supSlot)+'</div>';
+    }
+    floorCommittees.forEach(function(com){
+      for (var i=1;i<=S.settings.observersPerCommittee;i++){
+        var slot={kind:"observer",committeeId:com.id,floorId:com.floorId,slot:i,label:"ملاحظ "+i+" — "+com.name};
+        floorsHtml+='<div class="slotrow"><div class="slotlabel">'+esc(i===1?com.name+" — ملاحظ 1":"ملاحظ "+i)+'</div>'+slotSelectHtml(period,slot)+'</div>';
+      }
+    });
+    floorsHtml+='</div>';
+  });
+  return '<section class="card"><div class="row"><div class="grow">'+
+    '<h2>'+esc(period.periodLabel)+': '+esc(period.subject)+(period.grade?' <span class="muted">— '+esc(period.grade)+'</span>':"")+'</h2>'+
+    '<p class="muted">'+(period.startTime?esc(period.startTime)+(period.endTime?" ← "+esc(period.endTime):"")+" • ":"")+
+    committees.length+' لجنة • اكتمل '+filled+' من '+slots.length+' خانة</p></div>'+
+    '<button type="button" class="btn" data-act="generate-period" data-id="'+period.id+'">توليد هذه الفترة</button></div>'+
+    '<div style="margin-top:10px"><label class="f" for="period-note-'+period.id+'">ملاحظة الفترة (تظهر في الطباعة وDOCX)</label>'+
+    '<input class="inp noteinp" id="period-note-'+period.id+'" data-input="period-note" data-id="'+period.id+'" maxlength="200" '+
+    'placeholder="مثال: تسليم أوراق الإجابة للمراقب الأول بعد اللجنة" value="'+esc(period.note||"")+'"></div>'+
+    committeeNotesHtml(period,committees)+
+    floorsHtml+
+    (reserve.length?'<p class="muted" style="margin-top:10px"><strong>احتياطي الفترة:</strong> '+
+      reserve.map(function(p){return esc(p.name)+" ("+ROLE_LABEL[p.role]+")";}).join("، ")+'</p>':"")+
+    '</section>';
+}
+function distributionHtml(){
+  var observers=S.people.filter(function(p){return p.role==="observer"&&p.active;});
+  var supervisors=S.people.filter(function(p){return p.role==="supervisor"&&p.active;});
+  var needObs=S.committees.length*S.settings.observersPerCommittee;
+  var needSup=S.floors.length*S.settings.supervisorsPerFloor;
+  var checklist=[
+    {done:S.committees.length>0,label:"الأدوار واللجان",tab:"building",
+     detail:S.committees.length?S.floors.length+" دور، "+S.committees.length+" لجنة":"عرّف أدوار المبنى ولجان كل دور"},
+    {done:needObs>0&&observers.length>=needObs&&supervisors.length>=needSup,label:"الملاحظون والمراقبون",tab:"people",
+     detail:"ملاحظون متاحون "+observers.length+" من "+needObs+" مطلوبين، مراقبون "+supervisors.length+" من "+needSup},
+    {done:S.periods.length>0,label:"جدول الامتحانات",tab:"schedule",
+     detail:S.periods.length?S.periods.length+" فترة امتحان":"أدخل أيام وفترات ومواد الامتحان"}
+  ];
+  var setupDone=checklist.every(function(c){return c.done;});
+  var allSlots=[];
+  S.periods.forEach(function(p){ slotsForPeriod(p).forEach(function(s){allSlots.push({period:p,slot:s});}); });
+  var filled=allSlots.filter(function(x){return assignmentFor(x.period.id,x.slot);}).length;
+  var empty=allSlots.filter(function(x){return !assignmentFor(x.period.id,x.slot);});
+  var exc=exceptionList();
+  var days=uniqueDays();
+  var noSec=days.filter(function(d){
+    var cur=S.daySecurity.find(function(x){return x.date===d;}); return !cur||!cur.name;
+  });
+  var html="";
+  if (!setupDone){
+    html+='<section class="card"><h2>خطوات الإعداد</h2><ol class="steps">'+
+      checklist.map(function(item,i){
+        return '<li><button type="button" class="step'+(item.done?" done":"")+'" data-act="go-tab" data-tab="'+item.tab+'">'+
+          '<span class="n">'+(item.done?"✓":i+1)+'</span><span><strong>'+item.label+'</strong><br>'+
+          '<span class="muted">'+esc(item.detail)+'</span></span></button></li>';
+      }).join("")+'</ol>'+
+      '<p class="muted" style="margin-top:10px">عند إدخال كل شخص حدّد المادة التي يدرّسها ولجان أقاربه إن وجدت، وسيستبعده التوزيع تلقائيًا من فترة مادته ومن لجنة قريبه (أو دورها للمراقب). وإن تعذّر وجود بديل، يُسند كاستثناء اضطراري مميز بسببه بدل ترك المكان فارغًا.</p>'+
+      (S.people.length===0&&S.committees.length===0
+        ? '<div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-act="load-demo">تجربة بمثال جاهز (أسماء وهمية)</button></div>'
+        : "")+
+      '</section>';
+  }
+  html+=resultEditHtml();
+  html+='<section class="card"><div class="row">'+
+    '<button type="button" class="btn primary big" data-act="generate-all"'+
+      (S.periods.length&&S.committees.length?"":" disabled")+'>🔀 توليد التوزيع</button>'+
+    '<button type="button" class="btn" data-act="open-print"'+(S.periods.length?"":" disabled")+'>🖨 طباعة A4</button>'+
+    '<button type="button" class="btn gold" data-act="download-docx"'+(S.periods.length?"":" disabled")+'>⬇ تصدير DOCX (Word)</button>'+
+    (S.people.some(function(p){return p.role==="security"&&p.active;})&&days.length
+      ? '<button type="button" class="btn" data-act="auto-security">🛡 توزيع أفراد الأمن على الأيام</button>':"")+
+    (ui.confirmClear
+      ? '<button type="button" class="btn danger" data-act="clear-assignments">تأكيد مسح التوزيع</button>'+
+        '<button type="button" class="btn" data-act="cancel-clear">تراجع</button>'
+      : '<button type="button" class="btn" data-act="ask-clear"'+(S.assignments.length?"":" disabled")+'>مسح التوزيع</button>')+
+    '</div><label class="check"><input type="checkbox" data-change="keep-locked"'+(ui.keepLocked?" checked":"")+
+    '> الحفاظ على الخانات المثبتة 🔒 عند إعادة التوليد أو المسح</label>';
+  if (allSlots.length){
+    var pct=Math.round(filled/allSlots.length*100);
+    html+='<div class="row" style="justify-content:space-between"><span><strong>اكتمال التوزيع:</strong> '+
+      filled+' من '+allSlots.length+' خانة</span><span>'+pct+'٪</span></div>'+
+      '<div class="bar"><i class="'+(empty.length?"":"full")+'" style="width:'+pct+'%"></i></div>';
+  }
+  html+='</section>';
+  if (S.assignments.length&&(exc.length||empty.length||noSec.length)){
+    if (exc.length){
+      html+='<div class="alertbox gold"><h3>⚠ استثناءات اضطرارية تحتاج مراجعتك ('+exc.length+')</h3><ul>'+
+        exc.map(function(x){
+          return '<li><strong>'+esc(x.person.name)+'</strong> — '+esc(x.slot.label)+'، '+esc(x.period.subject)+
+            ' ('+esc(formatDate(x.period.date))+'، '+esc(x.period.periodLabel)+'): '+esc(x.reason)+'</li>';
+        }).join("")+'</ul></div>';
+    }
+    if (empty.length){
+      html+='<div class="alertbox danger"><h3>⚠ خانات فارغة ('+empty.length+')</h3><ul>'+
+        empty.slice(0,30).map(function(x){
+          return '<li><strong>'+esc(x.slot.label)+'</strong> — '+esc(x.period.subject)+' ('+
+            esc(formatDate(x.period.date))+'، '+esc(x.period.periodLabel)+'): '+esc(emptySlotReason(x.period,x.slot))+'</li>';
+        }).join("")+(empty.length>30?'<li>…و'+(empty.length-30)+' خانة أخرى</li>':"")+'</ul></div>';
+    }
+    if (noSec.length){
+      html+='<div class="card"><strong>أيام بلا فرد أمن معيّن:</strong> '+
+        noSec.map(function(d){return esc(formatDate(d));}).join("، ")+'</div>';
+    }
+  }
+  if (!S.periods.length){
+    html+='<div class="emptybox">لا توجد فترات امتحان بعد. أكمل خطوات الإعداد بالأعلى ثم ولّد التوزيع.</div>';
+  } else {
+    days.forEach(function(day){
+      html+='<div class="dayhead"><h2>'+esc(formatDate(day))+'</h2><div style="margin-top:8px">'+
+        daySecurityHtml(day)+
+        '<div style="margin-top:10px"><label class="f" for="day-note-'+day+'">ملاحظة اليوم</label>'+
+        '<input class="inp noteinp" id="day-note-'+day+'" data-input="day-note" data-date="'+day+'" maxlength="200" '+
+        'placeholder="بيان خاص بهذا اليوم يظهر في الطباعة وDOCX (اختياري)" value="'+esc(dayNote(day))+'"></div>'+
+        '</div></div>';
+      S.periods.filter(function(p){return p.date===day;}).forEach(function(p){ html+=periodCardHtml(p); });
+    });
+  }
+  return html;
+}
+function subjectsList(){
+  var seen={}, out=[];
+  S.people.forEach(function(p){ if(p.subject&&!seen[normalizeArabic(p.subject)]){seen[normalizeArabic(p.subject)]=true;out.push(p.subject);} });
+  S.periods.forEach(function(p){ if(p.subject&&!seen[normalizeArabic(p.subject)]){seen[normalizeArabic(p.subject)]=true;out.push(p.subject);} });
+  return out;
+}
+function peopleHtml(){
+  var editing = ui.editingPersonId?personById(ui.editingPersonId):null;
+  var rel = editing?(editing.relativeCommitteeIds||[]):[];
+  var load={};
+  S.assignments.forEach(function(a){load[a.personId]=(load[a.personId]||0)+1;});
+  var visible=S.people.filter(function(p){
+    if (ui.filterRole!=="all"&&p.role!==ui.filterRole) return false;
+    if (ui.personSearch&&normalizeArabic(p.name).indexOf(normalizeArabic(ui.personSearch))<0) return false;
+    return true;
+  });
+  var counts={observer:0,supervisor:0,security:0};
+  S.people.forEach(function(p){counts[p.role]++;});
+  var html='<section class="card"><h2>'+(editing?"تعديل: "+esc(editing.name):"إضافة شخص")+'</h2>'+
+    '<form data-form="person"><div class="grid g3">'+
+    '<div><label class="f" for="p-name">الاسم</label><input class="inp" id="p-name" name="name" required maxlength="80" value="'+esc(editing?editing.name:"")+'" placeholder="اسم الملاحظ / المراقب / فرد الأمن"></div>'+
+    '<div><label class="f" for="p-role">الدور</label><select class="inp full" id="p-role" name="role">'+
+      ["observer","supervisor","security"].map(function(r){
+        return '<option value="'+r+'"'+(editing&&editing.role===r?" selected":"")+'>'+ROLE_LABEL[r]+'</option>';
+      }).join("")+'</select></div>'+
+    '<div><label class="f" for="p-subject">المادة التي يدرّسها</label>'+
+      '<input class="inp" id="p-subject" name="subject" list="subjects-list" maxlength="60" value="'+esc(editing?editing.subject:"")+'" placeholder="اتركها فارغة إن لم يدرّس">'+
+      '<datalist id="subjects-list">'+subjectsList().map(function(s){return '<option value="'+esc(s)+'">';}).join("")+'</datalist></div>'+
+    '</div>'+
+    '<p class="muted" style="margin-top:8px">مدرّس المادة يُستبعد تلقائيًا من كل فترات امتحان مادته (لا يدخل لجنة ولا يراقب دورًا)، إلا كاستثناء اضطراري مميز عند تعذّر البديل. فرد الأمن لا يحتاج مادة ولا لجان أقارب.</p>';
+  if (S.committees.length){
+    html+='<div style="margin-top:12px"><span class="f">لجان الأقارب (إن وجدت)</span>'+
+      '<p class="muted">الملاحظ لا يدخل لجنة قريبه، والمراقب لا يراقب الدور الذي فيه لجنة قريبه.</p>';
+    S.floors.forEach(function(floor){
+      var coms=S.committees.filter(function(c){return c.floorId===floor.id;});
+      if (!coms.length) return;
+      html+='<div style="margin-top:8px"><strong>'+esc(floor.name)+':</strong><div class="checks">'+
+        coms.map(function(c){
+          return '<label class="check"><input type="checkbox" name="rel" aria-label="قريب في '+esc(c.name)+'" value="'+c.id+'"'+
+            (rel.indexOf(c.id)>=0?" checked":"")+'> '+esc(c.name)+'</label>';
+        }).join("")+'</div></div>';
+    });
+    html+='</div>';
+  } else {
+    html+='<p class="muted" style="margin-top:10px">عرّف الأدوار واللجان أولًا لتتمكن من تحديد لجان الأقارب.</p>';
+  }
+  html+='<label class="check"><input type="checkbox" name="active"'+(!editing||editing.active?" checked":"")+
+    '> متاح للتوزيع (ألغِ التحديد إن كان في إجازة أو غير متاح)</label>'+
+    '<div class="row" style="margin-top:8px"><button type="submit" class="btn primary">'+
+    (editing?"حفظ التعديل":"إضافة")+'</button>'+
+    (editing?'<button type="button" class="btn" data-act="cancel-edit-person">إلغاء التعديل</button>':"")+
+    '</div></form></section>';
+  html+='<section class="card"><h2>إضافة جماعية</h2>'+
+    '<form data-form="bulk"><div class="grid g2">'+
+    '<div><label class="f" for="b-names">الأسماء (اسم في كل سطر)</label>'+
+    '<textarea class="inp" id="b-names" name="names" placeholder="أحمد محمد&#10;سارة علي&#10;…"></textarea></div>'+
+    '<div><label class="f" for="b-role">الدور</label><select class="inp full" id="b-role" name="role">'+
+      ["observer","supervisor","security"].map(function(r){return '<option value="'+r+'">'+ROLE_LABEL[r]+'</option>';}).join("")+
+    '</select><label class="f" for="b-subject" style="margin-top:10px">مادة تدريس موحدة (اختياري)</label>'+
+    '<input class="inp" id="b-subject" name="subject" list="subjects-list" maxlength="60" placeholder="يمكن تعديل كل شخص بعد الإضافة">'+
+    '<div style="margin-top:12px"><button type="submit" class="btn primary">إضافة الكل</button></div></div>'+
+    '</div></form></section>';
+  html+='<section class="card"><div class="row"><h2 class="grow">الأشخاص ('+S.people.length+')</h2>'+
+    '<span class="chip accent">ملاحظون '+counts.observer+'</span>'+
+    '<span class="chip accent">مراقبون '+counts.supervisor+'</span>'+
+    '<span class="chip accent">أمن '+counts.security+'</span></div>'+
+    '<div class="row" style="margin-top:10px">'+
+    '<input class="inp grow" style="min-width:180px" id="person-search" placeholder="بحث بالاسم…" value="'+esc(ui.personSearch)+'" data-input="person-search">'+
+    ["all","observer","supervisor","security"].map(function(r){
+      return '<button type="button" class="btn small'+(ui.filterRole===r?" primary":"")+'" data-act="filter-role" data-role="'+r+'">'+
+        (r==="all"?"الكل":ROLE_LABEL[r])+'</button>';
+    }).join("")+'</div>';
+  if (!visible.length){
+    html+='<div class="emptybox">لا يوجد أشخاص مطابقون بعد. أضفهم من النموذج بالأعلى.</div>';
+  } else {
+    visible.forEach(function(p){
+      var relNames=(p.relativeCommitteeIds||[]).map(function(id){
+        var c=committeeById(id); return c?c.name:null;
+      }).filter(Boolean);
+      html+='<div class="person"><div class="grow"><strong>'+esc(p.name)+'</strong> '+
+        '<span class="chip '+(p.role==="security"?"gold":"accent")+'">'+ROLE_LABEL[p.role]+'</span>'+
+        (p.active?"":' <span class="chip danger">غير متاح</span>')+
+        '<div class="muted">'+
+        (p.subject?"يدرّس: "+esc(p.subject)+" • ":"")+
+        (relNames.length?"قريب في: "+esc(relNames.join("، "))+" • ":"")+
+        (p.role==="security"?"":"إسنادات حالية: "+(load[p.id]||0))+
+        '</div></div>'+
+        '<button type="button" class="btn small" data-act="edit-person" data-id="'+p.id+'">تعديل</button>'+
+        '<button type="button" class="btn small" data-act="toggle-active" data-id="'+p.id+'">'+(p.active?"إيقاف مؤقت":"تفعيل")+'</button>'+
+        (ui.confirmDeletePersonId===p.id
+          ? '<button type="button" class="btn small danger" data-act="delete-person" data-id="'+p.id+'">تأكيد الحذف</button>'+
+            '<button type="button" class="btn small" data-act="cancel-delete-person">تراجع</button>'
+          : '<button type="button" class="btn small danger" data-act="ask-delete-person" data-id="'+p.id+'">حذف</button>')+
+        '</div>';
+    });
+  }
+  return html+'</section>';
+}
+function buildingHtml(){
+  var html='<section class="card"><h2>إنشاء سريع للأدوار واللجان</h2>'+
+    '<form data-form="setup-building"><div class="grid g4">'+
+    '<div><label class="f" for="sb-floors">عدد الأدوار</label><input class="inp" id="sb-floors" name="floorCount" type="number" min="1" max="12" value="3" required></div>'+
+    '<div><label class="f" for="sb-per">لجان في كل دور</label><input class="inp" id="sb-per" name="perFloor" type="number" min="1" max="40" value="4" required></div>'+
+    '<div><label class="f" for="sb-start">بداية ترقيم اللجان</label><input class="inp" id="sb-start" name="startNumber" type="number" min="1" max="999" value="'+(S.committees.length+1)+'" required></div>'+
+    '<div style="align-self:end"><button type="submit" class="btn primary" style="width:100%">إنشاء</button></div>'+
+    '</div><p class="muted" style="margin-top:8px">يُضاف إلى الموجود حاليًا ('+S.floors.length+' دور، '+S.committees.length+' لجنة)، ويمكنك بعدها إعادة تسمية أي دور أو لجنة.</p></form></section>';
+  html+='<section class="card"><h2>إضافة دور</h2><form data-form="add-floor"><div class="row">'+
+    '<input class="inp grow" name="name" required maxlength="60" placeholder="مثال: الدور الأرضي">'+
+    '<button type="submit" class="btn primary">إضافة دور</button></div></form></section>';
+  if (!S.floors.length){
+    html+='<div class="emptybox">لا توجد أدوار بعد. استخدم الإنشاء السريع بالأعلى.</div>';
+    return html;
+  }
+  S.floors.forEach(function(floor){
+    var coms=S.committees.filter(function(c){return c.floorId===floor.id;});
+    html+='<section class="card"><form data-form="rename-floor" data-id="'+floor.id+'"><div class="row">'+
+      '<input class="inp grow" name="name" required maxlength="60" value="'+esc(floor.name)+'" aria-label="اسم الدور">'+
+      '<span class="chip dim">'+coms.length+' لجنة</span>'+
+      '<button type="submit" class="btn small">حفظ الاسم</button>'+
+      '<button type="button" class="btn small danger" data-act="delete-floor" data-id="'+floor.id+'">حذف الدور ولجانه</button>'+
+      '</div></form>';
+    coms.forEach(function(c){
+      html+='<form data-form="update-committee" data-id="'+c.id+'"><div class="floorrow">'+
+        '<input class="inp grow" name="name" required maxlength="60" value="'+esc(c.name)+'" aria-label="اسم اللجنة">'+
+        '<select class="inp" name="floorId" aria-label="دور اللجنة">'+
+          S.floors.map(function(f){
+            return '<option value="'+f.id+'"'+(f.id===c.floorId?" selected":"")+'>'+esc(f.name)+'</option>';
+          }).join("")+'</select>'+
+        '<button type="submit" class="btn small">حفظ</button>'+
+        '<button type="button" class="btn small danger" data-act="delete-committee" data-id="'+c.id+'">حذف</button>'+
+        '</div></form>';
+    });
+    html+='<form data-form="add-committee" data-floor="'+floor.id+'" style="margin-top:10px"><div class="row">'+
+      '<input class="inp grow" name="name" required maxlength="60" placeholder="اسم لجنة جديدة في '+esc(floor.name)+'">'+
+      '<button type="submit" class="btn">+ إضافة لجنة</button></div></form></section>';
+  });
+  return html;
+}
+function scheduleHtml(){
+  var editing=ui.editingPeriodId?S.periods.find(function(p){return p.id===ui.editingPeriodId;}):null;
+  var today=new Date().toISOString().slice(0,10);
+  var grades=[]; var seen={};
+  S.periods.forEach(function(p){ if(p.grade&&!seen[p.grade]){seen[p.grade]=true;grades.push(p.grade);} });
+  var html='<section class="card"><h2>'+(editing?"تعديل فترة":"إضافة فترة امتحان")+'</h2>'+
+    '<p class="muted">الجدول قابل للتغيير كل فصل دراسي: عدّل أو احذف الفترات، أو امسح الجدول كله من الأسفل مع الإبقاء على الأشخاص واللجان.</p>'+
+    '<form data-form="period" style="margin-top:10px"><div class="grid g3">'+
+    '<div><label class="f" for="s-date">اليوم</label><input class="inp" id="s-date" name="date" type="date" required value="'+esc(editing?editing.date:today)+'"></div>'+
+    '<div><label class="f" for="s-label">الفترة</label><input class="inp" id="s-label" name="periodLabel" required maxlength="40" list="period-labels" value="'+esc(editing?editing.periodLabel:"الفترة الأولى")+'">'+
+      '<datalist id="period-labels"><option value="الفترة الأولى"><option value="الفترة الثانية"><option value="الفترة الثالثة"></datalist></div>'+
+    '<div><label class="f" for="s-subject">المادة</label><input class="inp" id="s-subject" name="subject" required maxlength="60" list="subjects-list" value="'+esc(editing?editing.subject:"")+'" placeholder="مثال: الرياضيات">'+
+      '<datalist id="subjects-list">'+subjectsList().map(function(s){return '<option value="'+esc(s)+'">';}).join("")+'</datalist></div>'+
+    '<div><label class="f" for="s-grade">الصف (اختياري)</label><input class="inp" id="s-grade" name="grade" maxlength="60" list="grades-list" value="'+esc(editing?editing.grade:"")+'">'+
+      '<datalist id="grades-list">'+grades.map(function(g){return '<option value="'+esc(g)+'">';}).join("")+'</datalist></div>'+
+    '<div><label class="f" for="s-start">من</label><input class="inp" id="s-start" name="startTime" type="time" value="'+esc(editing?editing.startTime:"")+'"></div>'+
+    '<div><label class="f" for="s-end">إلى</label><input class="inp" id="s-end" name="endTime" type="time" value="'+esc(editing?editing.endTime:"")+'"></div>'+
+    '</div>';
+  if (S.committees.length){
+    var chosen=editing?(editing.committeeIds||[]):[];
+    html+='<div style="margin-top:12px"><span class="f">اللجان العاملة في هذه الفترة</span>'+
+      '<p class="muted">اترك الكل دون تحديد لتعمل كل اللجان ('+S.committees.length+' لجنة)، أو حدّد لجان هذه الفترة فقط.</p>';
+    S.floors.forEach(function(floor){
+      var coms=S.committees.filter(function(c){return c.floorId===floor.id;});
+      if (!coms.length) return;
+      html+='<div style="margin-top:6px"><strong>'+esc(floor.name)+':</strong><div class="checks">'+
+        coms.map(function(c){
+          return '<label class="check"><input type="checkbox" name="com" aria-label="تعمل '+esc(c.name)+' في هذه الفترة" value="'+c.id+'"'+
+            (chosen.indexOf(c.id)>=0?" checked":"")+'> '+esc(c.name)+'</label>';
+        }).join("")+'</div></div>';
+    });
+    html+='</div>';
+  }
+  html+='<div class="row" style="margin-top:12px"><button type="submit" class="btn primary">'+
+    (editing?"حفظ التعديل":"إضافة الفترة")+'</button>'+
+    (editing?'<button type="button" class="btn" data-act="cancel-edit-period">إلغاء التعديل</button>':"")+
+    '</div></form></section>';
+  html+='<section class="card"><h2>جدول الامتحانات ('+S.periods.length+' فترة)</h2>';
+  if (!S.periods.length){
+    html+='<div class="emptybox">لا توجد فترات بعد. أضف أول فترة من النموذج بالأعلى.</div>';
+  } else {
+    uniqueDays().forEach(function(day){
+      var sec=S.daySecurity.find(function(d){return d.date===day;});
+      html+='<h3 style="margin-top:14px">'+esc(formatDate(day))+
+        ' <span class="chip '+(sec&&sec.name?"accent":"gold")+'">فرد الأمن: '+esc(sec&&sec.name?sec.name:"لم يُعيّن")+'</span></h3>';
+      S.periods.filter(function(p){return p.date===day;}).forEach(function(p){
+        var coms=activeCommittees(p);
+        html+='<div class="periodrow"><div class="grow"><strong>'+esc(p.periodLabel)+': '+esc(p.subject)+'</strong>'+
+          (p.grade?' <span class="muted">— '+esc(p.grade)+'</span>':"")+
+          '<div class="muted">'+(p.startTime?esc(p.startTime)+(p.endTime?" ← "+esc(p.endTime):"")+" • ":"")+
+          coms.length+' لجنة'+(p.committeeIds&&p.committeeIds.length?" (محددة)":" (كل اللجان)")+'</div></div>'+
+          '<button type="button" class="btn small" data-act="edit-period" data-id="'+p.id+'">تعديل</button>'+
+          '<button type="button" class="btn small" data-act="duplicate-period" data-id="'+p.id+'">تكرار</button>'+
+          (ui.confirmDeletePeriodId===p.id
+            ? '<button type="button" class="btn small danger" data-act="delete-period" data-id="'+p.id+'">تأكيد الحذف</button>'+
+              '<button type="button" class="btn small" data-act="cancel-delete-period">تراجع</button>'
+            : '<button type="button" class="btn small danger" data-act="ask-delete-period" data-id="'+p.id+'">حذف</button>')+
+          '</div>';
+      });
+    });
+    html+='<div class="row" style="margin-top:16px">'+
+      (ui.confirmClearSchedule
+        ? '<button type="button" class="btn danger" data-act="clear-schedule">تأكيد مسح الجدول والتوزيع</button>'+
+          '<button type="button" class="btn" data-act="cancel-clear-schedule">تراجع</button>'
+        : '<button type="button" class="btn danger" data-act="ask-clear-schedule">مسح الجدول لبدء فصل جديد</button>')+
+      '<span class="muted">يمسح الفترات والتوزيع وأفراد أمن الأيام، ويُبقي الأشخاص واللجان.</span></div>';
+  }
+  return html+'</section>';
+}
+function settingsHtml(){
+  var st=S.settings;
+  var html='<section class="card"><h2>بيانات المدرسة وقواعد التوزيع</h2>'+
+    '<form data-form="settings"><div class="grid g3">'+
+    '<div><label class="f" for="st-school">اسم المدرسة</label><input class="inp" id="st-school" name="schoolName" maxlength="120" value="'+esc(st.schoolName)+'"></div>'+
+    '<div><label class="f" for="st-term">الفصل الدراسي</label><input class="inp" id="st-term" name="termName" maxlength="80" value="'+esc(st.termName)+'" placeholder="مثال: الفصل الدراسي الأول 2026 / 2027"></div>'+
+    '<div><label class="f" for="st-chief">المراقب الأول</label><input class="inp" id="st-chief" name="chiefName" maxlength="80" value="'+esc(st.chiefName)+'"></div>'+
+    '<div><label class="f" for="st-obs">ملاحظون لكل لجنة</label><input class="inp" id="st-obs" name="observersPerCommittee" type="number" min="1" max="4" value="'+st.observersPerCommittee+'"></div>'+
+    '<div><label class="f" for="st-sup">مراقبون لكل دور</label><input class="inp" id="st-sup" name="supervisorsPerFloor" type="number" min="1" max="3" value="'+st.supervisorsPerFloor+'"></div>'+
+    '</div>'+
+    '<label class="check" style="margin-top:8px"><input type="checkbox" name="allowExceptions"'+(st.allowExceptions?" checked":"")+
+    '> السماح بالاستثناء الاضطراري عند تعذّر البديل (يُميَّز بسببه للمراجعة بدل ترك المكان فارغًا)</label>'+
+    '<div class="row" style="margin-top:8px"><button type="submit" class="btn primary">حفظ الإعدادات</button></div>'+
+    '</form></section>';
+  html+='<section class="card"><h2>العمل دون إنترنت ونقل البيانات</h2>'+
+    '<p class="muted">الأداة كلها في ملف HTML واحد بلا أي موارد خارجية. نزّل الملف وانقله لأي كمبيوتر (فلاشة مثلًا) وافتحه بالمتصفح — يعمل فورًا دون تثبيت ودون إنترنت، وبياناتك الحالية مضمّنة داخله. بعد ذلك تُحفظ تعديلاتك تلقائيًا في متصفح ذلك الجهاز؛ ولنقل البيانات لاحقًا بين جهازين استخدم النسخة الاحتياطية (تصدير من جهاز واستيراد في الآخر)، أو نزّل ملف الأداة من جديد فتُضمّن فيه أحدث بيانات.</p>'+
+    '<div class="row" style="margin-top:12px">'+
+    '<button type="button" class="btn primary" data-act="download-offline">⬇ تنزيل ملف الأداة بالبيانات الحالية</button>'+
+    '<button type="button" class="btn" data-act="export-backup">تصدير نسخة احتياطية (JSON)</button>'+
+    '<button type="button" class="btn" data-act="import-backup">استيراد نسخة احتياطية</button>'+
+    '</div></section>';
+  html+='<section class="card"><h2>مشاركة التوزيع وطباعته</h2>'+
+    '<p class="muted">ملف DOCX يضم جدول التوزيع كاملًا بملاحظاتك والاستثناءات الاضطرارية، قابلًا للتعديل في Word والطباعة A4 بالاتجاه المختار في معاينة الطباعة.</p>'+
+    '<div class="row" style="margin-top:10px">'+
+    '<button type="button" class="btn" data-act="open-print"'+(S.periods.length?"":" disabled")+'>🖨 معاينة طباعة A4</button>'+
+    '<button type="button" class="btn gold" data-act="download-docx"'+(S.periods.length?"":" disabled")+'>⬇ تصدير DOCX (Word)</button>'+
+    '<button type="button" class="btn" data-act="copy-text"'+(S.periods.length?"":" disabled")+'>نسخ التوزيع كنص</button>'+
+    '<button type="button" class="btn" data-act="download-csv"'+(S.periods.length?"":" disabled")+'>تنزيل إكسل (CSV)</button>'+
+    '</div></section>';
+  html+='<section class="card"><h2>بيانات تجريبية ومسح</h2>'+
+    '<p class="muted">المثال التجريبي يستبدل البيانات الحالية بأسماء وهمية للتجربة. المسح الكامل يحذف كل شيء: الأشخاص واللجان والجدول والتوزيع والإعدادات.</p>'+
+    '<div class="row" style="margin-top:12px">'+
+    (ui.confirmDemo
+      ? '<button type="button" class="btn gold" data-act="load-demo-confirm">تأكيد استبدال البيانات بالمثال</button>'+
+        '<button type="button" class="btn" data-act="cancel-demo">تراجع</button>'
+      : '<button type="button" class="btn gold" data-act="ask-demo">تحميل مثال تجريبي</button>')+
+    (ui.confirmClearAll
+      ? '<button type="button" class="btn danger" data-act="clear-all">تأكيد مسح كل البيانات</button>'+
+        '<button type="button" class="btn" data-act="cancel-clear-all">تراجع</button>'
+      : '<button type="button" class="btn danger" data-act="ask-clear-all">مسح كل البيانات</button>')+
+    '</div></section>';
+  return html;
+}
+function printHtml(){
+  var days=uniqueDays();
+  var html='<div class="no-print card"><div class="row">'+
+    '<button type="button" class="btn" data-act="close-print">← عودة للتوزيع</button>'+
+    '<button type="button" class="btn'+(ui.orientation==="landscape"?" primary":"")+'" data-act="orientation" data-v="landscape">A4 أفقي</button>'+
+    '<button type="button" class="btn'+(ui.orientation==="portrait"?" primary":"")+'" data-act="orientation" data-v="portrait">A4 رأسي</button>'+
+    '<label class="check"><input type="checkbox" data-change="compact"'+(ui.compact?" checked":"")+'> مضغوط ليناسب ورقة واحدة قدر الإمكان</label>'+
+    '<button type="button" class="btn gold" data-act="download-docx">⬇ تصدير DOCX (Word)</button>'+
+    '<span class="chip accent">للطباعة أو حفظ PDF: Ctrl+P من المتصفح</span>'+
+    '</div><p class="muted" style="margin-top:8px">هذه معاينة طباعة كل فترة الامتحانات. اطبع من متصفحك (Ctrl+P) واختر مقاس A4 '+
+    (ui.orientation==="landscape"?"بالاتجاه الأفقي":"بالاتجاه الرأسي")+'، وسيظهر الجدول وحده دون أزرار التحكم.</p></div>';
+  html+='<div class="print-area"><div class="print-head">'+
+    (S.settings.schoolName?'<p style="font-size:17px;font-weight:800">'+esc(S.settings.schoolName)+'</p>':"")+
+    '<h2 style="font-size:20px">توزيع لجان الامتحانات'+(S.settings.termName?" — "+esc(S.settings.termName):"")+'</h2>'+
+    (S.settings.chiefName?'<p style="font-size:13px">المراقب الأول: '+esc(S.settings.chiefName)+'</p>':"")+
+    (S.settings.outputNote?'<p style="font-size:13px;font-weight:700;margin-top:4px">'+
+      esc(S.settings.outputNote).replace(/\n/g,"<br>")+'</p>':"")+
+    '</div>';
+  if (!days.length) html+='<p style="text-align:center;padding:24px">لا توجد فترات امتحان بعد.</p>';
+  days.forEach(function(day){
+    var sec=S.daySecurity.find(function(d){return d.date===day;});
+    html+='<section class="print-day"><h3 style="font-size:15px">'+esc(formatDate(day))+
+      ' <span style="font-size:13px;font-weight:600">— فرد أمن اليوم: '+esc(sec&&sec.name?sec.name:"— لم يُعيّن —")+'</span></h3>'+
+      (dayNote(day)?'<p style="font-size:12px;font-weight:700;margin-top:2px">ملاحظة اليوم: '+esc(dayNote(day))+'</p>':"");
+    S.periods.filter(function(p){return p.date===day;}).forEach(function(period){
+      var committees=activeCommittees(period), seen={};
+      var hasNotes=committees.some(function(c){return committeeNote(period.id,c.id);});
+      html+='<div class="print-period"><p style="font-weight:800;font-size:14px">'+
+        esc(period.periodLabel)+': '+esc(period.subject)+(period.grade?" — "+esc(period.grade):"")+
+        (period.startTime?" ("+esc(period.startTime)+(period.endTime?" ← "+esc(period.endTime):"")+")":"")+'</p>'+
+        (period.note?'<p style="font-size:12px;font-weight:700">ملاحظة الفترة: '+esc(period.note)+'</p>':"")+
+        '<table class="'+(ui.compact?"compact":"normal")+'"><thead><tr><th>الدور</th><th>مراقب الدور</th><th>اللجنة</th>';
+      for (var i=1;i<=S.settings.observersPerCommittee;i++) html+='<th>ملاحظ '+i+'</th>';
+      if (hasNotes) html+='<th>ملاحظات</th>';
+      html+='</tr></thead><tbody>';
+      committees.forEach(function(c){
+        var floorCommittees=committees.filter(function(x){return x.floorId===c.floorId;});
+        var firstOfFloor=!seen[c.floorId]; seen[c.floorId]=true;
+        html+='<tr>';
+        if (firstOfFloor){
+          var floor=floorById(c.floorId), sups=[];
+          for (var s=1;s<=S.settings.supervisorsPerFloor;s++)
+            sups.push(slotPersonLabel(period,{kind:"supervisor",committeeId:null,floorId:c.floorId,slot:s}));
+          html+='<td rowspan="'+floorCommittees.length+'" style="font-weight:800">'+esc(floor?floor.name:"دور")+'</td>'+
+            '<td rowspan="'+floorCommittees.length+'" style="font-weight:700">'+esc(sups.join("، "))+'</td>';
+        }
+        html+='<td style="font-weight:700">'+esc(c.name)+'</td>';
+        for (var j=1;j<=S.settings.observersPerCommittee;j++)
+          html+='<td>'+esc(slotPersonLabel(period,{kind:"observer",committeeId:c.id,floorId:c.floorId,slot:j}))+'</td>';
+        if (hasNotes) html+='<td>'+esc(committeeNote(period.id,c.id))+'</td>';
+        html+='</tr>';
+      });
+      html+='</tbody></table>';
+      var exc=exceptionList().filter(function(x){return x.period.id===period.id;});
+      if (exc.length)
+        html+='<p style="font-size:11px;font-weight:700;margin-top:4px">⚠ استثناءات اضطرارية: '+
+          esc(exc.map(function(x){return x.person.name+" ("+x.reason+")";}).join("؛ "))+'</p>';
+      html+='</div>';
+    });
+    html+='</section>';
+  });
+  html+='<div class="print-foot"><span>المراقب الأول: '+esc(S.settings.chiefName||"……………………")+
+    '</span><span>التوقيع: ……………………</span></div></div>';
+  return html;
+}
+function render(){
+  var y=ui.scrollTop?0:window.scrollY; ui.scrollTop=false;
+  var ps=document.getElementById("page-style");
+  if (ps) ps.textContent="@page{size:A4 "+ui.orientation+";margin:9mm}";
+  var html='<div class="topbar no-print"><nav class="tabs" aria-label="أقسام توزيع لجان الامتحانات">'+
+    TABS.map(function(t){
+      return '<button type="button" class="tab" data-act="go-tab" data-tab="'+t.id+'" aria-pressed="'+
+        (ui.tab===t.id&&!ui.printMode)+'">'+t.label+'</button>';
+    }).join("")+'</nav></div><main class="wrap">';
+  if (!ui.printMode) html+=heroHtml();
+  if (ui.notice){
+    html+='<div class="notice no-print '+ui.notice.type+'" role="status"><span class="grow">'+
+      esc(ui.notice.text)+'</span><button type="button" data-act="close-notice" aria-label="إغلاق التنبيه">×</button></div>';
+  }
+  if (ui.printMode) html+=printHtml();
+  else if (ui.tab==="distribution") html+=distributionHtml();
+  else if (ui.tab==="schedule") html+=scheduleHtml();
+  else if (ui.tab==="people") html+=peopleHtml();
+  else if (ui.tab==="building") html+=buildingHtml();
+  else html+=settingsHtml();
+  html+='</main>';
+  document.getElementById("app").innerHTML=html;
+  window.scrollTo(0,y);
+}
+function deleteCommittee(id){
+  S.assignments=S.assignments.filter(function(a){return a.committeeId!==id;});
+  S.people.forEach(function(p){
+    p.relativeCommitteeIds=(p.relativeCommitteeIds||[]).filter(function(x){return x!==id;});
+  });
+  S.periods.forEach(function(p){
+    p.committeeIds=(p.committeeIds||[]).filter(function(x){return x!==id;});
+  });
+  Object.keys(S.committeeNotes).forEach(function(k){
+    if (k.split(":")[1]===String(id)) delete S.committeeNotes[k];
+  });
+  S.committees=S.committees.filter(function(c){return c.id!==id;});
+}
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-act]");
+  if (!el) return;
+  var act=el.getAttribute("data-act"), id=parseInt(el.getAttribute("data-id")||"0",10);
+  if (act==="go-tab"){ ui.tab=el.getAttribute("data-tab"); ui.printMode=false; ui.scrollTop=true; }
+  else if (act==="close-notice"){ ui.notice=null; }
+  else if (act==="download-offline"){ downloadOfflineFile(); }
+  else if (act==="export-backup"){ exportBackup(); }
+  else if (act==="import-backup"){ document.getElementById("import-file").click(); return; }
+  else if (act==="open-print"){ ui.printMode=true; window.scrollTo(0,0); render(); return; }
+  else if (act==="close-print"){ ui.printMode=false; }
+  else if (act==="orientation"){ ui.orientation=el.getAttribute("data-v"); }
+  else if (act==="generate-all"||act==="generate-period"){
+    var r=generateAssignments(act==="generate-all"?null:id, ui.keepLocked);
+    notice(r.missing>0?"error":r.exceptions>0?"info":"success",
+      "تم إسناد "+r.assigned+" خانة في "+r.periods+" فترة"+
+      (r.exceptions>0?"، منها "+r.exceptions+" استثناء اضطراري يحتاج مراجعتك":"")+
+      (r.missing>0?"، وبقيت "+r.missing+" خانة فارغة لعدم وجود فرد متاح":"")+".");
+  }
+  else if (act==="auto-security"){ autoAssignSecurity(); }
+  else if (act==="ask-clear"){ ui.confirmClear=true; }
+  else if (act==="cancel-clear"){ ui.confirmClear=false; }
+  else if (act==="clear-assignments"){
+    S.assignments=S.assignments.filter(function(a){return ui.keepLocked&&a.locked;});
+    ui.confirmClear=false; save(); notice("success","تم مسح التوزيع"+(ui.keepLocked?" مع الإبقاء على المثبت":"")+".");
+  }
+  else if (act==="toggle-lock"){
+    var a=S.assignments.find(function(x){return x.id===id;});
+    if (a){ a.locked=!a.locked; save(); }
+  }
+  else if (act==="save-manual-security"){
+    var inp=document.getElementById("manual-security-name");
+    var name=inp?inp.value.trim():"";
+    if (!name){ notice("error","اكتب اسم فرد الأمن أولًا."); render(); return; }
+    setDaySecurity(el.getAttribute("data-date"),null,name);
+    ui.manualSecurityDate=null; ui.manualSecurityName="";
+    notice("success","تم تعيين فرد أمن اليوم: "+name);
+  }
+  else if (act==="cancel-manual-security"){ ui.manualSecurityDate=null; ui.manualSecurityName=""; }
+  else if (act==="load-demo"||act==="load-demo-confirm"){ ui.confirmDemo=false; loadDemo(); ui.tab="distribution"; ui.scrollTop=true; }
+  else if (act==="ask-demo"){ ui.confirmDemo=true; }
+  else if (act==="cancel-demo"){ ui.confirmDemo=false; }
+  else if (act==="edit-person"){ ui.editingPersonId=id; window.scrollTo(0,0); render(); return; }
+  else if (act==="cancel-edit-person"){ ui.editingPersonId=null; }
+  else if (act==="toggle-active"){
+    var p=personById(id); if(p){p.active=!p.active;save();}
+  }
+  else if (act==="ask-delete-person"){ ui.confirmDeletePersonId=id; }
+  else if (act==="cancel-delete-person"){ ui.confirmDeletePersonId=null; }
+  else if (act==="delete-person"){
+    S.assignments=S.assignments.filter(function(a){return a.personId!==id;});
+    S.daySecurity=S.daySecurity.filter(function(d){return d.personId!==id;});
+    S.people=S.people.filter(function(p){return p.id!==id;});
+    if (ui.editingPersonId===id) ui.editingPersonId=null;
+    ui.confirmDeletePersonId=null; save(); notice("success","تم حذف الشخص وإسناداته.");
+  }
+  else if (act==="filter-role"){ ui.filterRole=el.getAttribute("data-role"); }
+  else if (act==="delete-floor"){
+    S.committees.filter(function(c){return c.floorId===id;}).map(function(c){return c.id;})
+      .forEach(deleteCommittee);
+    S.assignments=S.assignments.filter(function(a){return a.floorId!==id;});
+    S.floors=S.floors.filter(function(f){return f.id!==id;});
+    save(); notice("success","تم حذف الدور ولجانه وإسناداته.");
+  }
+  else if (act==="delete-committee"){ deleteCommittee(id); save(); notice("success","تم حذف اللجنة."); }
+  else if (act==="edit-period"){ ui.editingPeriodId=id; window.scrollTo(0,0); render(); return; }
+  else if (act==="cancel-edit-period"){ ui.editingPeriodId=null; }
+  else if (act==="duplicate-period"){
+    var src=S.periods.find(function(p){return p.id===id;});
+    if (src){
+      var copy=JSON.parse(JSON.stringify(src)); copy.id=S.nextId.period++;
+      S.periods.push(copy); sortPeriods(S); save();
+      notice("success","تم تكرار الفترة — عدّل التاريخ أو المادة من زر التعديل.");
+    }
+  }
+  else if (act==="ask-delete-period"){ ui.confirmDeletePeriodId=id; }
+  else if (act==="cancel-delete-period"){ ui.confirmDeletePeriodId=null; }
+  else if (act==="delete-period"){
+    S.assignments=S.assignments.filter(function(a){return a.periodId!==id;});
+    Object.keys(S.committeeNotes).forEach(function(k){
+      if (k.split(":")[0]===String(id)) delete S.committeeNotes[k];
+    });
+    S.periods=S.periods.filter(function(p){return p.id!==id;});
+    if (ui.editingPeriodId===id) ui.editingPeriodId=null;
+    ui.confirmDeletePeriodId=null; save(); notice("success","تم حذف الفترة وإسناداتها.");
+  }
+  else if (act==="ask-clear-schedule"){ ui.confirmClearSchedule=true; }
+  else if (act==="cancel-clear-schedule"){ ui.confirmClearSchedule=false; }
+  else if (act==="clear-schedule"){
+    S.periods=[]; S.assignments=[]; S.daySecurity=[]; S.dayNotes={}; S.committeeNotes={};
+    ui.confirmClearSchedule=false; ui.editingPeriodId=null; save();
+    notice("success","تم مسح جدول الامتحانات والتوزيع، مع الإبقاء على الأشخاص واللجان. أدخل جدول الفصل الجديد.");
+  }
+  else if (act==="ask-clear-all"){ ui.confirmClearAll=true; }
+  else if (act==="cancel-clear-all"){ ui.confirmClearAll=false; }
+  else if (act==="clear-all"){
+    S=defaultState(); ui.confirmClearAll=false; ui.editingPersonId=null; ui.editingPeriodId=null;
+    save(); notice("success","تم مسح كل البيانات. ابدأ من خطوات الإعداد.");
+    ui.tab="distribution";
+  }
+  else if (act==="copy-text"){
+    var text=buildTextExport();
+    function done(){ notice("success","تم نسخ التوزيع كنص — الصقه في واتساب أو أي مستند."); render(); }
+    if (navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+    return;
+  }
+  else if (act==="download-csv"){
+    downloadBlob(buildCsv(),"توزيع-لجان-الامتحانات.csv","text/csv;charset=utf-8");
+    notice("success","تم تنزيل ملف إكسل (CSV) بالتوزيع كاملًا.");
+  }
+  else if (act==="download-docx"){ exportDocx(); }
+  else if (act==="edit-manual-slot"){
+    var ma=S.assignments.find(function(x){return x.id===id;});
+    if (ma){
+      ui.manualSlotKey=[ma.periodId,ma.kind,ma.slot,ma.committeeId||"",ma.floorId||""].join(":");
+      ui.manualSlotName=ma.manualName||"";
+      render();
+      var minp=document.getElementById("manual-slot-name");
+      if (minp){ minp.focus(); minp.select(); }
+      return;
+    }
+  }
+  else if (act==="save-manual-slot"){
+    var inp2=document.getElementById("manual-slot-name");
+    var mname=inp2?inp2.value.trim():"";
+    if (!mname){ notice("error","اكتب اسم البديل أولًا."); render(); return; }
+    setManualSlot(
+      parseInt(el.getAttribute("data-period"),10),
+      el.getAttribute("data-kind"),
+      parseInt(el.getAttribute("data-slot"),10),
+      el.getAttribute("data-committee")?parseInt(el.getAttribute("data-committee"),10):null,
+      el.getAttribute("data-floor")?parseInt(el.getAttribute("data-floor"),10):null,
+      mname);
+    ui.manualSlotKey=null; ui.manualSlotName="";
+    notice("success","تم إدخال "+mname+" يدويًا في الناتج وتثبيته 🔒 حتى لا يضيع عند إعادة التوليد.");
+  }
+  else if (act==="cancel-manual-slot"){ ui.manualSlotKey=null; ui.manualSlotName=""; }
+  render();
+});
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+document.addEventListener("change",function(ev){
+  var el=ev.target.closest("[data-change]");
+  if (!el) return;
+  var kind=el.getAttribute("data-change");
+  if (kind==="keep-locked"){ ui.keepLocked=el.checked; return; }
+  if (kind==="compact"){ ui.compact=el.checked; render(); return; }
+  if (kind==="security"){
+    var date=el.getAttribute("data-date"), v=el.value;
+    if (v===""){ setDaySecurity(date,null,""); ui.manualSecurityDate=null; }
+    else if (v==="manual"){
+      var cur=S.daySecurity.find(function(d){return d.date===date;});
+      ui.manualSecurityDate=date;
+      ui.manualSecurityName=cur&&!cur.personId?cur.name:"";
+    } else {
+      var p=personById(parseInt(v,10));
+      if (p){ setDaySecurity(date,p.id,p.name); ui.manualSecurityDate=null;
+        notice("success","فرد أمن يوم "+formatDate(date)+": "+p.name); }
+    }
+    render(); return;
+  }
+  if (kind==="slot"){
+    var periodId=parseInt(el.getAttribute("data-period"),10);
+    var slotKind=el.getAttribute("data-kind");
+    var slotNum=parseInt(el.getAttribute("data-slot"),10);
+    var committeeId=el.getAttribute("data-committee")?parseInt(el.getAttribute("data-committee"),10):null;
+    var floorId=el.getAttribute("data-floor")?parseInt(el.getAttribute("data-floor"),10):null;
+    var period=S.periods.find(function(p){return p.id===periodId;});
+    var existing=S.assignments.find(function(a){
+      return a.periodId===periodId&&a.kind===slotKind&&a.slot===slotNum&&
+        (slotKind==="observer"?a.committeeId===committeeId:a.floorId===floorId);
+    });
+    if (el.value==="manual"){
+      ui.manualSlotKey=[periodId,slotKind,slotNum,committeeId||"",floorId||""].join(":");
+      ui.manualSlotName=existing&&existing.manualName?existing.manualName:"";
+      render();
+      var minp2=document.getElementById("manual-slot-name");
+      if (minp2){ minp2.focus(); minp2.select(); }
+      return;
+    }
+    ui.manualSlotKey=null; ui.manualSlotName="";
+    if (!el.value){
+      if (existing) S.assignments=S.assignments.filter(function(a){return a.id!==existing.id;});
+      save(); render(); return;
+    }
+    var person=personById(parseInt(el.value,10));
+    if (!person||!period){ render(); return; }
+    var slot={kind:slotKind,committeeId:committeeId,floorId:floorId,slot:slotNum};
+    var barriers=barrierReasons(person,period,slot);
+    var reason=barriers.length?barriers.join("؛ "):null;
+    /* اختيار يدوي لشخص ممنوع هنا = استثناء اضطراري مقصود (غياب/لا بديل):
+       يُثبَّت تلقائيًا حتى لا تلغيه إعادة التوليد، ويبقى مميزًا بسببه. */
+    if (existing){
+      existing.personId=person.id; existing.manualName=null; existing.exceptionReason=reason;
+      if (reason) existing.locked=true;
+    }
+    else S.assignments.push({id:S.nextId.assignment++,periodId:periodId,kind:slotKind,
+      committeeId:slotKind==="observer"?committeeId:null,
+      floorId:slotKind==="supervisor"?floorId:null,
+      slot:slotNum,personId:person.id,manualName:null,locked:!!reason,exceptionReason:reason});
+    save();
+    if (reason) notice("info","تم الإسناد كاستثناء اضطراري مثبّت 🔒: "+person.name+" — "+reason+
+      ". سيظهر مميزًا ⚠ في الطباعة وDOCX، ويمكنك إلغاء التثبيت من 🔒 إن أردت.");
+    render();
+  }
+});
+document.addEventListener("input",function(ev){
+  var el=ev.target.closest("[data-input]");
+  if (!el) return;
+  var inputKind=el.getAttribute("data-input");
+  if (inputKind==="result-field"){
+    var fieldName=el.getAttribute("data-field");
+    if (fieldName==="schoolName"||fieldName==="termName"||fieldName==="chiefName"){
+      S.settings[fieldName]=el.value; save();
+    }
+    return;
+  }
+  if (inputKind==="output-note"){ S.settings.outputNote=el.value; save(); return; }
+  if (inputKind==="day-note"){
+    var noteDate=el.getAttribute("data-date");
+    if (el.value.trim()) S.dayNotes[noteDate]=el.value; else delete S.dayNotes[noteDate];
+    save(); return;
+  }
+  if (inputKind==="period-note"){
+    var notePeriod=S.periods.find(function(p){return p.id===parseInt(el.getAttribute("data-id"),10);});
+    if (notePeriod){ notePeriod.note=el.value; save(); }
+    return;
+  }
+  if (inputKind==="committee-note"){
+    var noteKey=el.getAttribute("data-period")+":"+el.getAttribute("data-committee");
+    if (el.value.trim()) S.committeeNotes[noteKey]=el.value; else delete S.committeeNotes[noteKey];
+    save(); return;
+  }
+  if (inputKind==="person-search"){
+    ui.personSearch=el.value;
+    var pos=el.selectionStart;
+    render();
+    var again=document.getElementById("person-search");
+    if (again){ again.focus(); try{again.setSelectionRange(pos,pos);}catch(e){} }
+  }
+});
+document.addEventListener("submit",function(ev){
+  var form=ev.target.closest("[data-form]");
+  if (!form) return;
+  ev.preventDefault();
+  var kind=form.getAttribute("data-form");
+  var fd=new FormData(form);
+  function val(n){ return String(fd.get(n)||"").trim(); }
+  if (kind==="person"){
+    var name=val("name"); if(!name) return;
+    var role=val("role")||"observer";
+    var subject=role==="security"?"":val("subject");
+    var rel=role==="security"?[]:fd.getAll("rel").map(function(x){return parseInt(x,10);});
+    var active=fd.get("active")==="on";
+    if (ui.editingPersonId){
+      var p=personById(ui.editingPersonId);
+      if (p){ p.name=name;p.role=role;p.subject=subject;p.active=active;p.relativeCommitteeIds=rel; }
+      ui.editingPersonId=null; notice("success","تم حفظ تعديل "+name+".");
+    } else {
+      S.people.push({id:S.nextId.person++,name:name,role:role,subject:subject,active:active,relativeCommitteeIds:rel});
+      notice("success","تمت إضافة "+name+" ("+ROLE_LABEL[role]+").");
+    }
+    save();
+  }
+  else if (kind==="bulk"){
+    var role2=val("role")||"observer", subject2=role2==="security"?"":val("subject");
+    var seen={};
+    S.people.forEach(function(p){seen[p.role+":"+normalizeArabic(p.name)]=true;});
+    var added=0,skipped=0;
+    val("names").split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(n){
+      var k=role2+":"+normalizeArabic(n);
+      if (seen[k]){skipped++;return;}
+      seen[k]=true;
+      S.people.push({id:S.nextId.person++,name:n,role:role2,subject:subject2,active:true,relativeCommitteeIds:[]});
+      added++;
+    });
+    save();
+    notice(added?"success":"error","تمت إضافة "+added+" اسم"+(skipped?"، وتخطي "+skipped+" مكرر":"")+".");
+  }
+  else if (kind==="setup-building"){
+    var floorCount=Math.min(12,Math.max(1,parseInt(val("floorCount"),10)||1));
+    var per=Math.min(40,Math.max(1,parseInt(val("perFloor"),10)||1));
+    var num=Math.max(1,parseInt(val("startNumber"),10)||1);
+    var base=S.floors.length;
+    for (var f=0;f<floorCount;f++){
+      var fid=S.nextId.floor++;
+      S.floors.push({id:fid,name:"الدور "+(base+f+1)});
+      for (var c=0;c<per;c++) S.committees.push({id:S.nextId.committee++,name:"لجنة "+(num++),floorId:fid});
+    }
+    save(); notice("success","تم إنشاء "+floorCount+" دور و"+(floorCount*per)+" لجنة.");
+  }
+  else if (kind==="add-floor"){
+    if(!val("name")) return;
+    S.floors.push({id:S.nextId.floor++,name:val("name")}); save();
+    notice("success","تمت إضافة الدور.");
+  }
+  else if (kind==="rename-floor"){
+    var fl=floorById(parseInt(form.getAttribute("data-id"),10));
+    if (fl&&val("name")){ fl.name=val("name"); save(); notice("success","تم حفظ اسم الدور."); }
+  }
+  else if (kind==="add-committee"){
+    if(!val("name")) return;
+    S.committees.push({id:S.nextId.committee++,name:val("name"),
+      floorId:parseInt(form.getAttribute("data-floor"),10)});
+    save(); notice("success","تمت إضافة اللجنة.");
+  }
+  else if (kind==="update-committee"){
+    var com=committeeById(parseInt(form.getAttribute("data-id"),10));
+    if (com&&val("name")){
+      com.name=val("name"); com.floorId=parseInt(val("floorId"),10)||com.floorId;
+      save(); notice("success","تم حفظ اللجنة.");
+    }
+  }
+  else if (kind==="period"){
+    if(!val("date")||!val("subject")) return;
+    var data={date:val("date"),periodLabel:val("periodLabel")||"الفترة الأولى",
+      subject:val("subject"),grade:val("grade"),startTime:val("startTime"),endTime:val("endTime"),
+      committeeIds:fd.getAll("com").map(function(x){return parseInt(x,10);})};
+    if (ui.editingPeriodId){
+      var per2=S.periods.find(function(p){return p.id===ui.editingPeriodId;});
+      if (per2) Object.assign(per2,data);
+      ui.editingPeriodId=null; notice("success","تم حفظ تعديل الفترة.");
+    } else {
+      data.id=S.nextId.period++; S.periods.push(data);
+      notice("success","تمت إضافة فترة "+data.subject+".");
+    }
+    sortPeriods(S); save();
+  }
+  else if (kind==="settings"){
+    S.settings.schoolName=val("schoolName");
+    S.settings.termName=val("termName");
+    S.settings.chiefName=val("chiefName");
+    S.settings.observersPerCommittee=Math.min(4,Math.max(1,parseInt(val("observersPerCommittee"),10)||2));
+    S.settings.supervisorsPerFloor=Math.min(3,Math.max(1,parseInt(val("supervisorsPerFloor"),10)||1));
+    S.settings.allowExceptions=fd.get("allowExceptions")==="on";
+    save(); notice("success","تم حفظ الإعدادات.");
+  }
+  render();
+});
+document.getElementById("import-file").addEventListener("change",function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  if (file) importBackup(file);
+  ev.target.value="";
+});
+render();
+</script>
+</body>
+</html>
