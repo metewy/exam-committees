@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>أداة تصغير حجم الصور</title>
+<style>
+  :root{
+    --bg:#edf1f4; --panel:#ffffff; --panel2:#f4f7f9; --ink:#16232c; --muted:#5b6b76;
+    --line:#d5dee4; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e0f2ef;
+    --amber:#b45309; --amber-soft:#fdf0dd; --danger:#b42318; --danger-soft:#fdecea;
+    --good:#067647; --good-soft:#e2f4ea; --shadow:0 10px 30px rgba(18,38,52,.10);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d151c; --panel:#16212b; --panel2:#1b2935; --ink:#e8f0f5; --muted:#9db0bd;
+      --line:#2b3d4b; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123b36;
+      --amber:#fbbf24; --amber-soft:#3a2c10; --danger:#fda29b; --danger-soft:#3d1a16;
+      --good:#6ce9a6; --good-soft:#123527; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.5}
+  .wrap{max-width:1280px;margin:0 auto;padding:26px 22px 48px}
+
+  /* ---------- header ---------- */
+  .top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .top h1{margin:0;font-size:2rem;line-height:1.25;letter-spacing:-.01em}
+  .lead{margin:6px 0 0;color:var(--muted);font-size:1.05rem;max-width:620px}
+  .privacy{
+    display:flex;gap:12px;align-items:center;background:var(--accent-soft);
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;max-width:430px;
+  }
+  .privacy svg{flex:0 0 auto;color:var(--accent)}
+  .privacy strong{display:block;font-size:1rem}
+  .privacy span{color:var(--muted);font-size:.92rem;line-height:1.5;display:block}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:370px minmax(0,1fr);grid-template-areas:"settings main";gap:22px;align-items:start}
+  .settings{grid-area:settings;position:sticky;top:18px}
+  .maincol{grid-area:main;min-width:0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .settings{padding:22px}
+  .settings h2{margin:0 0 4px;font-size:1.3rem}
+  .settings .sub{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+  .field{margin-bottom:22px}
+  .field > label,.field > .flabel{display:block;font-weight:700;margin-bottom:8px;font-size:1.02rem}
+  .hint{color:var(--muted);font-size:.9rem;margin-top:6px;line-height:1.55}
+  .qrow{display:flex;align-items:center;gap:14px}
+  .qrow output{
+    flex:0 0 auto;min-width:74px;text-align:center;font-weight:800;font-size:1.15rem;
+    background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:4px 8px;direction:ltr;
+  }
+  input[type=range]{flex:1;accent-color:var(--accent);height:36px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{
+    border:1px solid var(--line);background:var(--panel2);border-radius:999px;
+    padding:7px 16px;min-height:40px;font-size:.95rem;font-weight:600;
+  }
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dims label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .num{
+    width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--panel2);padding:8px 14px;font-size:1.05rem;direction:ltr;text-align:left;
+  }
+  .num:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .seg label{
+    position:relative;text-align:center;border:1.5px solid var(--line);border-radius:12px;
+    padding:10px 4px;min-height:52px;display:flex;align-items:center;justify-content:center;
+    font-weight:700;cursor:pointer;background:var(--panel2);font-size:.98rem;
+  }
+  .seg label.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .seg input{width:19px;height:19px;flex:0 0 auto;accent-color:var(--accent);cursor:pointer;margin:0;margin-inline-end:7px}
+  .seg label.active input{accent-color:var(--accent-ink)}
+  .hidden-file{display:none}
+  .seg label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+  .target-row{display:flex;align-items:center;gap:10px}
+  .target-row .unit{font-weight:700;color:var(--muted);direction:ltr}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border-radius:13px;border:1.5px solid var(--line);background:var(--panel2);
+    padding:12px 20px;min-height:54px;font-weight:700;font-size:1.02rem;text-decoration:none;
+  }
+  .btn:hover:not(:disabled){border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:1.12rem}
+  .btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+  .btn.danger{color:var(--danger)}
+  .btn.danger:hover:not(:disabled){border-color:var(--danger);background:var(--danger-soft)}
+  .btn.block{width:100%}
+  .settings-actions{display:grid;gap:10px;margin-top:4px}
+  .settings-actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* ---------- dropzone ---------- */
+  .dropzone{
+    border:2.5px dashed var(--line);border-radius:20px;background:var(--panel);
+    padding:42px 24px;text-align:center;transition:border-color .15s,background .15s;
+  }
+  .dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+  .dropzone svg{color:var(--accent);margin-bottom:8px}
+  .dropzone h2{margin:0 0 6px;font-size:1.45rem}
+  .dropzone p{margin:0 auto 18px;color:var(--muted);max-width:560px}
+  .dropzone .btn{padding:14px 34px;font-size:1.12rem}
+  .formats{margin-top:14px;color:var(--muted);font-size:.92rem}
+  .formats b{direction:ltr;display:inline-block}
+
+  /* ---------- summary ---------- */
+  .summary{
+    display:none;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    margin-top:22px;padding:18px 22px;
+  }
+  .summary.show{display:flex}
+  .summary .stats{display:flex;flex-wrap:wrap;gap:10px 30px}
+  .stat .k{display:block;color:var(--muted);font-size:.88rem;font-weight:600}
+  .stat .v{font-size:1.25rem;font-weight:800;direction:ltr;display:inline-block}
+  .stat .v.good{color:var(--good)}
+  .summary .btn{padding:14px 26px}
+
+  /* ---------- cards ---------- */
+  .list{display:grid;gap:16px;margin-top:22px}
+  .card{
+    display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;
+    padding:16px 18px;
+  }
+  .thumb{
+    width:150px;height:118px;border-radius:12px;border:1px solid var(--line);padding:0;overflow:hidden;
+    background:
+      conic-gradient(var(--panel2) 25%, var(--panel) 0 50%, var(--panel2) 0 75%, var(--panel) 0) 0 0/20px 20px;
+    display:block;position:relative;
+  }
+  .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .thumb .zoom{
+    position:absolute;inset-inline-end:6px;bottom:6px;background:rgba(10,20,28,.72);color:#fff;
+    font-size:.78rem;font-weight:700;border-radius:8px;padding:2px 9px;line-height:1.5;
+  }
+  .fname{font-weight:800;font-size:1.05rem;word-break:break-all;line-height:1.45}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:7px;color:var(--muted);font-size:.96rem}
+  .meta .ltr{direction:ltr;display:inline-block;font-weight:700;color:var(--ink)}
+  .meta .arrow{color:var(--accent);font-weight:800}
+  .badge{
+    display:inline-block;border-radius:999px;padding:2px 13px;font-weight:800;font-size:.92rem;line-height:1.6;
+  }
+  .badge.good{background:var(--good-soft);color:var(--good)}
+  .badge.bad{background:var(--danger-soft);color:var(--danger)}
+  .badge.warn{background:var(--amber-soft);color:var(--amber)}
+  .badge.info{background:var(--accent-soft);color:var(--accent)}
+  .statusline{margin-top:7px;font-size:.94rem;color:var(--muted)}
+  .statusline.err{color:var(--danger);font-weight:700}
+  .card-actions{display:grid;gap:9px;min-width:158px}
+  .card-actions .btn{min-height:48px;padding:9px 16px}
+  .spinner{
+    display:inline-block;width:18px;height:18px;border:3px solid var(--line);
+    border-top-color:var(--accent);border-radius:50%;vertical-align:-4px;margin-inline-end:8px;
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.spinner{animation-duration:2.4s}}
+
+  /* ---------- empty steps / tips ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .step{padding:20px}
+  .step .n{
+    width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;margin-bottom:10px;
+  }
+  .step h3{margin:0 0 5px;font-size:1.08rem}
+  .step p{margin:0;color:var(--muted);font-size:.96rem}
+  .tips{margin-top:22px;padding:20px 24px}
+  .tips h3{margin:0 0 8px;font-size:1.12rem}
+  .tips ul{margin:0;padding-inline-start:22px;color:var(--muted)}
+  .tips li{margin:5px 0}
+  .tips b{color:var(--ink)}
+  .tips .ltr{direction:ltr;display:inline-block;font-weight:700}
+
+  /* ---------- modal ---------- */
+  dialog{
+    border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);
+    padding:0;max-width:min(1120px,94vw);width:1120px;box-shadow:var(--shadow);
+  }
+  dialog::backdrop{background:rgba(8,16,22,.62)}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:18px 24px;border-bottom:1px solid var(--line);
+  }
+  .modal-head h3{margin:0;font-size:1.2rem;word-break:break-all}
+  .icon-btn{
+    flex:0 0 auto;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--panel2);font-size:1.3rem;line-height:1;
+  }
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 24px}
+  .compare figure{margin:0}
+  .compare .imgbox{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;height:min(58vh,540px);
+    background:conic-gradient(var(--panel2) 25%, var(--panel) 0 50%, var(--panel2) 0 75%, var(--panel) 0) 0 0/22px 22px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .compare img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .compare figcaption{margin-top:10px;text-align:center;color:var(--muted)}
+  .compare figcaption b{color:var(--ink)}
+  .compare .ltr{direction:ltr;display:inline-block;font-weight:700;color:var(--ink)}
+  .modal-foot{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 24px 24px;
+  }
+  .toast{
+    position:fixed;inset-inline:0;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    margin:0 auto;width:fit-content;max-width:92vw;z-index:50;
+    background:var(--ink);color:var(--bg);border-radius:13px;padding:13px 24px;
+    font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity .2s,transform .2s;text-align:center;
+  }
+  .toast.show{opacity:1;transform:none}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:920px){
+    .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "settings"}
+    .settings{position:static}
+    .steps{grid-template-columns:1fr}
+    .card{grid-template-columns:104px minmax(0,1fr)}
+    .thumb{width:104px;height:92px}
+    .card-actions{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr;min-width:0}
+    .compare{grid-template-columns:1fr}
+    .compare .imgbox{height:38vh}
+    .wrap{padding:18px 14px 40px}
+    .top h1{font-size:1.6rem}
+    .seg{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:460px){
+    .card-actions{grid-template-columns:1fr 1fr}
+    .settings-actions .row2{grid-template-columns:1fr}
+    .summary .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>تصغير حجم الصور</h1>
+      <p class="lead">قلّل حجم صورك مع الحفاظ على جودتها — قبل رفعها على موقع أو إرسالها أو حفظها على الكمبيوتر.</p>
+    </div>
+    <div class="privacy">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div>
+        <strong>صورك لا تغادر جهازك</strong>
+        <span>الضغط يتم بالكامل داخل المتصفح، ولا تُرفع أي صورة إلى أي خادم. وتُزال بيانات EXIF مثل موقع التصوير من النسخة المضغوطة.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="maincol">
+      <section class="dropzone" id="dropzone" aria-label="منطقة إضافة الصور">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+        <h2>اسحب الصور وأفلتها هنا</h2>
+        <p>أو اخترها من جهازك — يمكنك إضافة عدة صور دفعة واحدة، أو لصق صورة منسوخة بـ <b dir="ltr">Ctrl + V</b>.</p>
+        <button type="button" class="btn primary" id="pickBtn">اختر الصور</button>
+        <div class="formats">الصيغ المدعومة: <b>JPG</b> &nbsp;·&nbsp; <b>PNG</b> &nbsp;·&nbsp; <b>WebP</b></div>
+        <input type="file" id="fileInput" class="hidden-file" aria-label="اختيار الصور من الجهاز" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple />
+      </section>
+
+      <section class="panel summary" id="summary" aria-live="polite">
+        <div class="stats">
+          <div class="stat"><span class="k">عدد الصور</span><span class="v" id="sumCount">0</span></div>
+          <div class="stat"><span class="k">الحجم الأصلي</span><span class="v" id="sumOrig">—</span></div>
+          <div class="stat"><span class="k">بعد الضغط</span><span class="v" id="sumNew">—</span></div>
+          <div class="stat"><span class="k">التوفير</span><span class="v good" id="sumSave">—</span></div>
+        </div>
+        <button type="button" class="btn primary" id="downloadAllBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          تنزيل الكل ZIP
+        </button>
+      </section>
+
+      <div class="list" id="list"></div>
+
+      <section class="steps" id="steps">
+        <div class="panel step"><div class="n">1</div><h3>أضف الصور</h3><p>اسحبها إلى المربع أعلاه أو اخترها من جهازك، صورة واحدة أو عدة صور معًا.</p></div>
+        <div class="panel step"><div class="n">2</div><h3>اضبط الإعدادات</h3><p>الجودة الافتراضية 85% مناسبة لمعظم الصور. ويمكنك تحديد أقصى أبعاد أو حجم مستهدف لكل صورة.</p></div>
+        <div class="panel step"><div class="n">3</div><h3>قارن ونزّل</h3><p>اضغط أي صورة لمقارنة «قبل / بعد» بحجم أكبر، ثم نزّلها منفردة أو نزّل الكل في ملف ZIP واحد.</p></div>
+      </section>
+
+      <section class="panel tips">
+        <h3>نصائح للحصول على أصغر حجم بجودة جيدة</h3>
+        <ul>
+          <li><b>تصغير الأبعاد</b> هو العامل الأقوى: صورة بعرض <span class="ltr">1920</span> بكسل تكفي للعرض على الشاشات والمواقع، بينما صور الكاميرا قد تتجاوز <span class="ltr">4000</span> بكسل.</li>
+          <li><span class="ltr">WebP</span> يعطي عادة حجمًا أصغر من <span class="ltr">JPG</span> بنفس الجودة، ويدعم الشفافية.</li>
+          <li><span class="ltr">JPG</span> مناسب للصور الفوتوغرافية، و<span class="ltr">PNG</span> مناسب للشعارات ولقطات الشاشة والصور ذات الشفافية — لكنه غالبًا أكبر حجمًا.</li>
+          <li>جودة بين <span class="ltr">80%</span> و<span class="ltr">90%</span> تحافظ على مظهر ممتاز؛ النزول عن <span class="ltr">65%</span> قد يُظهر آثار ضغط ملحوظة.</li>
+          <li>الصور المتحركة (<span class="ltr">WebP</span> أو <span class="ltr">PNG</span> متحركة) تُحفظ كصورة ثابتة من أول إطار.</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="panel settings" aria-label="إعدادات الضغط">
+      <h2>إعدادات الضغط</h2>
+      <p class="sub">تُطبق الإعدادات على كل الصور. عند تغييرها بعد الضغط، اضغط «إعادة الضغط» لتطبيقها.</p>
+
+      <div class="field">
+        <label for="quality">جودة الصورة</label>
+        <div class="qrow">
+          <input type="range" id="quality" min="50" max="100" step="1" value="85" />
+          <output id="qualityOut" for="quality">85%</output>
+        </div>
+        <div class="hint" id="qualityHint">توازن ممتاز بين الجودة والحجم — موصى بها لمعظم الصور.</div>
+        <div class="chips" id="qualityChips">
+          <button type="button" class="chip" data-q="92">جودة عالية 92%</button>
+          <button type="button" class="chip active" data-q="85">متوازنة 85%</button>
+          <button type="button" class="chip" data-q="70">حجم أصغر 70%</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="flabel">أقصى أبعاد (اختياري)</span>
+        <div class="dims">
+          <div>
+            <label for="maxW">أقصى عرض (بكسل)</label>
+            <input class="num" type="number" id="maxW" min="16" max="20000" inputmode="numeric" placeholder="1920" />
+          </div>
+          <div>
+            <label for="maxH">أقصى ارتفاع (بكسل)</label>
+            <input class="num" type="number" id="maxH" min="16" max="20000" inputmode="numeric" placeholder="1080" />
+          </div>
+        </div>
+        <div class="hint">اتركهما فارغين للإبقاء على الأبعاد الأصلية. تُحفظ نسبة العرض إلى الارتفاع دائمًا، ولا تُكبَّر الصور الصغيرة.</div>
+        <div class="chips" id="dimChips">
+          <button type="button" class="chip active" data-dim="">بدون حد</button>
+          <button type="button" class="chip" data-dim="1920">1920</button>
+          <button type="button" class="chip" data-dim="1600">1600</button>
+          <button type="button" class="chip" data-dim="1280">1280</button>
+          <button type="button" class="chip" data-dim="800">800</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="flabel">صيغة الإخراج</span>
+        <div class="seg" id="formatSeg" role="radiogroup" aria-label="صيغة الإخراج">
+          <label class="active"><input type="radio" name="format" value="same" checked />نفس الصيغة</label>
+          <label><input type="radio" name="format" value="image/jpeg" />JPG</label>
+          <label><input type="radio" name="format" value="image/webp" />WebP</label>
+          <label><input type="radio" name="format" value="image/png" />PNG</label>
+        </div>
+        <div class="hint" id="formatHint">تبقى كل صورة بصيغتها الأصلية.</div>
+      </div>
+
+      <div class="field">
+        <label for="targetKB">حجم مستهدف لكل صورة (اختياري)</label>
+        <div class="target-row">
+          <input class="num" type="number" id="targetKB" min="10" max="102400" inputmode="numeric" placeholder="اتركه فارغًا لتعطيله" />
+          <span class="unit">KB</span>
+        </div>
+        <div class="hint">عند تحديده، تُضبط الجودة تلقائيًا للوصول إلى هذا الحجم أو أقرب ما يمكن، دون النزول بالجودة عن 50% حفاظًا على المظهر. الجودة المختارة أعلاه هي الحد الأعلى.</div>
+        <div class="chips" id="targetChips">
+          <button type="button" class="chip active" data-t="">بدون هدف</button>
+          <button type="button" class="chip" data-t="100">100 KB</button>
+          <button type="button" class="chip" data-t="200">200 KB</button>
+          <button type="button" class="chip" data-t="500">500 KB</button>
+          <button type="button" class="chip" data-t="1024">1 MB</button>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button type="button" class="btn primary block" id="compressBtn" disabled>اضغط الصور</button>
+        <div class="row2">
+          <button type="button" class="btn" id="resetBtn">إعادة ضبط الإعدادات</button>
+          <button type="button" class="btn danger" id="clearBtn" disabled>مسح الكل</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+  <div class="modal-head">
+    <h3 id="compareTitle">مقارنة قبل / بعد</h3>
+    <button type="button" class="icon-btn" id="closeDialogBtn" aria-label="إغلاق المقارنة">×</button>
+  </div>
+  <div class="compare">
+    <figure>
+      <div class="imgbox"><img id="beforeImg" alt="الصورة الأصلية قبل الضغط" /></div>
+      <figcaption><b>قبل الضغط</b><br /><span id="beforeMeta"></span></figcaption>
+    </figure>
+    <figure>
+      <div class="imgbox"><img id="afterImg" alt="الصورة بعد الضغط" /></div>
+      <figcaption><b>بعد الضغط</b><br /><span id="afterMeta"></span></figcaption>
+    </figure>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn primary" id="dialogDownloadBtn">تنزيل الصورة المضغوطة</button>
+    <button type="button" class="btn" id="dialogCloseBtn2">إغلاق</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var dropzone=$("dropzone"), fileInput=$("fileInput"), listEl=$("list"), stepsEl=$("steps"),
+      summaryEl=$("summary"), compressBtn=$("compressBtn"), clearBtn=$("clearBtn"),
+      resetBtn=$("resetBtn"), downloadAllBtn=$("downloadAllBtn"),
+      qualityEl=$("quality"), qualityOut=$("qualityOut"), qualityHint=$("qualityHint"),
+      maxWEl=$("maxW"), maxHEl=$("maxH"), targetEl=$("targetKB"), formatHint=$("formatHint"),
+      dialog=$("compareDialog"), toastEl=$("toast");
+
+  var items=[];           // {id,file,name,type,size,width,height,origUrl,result,status,error,stale}
+  var nextId=1, processing=false, toastTimer=null, dialogItemId=null;
+  var ALLOWED={"image/jpeg":1,"image/png":1,"image/webp":1};
+
+  /* ---------- helpers ---------- */
+  function fmtBytes(n){
+    if(n==null||isNaN(n)) return "—";
+    if(n<1024) return n+" B";
+    if(n<1024*1024) return (n/1024).toFixed(n<10240?1:0).replace(/\.0$/,"")+" KB";
+    return (n/(1024*1024)).toFixed(2).replace(/\.?0+$/,"")+" MB";
+  }
+  function fmtDims(w,h){ return w+" × "+h; }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); },3600);
+  }
+  function extForMime(mime){
+    if(mime==="image/jpeg") return ".jpg";
+    if(mime==="image/png") return ".png";
+    if(mime==="image/webp") return ".webp";
+    return ".img";
+  }
+  function labelForMime(mime){
+    if(mime==="image/jpeg") return "JPG";
+    if(mime==="image/png") return "PNG";
+    if(mime==="image/webp") return "WebP";
+    return mime||"";
+  }
+  function outputName(item,mime){
+    var base=item.name.replace(/\.[^.]+$/,"")||"صورة";
+    return base+"-مصغرة"+extForMime(mime);
+  }
+  function parsePositive(el){
+    var v=parseInt(el.value,10);
+    return (isFinite(v)&&v>0)?v:null;
+  }
+  function getSettings(){
+    var fmt=document.querySelector('input[name="format"]:checked');
+    return {
+      quality:parseInt(qualityEl.value,10)||85,
+      maxW:parsePositive(maxWEl),
+      maxH:parsePositive(maxHEl),
+      format:fmt?fmt.value:"same",
+      targetBytes:(function(){ var kb=parsePositive(targetEl); return kb?kb*1024:null; })()
+    };
+  }
+
+  /* ---------- image loading / encoding ---------- */
+  function loadSource(file){
+    // Returns {source,width,height,close()} honoring EXIF orientation when possible.
+    if(window.createImageBitmap){
+      var p;
+      try{ p=createImageBitmap(file,{imageOrientation:"from-image"}); }
+      catch(e){ p=createImageBitmap(file); }
+      return p.then(function(bmp){
+        return {source:bmp,width:bmp.width,height:bmp.height,close:function(){ if(bmp.close) bmp.close(); }};
+      }).catch(function(){ return loadViaImg(file); });
+    }
+    return loadViaImg(file);
+  }
+  function loadViaImg(file){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file), img=new Image();
+      img.onload=function(){
+        resolve({source:img,width:img.naturalWidth,height:img.naturalHeight,
+                 close:function(){ URL.revokeObjectURL(url); }});
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("تعذّرت قراءة الصورة")); };
+      img.src=url;
+    });
+  }
+  function encode(src,w,h,mime,quality01){
+    return new Promise(function(resolve,reject){
+      var canvas=document.createElement("canvas");
+      canvas.width=w; canvas.height=h;
+      var ctx=canvas.getContext("2d");
+      ctx.imageSmoothingEnabled=true;
+      ctx.imageSmoothingQuality="high";
+      if(mime==="image/jpeg"){ ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,w,h); }
+      ctx.drawImage(src,0,0,w,h);
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(blob) resolve(blob); else reject(new Error("فشل ترميز الصورة"));
+        },mime,quality01);
+      }else{
+        try{
+          var data=canvas.toDataURL(mime,quality01), parts=data.split(","),
+              bin=atob(parts[1]), arr=new Uint8Array(bin.length);
+          for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+          resolve(new Blob([arr],{type:mime}));
+        }catch(e){ reject(e); }
+      }
+    });
+  }
+  function targetDims(w,h,s){
+    var scale=1;
+    if(s.maxW) scale=Math.min(scale,s.maxW/w);
+    if(s.maxH) scale=Math.min(scale,s.maxH/h);
+    if(scale>=1) return {w:w,h:h};
+    return {w:Math.max(1,Math.round(w*scale)), h:Math.max(1,Math.round(h*scale))};
+  }
+
+  /* Compress one item. Returns a promise; updates item.result / item.status. */
+  function compressItem(item,s){
+    item.status="processing"; item.error=null; render();
+    return loadSource(item.file).then(function(loaded){
+      item.width=loaded.width; item.height=loaded.height;
+      var mime=(s.format==="same")?(ALLOWED[item.type]?item.type:"image/jpeg"):s.format;
+      var dims=targetDims(loaded.width,loaded.height,s);
+      var finish=function(blob,w,h,qualityUsed,targetReached,note){
+        loaded.close();
+        if(item.result&&item.result.url) URL.revokeObjectURL(item.result.url);
+        var actualMime=blob.type||mime;
+        item.result={
+          blob:blob, url:URL.createObjectURL(blob), size:blob.size,
+          width:w, height:h, mime:actualMime, qualityUsed:qualityUsed,
+          targetReached:targetReached, note:note||null,
+          filename:outputName(item,actualMime)
+        };
+        item.status="done"; item.stale=false;
+      };
+
+      if(!s.targetBytes){
+        var q=(mime==="image/png")?undefined:s.quality/100;
+        return encode(loaded.source,dims.w,dims.h,mime,q).then(function(blob){
+          finish(blob,dims.w,dims.h,(mime==="image/png")?null:s.quality,null,null);
+        });
+      }
+
+      if(mime==="image/png"){
+        // PNG is lossless: quality does not apply, so shrink dimensions stepwise.
+        var attempt=function(w,h,tries){
+          return encode(loaded.source,w,h,mime,undefined).then(function(blob){
+            if(blob.size<=s.targetBytes||tries>=6||Math.min(w,h)<=64){
+              var reached=blob.size<=s.targetBytes;
+              finish(blob,w,h,null,reached,
+                reached?null:"أقرب نتيجة ممكنة دون تصغير الأبعاد أكثر من ذلك");
+              return null;
+            }
+            var f=Math.sqrt(s.targetBytes/blob.size)*0.97;
+            f=Math.max(0.55,Math.min(0.95,f));
+            return attempt(Math.max(1,Math.round(w*f)),Math.max(1,Math.round(h*f)),tries+1);
+          });
+        };
+        return attempt(dims.w,dims.h,0);
+      }
+
+      // JPG / WebP with target size: binary-search quality in [50, chosen quality].
+      var cache={};
+      var encQ=function(q){
+        if(cache[q]) return Promise.resolve(cache[q]);
+        return encode(loaded.source,dims.w,dims.h,mime,q/100).then(function(blob){
+          cache[q]=blob; return blob;
+        });
+      };
+      return encQ(s.quality).then(function(top){
+        if(top.size<=s.targetBytes){
+          finish(top,dims.w,dims.h,s.quality,true,null); return null;
+        }
+        if(s.quality<=50){
+          finish(top,dims.w,dims.h,s.quality,false,
+            "أقرب نتيجة دون النزول بالجودة عن 50%");
+          return null;
+        }
+        return encQ(50).then(function(low){
+          if(low.size>s.targetBytes){
+            finish(low,dims.w,dims.h,50,false,
+              "أقرب نتيجة دون النزول بالجودة عن 50% — جرّب تقليل الأبعاد للوصول للهدف");
+            return null;
+          }
+          var lo=50, hi=s.quality; // lo fits, hi does not
+          var step=function(){
+            if(hi-lo<=1){
+              return encQ(lo).then(function(b){ finish(b,dims.w,dims.h,lo,true,null); });
+            }
+            var mid=Math.floor((lo+hi)/2);
+            return encQ(mid).then(function(b){
+              if(b.size<=s.targetBytes) lo=mid; else hi=mid;
+              return step();
+            });
+          };
+          return step();
+        });
+      });
+    }).catch(function(err){
+      item.status="error";
+      item.error=(err&&err.message)?err.message:"حدث خطأ أثناء الضغط";
+    }).then(function(){ render(); });
+  }
+
+  function compressItems(targets){
+    if(processing||!targets.length) return Promise.resolve();
+    processing=true; updateControls();
+    var s=getSettings(), i=0, done=0;
+    var next=function(){
+      if(i>=targets.length){
+        processing=false; render();
+        var ok=targets.filter(function(t){return t.status==="done";}).length;
+        if(ok===targets.length&&targets.length>1) toast("تم ضغط "+ok+" صور بنجاح");
+        else if(ok===1&&targets.length===1) toast("تم ضغط الصورة بنجاح");
+        else if(ok>0) toast("تم ضغط "+ok+" من "+targets.length+" صور");
+        return Promise.resolve();
+      }
+      var item=targets[i++];
+      compressBtn.textContent="جارٍ الضغط… "+i+" من "+targets.length;
+      return compressItem(item,s).then(function(){ done++; return next(); });
+    };
+    return next();
+  }
+
+  /* ---------- adding files ---------- */
+  function addFiles(fileList){
+    var files=Array.prototype.slice.call(fileList||[]);
+    if(!files.length) return;
+    var accepted=[], rejected=[];
+    files.forEach(function(f){
+      var type=f.type;
+      if(type==="image/jpg") type="image/jpeg";
+      if(ALLOWED[type]) accepted.push({file:f,type:type});
+      else rejected.push(f.name);
+    });
+    if(rejected.length){
+      toast("تم تجاهل "+rejected.length+" ملف غير مدعوم — الصيغ المدعومة JPG وPNG وWebP فقط");
+    }
+    if(!accepted.length) return;
+    var newItems=accepted.map(function(a){
+      var item={
+        id:nextId++, file:a.file, name:a.file.name||"صورة", type:a.type,
+        size:a.file.size, width:null, height:null,
+        origUrl:URL.createObjectURL(a.file),
+        result:null, status:"pending", error:null, stale:false
+      };
+      items.push(item);
+      return item;
+    });
+    render();
+    // Read dimensions first so cards show them even before compression finishes.
+    var reads=newItems.map(function(item){
+      return loadSource(item.file).then(function(loaded){
+        item.width=loaded.width; item.height=loaded.height; loaded.close();
+      }).catch(function(){ /* compression will surface the error */ });
+    });
+    Promise.all(reads).then(function(){
+      render();
+      return compressItems(newItems);
+    });
+  }
+
+  /* ---------- rendering ---------- */
+  function savingPct(item){
+    if(!item.result||!item.size) return null;
+    return (1-item.result.size/item.size)*100;
+  }
+  function cardHtml(item){
+    var r=item.result;
+    var meta='<span class="ltr">'+fmtBytes(item.size)+'</span>';
+    if(item.width) meta+=' <span>·</span> <span class="ltr">'+fmtDims(item.width,item.height)+'</span> بكسل';
+    meta+=' <span>·</span> <span class="ltr">'+labelForMime(item.type)+'</span>';
+    var status="", badge="";
+    if(item.status==="processing"){
+      status='<div class="statusline"><span class="spinner"></span>جارٍ الضغط…</div>';
+    }else if(item.status==="error"){
+      status='<div class="statusline err">'+esc(item.error||"حدث خطأ")+'</div>';
+    }else if(r){
+      var pct=savingPct(item);
+      var pctTxt=(pct>=0?"وفّرت ":"زاد الحجم ")+Math.abs(pct).toFixed(pct>0&&pct<10?1:0)+"%";
+      badge='<span class="badge '+(pct>0.5?"good":(pct<-0.5?"bad":"info"))+'">'+pctTxt+'</span>';
+      if(item.stale) badge+=' <span class="badge warn">بالإعدادات السابقة</span>';
+      var line='<span class="arrow">←</span> <span class="ltr">'+fmtBytes(r.size)+'</span>'
+        +' <span>·</span> <span class="ltr">'+fmtDims(r.width,r.height)+'</span> بكسل'
+        +' <span>·</span> <span class="ltr">'+labelForMime(r.mime)+'</span>';
+      if(r.qualityUsed!=null) line+=' <span>·</span> الجودة <span class="ltr">'+r.qualityUsed+'%</span>';
+      status='<div class="meta">'+line+'</div>';
+      if(r.note) status+='<div class="statusline">'+esc(r.note)+'</div>';
+      if(pct<-0.5) status+='<div class="statusline">الناتج أكبر من الأصل — جرّب جودة أقل أو صيغة WebP أو تقليل الأبعاد.</div>';
+    }else{
+      status='<div class="statusline">بانتظار الضغط…</div>';
+    }
+    var actions="";
+    if(r){
+      actions+='<button type="button" class="btn" data-action="compare" data-id="'+item.id+'">مقارنة قبل / بعد</button>'
+             + '<button type="button" class="btn primary" data-action="download" data-id="'+item.id+'">تنزيل</button>';
+    }else if(item.status==="error"){
+      actions+='<button type="button" class="btn" data-action="retry" data-id="'+item.id+'">إعادة المحاولة</button>';
+    }
+    actions+='<button type="button" class="btn danger" data-action="remove" data-id="'+item.id+'">حذف</button>';
+
+    return '<article class="panel card">'
+      + '<button type="button" class="thumb" data-action="compare" data-id="'+item.id+'" '
+      +   (r?'':'disabled ') + 'aria-label="معاينة ومقارنة '+esc(item.name)+'">'
+      +   '<img src="'+item.origUrl+'" alt="معاينة '+esc(item.name)+'" />'
+      +   (r?'<span class="zoom">قارن</span>':'')
+      + '</button>'
+      + '<div><div class="fname" dir="auto">'+esc(item.name)+'</div>'
+      +   '<div class="meta">'+meta+(badge?' '+badge:'')+'</div>'
+      +   status
+      + '</div>'
+      + '<div class="card-actions">'+actions+'</div>'
+      + '</article>';
+  }
+  function render(){
+    listEl.innerHTML=items.map(cardHtml).join("");
+    stepsEl.style.display=items.length?"none":"";
+    renderSummary();
+    updateControls();
+  }
+  function renderSummary(){
+    var done=items.filter(function(i){return i.result;});
+    if(!items.length){ summaryEl.classList.remove("show"); return; }
+    summaryEl.classList.add("show");
+    $("sumCount").textContent=items.length+(done.length<items.length?" ("+done.length+" جاهزة)":"");
+    var orig=done.reduce(function(a,i){return a+i.size;},0);
+    var neu=done.reduce(function(a,i){return a+i.result.size;},0);
+    $("sumOrig").textContent=done.length?fmtBytes(orig):"—";
+    $("sumNew").textContent=done.length?fmtBytes(neu):"—";
+    var saveEl=$("sumSave");
+    if(done.length&&orig>0){
+      var pct=(1-neu/orig)*100;
+      saveEl.textContent=fmtBytes(Math.abs(orig-neu))+" ("+Math.abs(pct).toFixed(pct>0&&pct<10?1:0)+"%)";
+      saveEl.className="v "+(pct>=0?"good":"");
+      saveEl.style.color=pct<0?"var(--danger)":"";
+    }else{
+      saveEl.textContent="—"; saveEl.className="v good"; saveEl.style.color="";
+    }
+    downloadAllBtn.disabled=processing||!done.length;
+  }
+  function updateControls(){
+    clearBtn.disabled=processing||!items.length;
+    if(processing){ compressBtn.disabled=true; return; }
+    compressBtn.disabled=!items.length;
+    if(!items.length) compressBtn.textContent="اضغط الصور";
+    else if(items.some(function(i){return i.stale;})) compressBtn.textContent="إعادة الضغط بالإعدادات الجديدة";
+    else if(items.some(function(i){return !i.result;})) compressBtn.textContent="اضغط الصور";
+    else compressBtn.textContent="إعادة الضغط";
+    renderSummaryButtons();
+  }
+  function renderSummaryButtons(){
+    var done=items.some(function(i){return i.result;});
+    downloadAllBtn.disabled=processing||!done;
+  }
+  function markStale(){
+    var any=false;
+    items.forEach(function(i){ if(i.result){ i.stale=true; any=true; } });
+    if(any) render(); else updateControls();
+  }
+
+  /* ---------- download (single + ZIP built locally, store method) ---------- */
+  function downloadBlob(blob,filename){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+  }
+  var CRC_TABLE=null;
+  function crc32(bytes){
+    if(!CRC_TABLE){
+      CRC_TABLE=[];
+      for(var n=0;n<256;n++){
+        var c=n;
+        for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);
+        CRC_TABLE[n]=c>>>0;
+      }
+    }
+    var crc=0xFFFFFFFF;
+    for(var i=0;i<bytes.length;i++) crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+    return (crc^0xFFFFFFFF)>>>0;
+  }
+  function buildZip(entries){
+    // entries: [{name, blob}] -> Promise<Blob> (ZIP, stored, UTF-8 names)
+    var now=new Date();
+    var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+    var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+    var enc=new TextEncoder();
+    var parts=[], central=[], offset=0;
+    var chain=Promise.resolve();
+    entries.forEach(function(entry){
+      chain=chain.then(function(){
+        return entry.blob.arrayBuffer().then(function(buf){
+          var bytes=new Uint8Array(buf);
+          var nameBytes=enc.encode(entry.name);
+          var crc=crc32(bytes);
+          var local=new DataView(new ArrayBuffer(30));
+          local.setUint32(0,0x04034b50,true);
+          local.setUint16(4,20,true);          // version needed
+          local.setUint16(6,0x0800,true);      // UTF-8 filename flag
+          local.setUint16(8,0,true);           // store
+          local.setUint16(10,dosTime,true);
+          local.setUint16(12,dosDate,true);
+          local.setUint32(14,crc,true);
+          local.setUint32(18,bytes.length,true);
+          local.setUint32(22,bytes.length,true);
+          local.setUint16(26,nameBytes.length,true);
+          local.setUint16(28,0,true);
+          parts.push(new Uint8Array(local.buffer),nameBytes,bytes);
+
+          var cen=new DataView(new ArrayBuffer(46));
+          cen.setUint32(0,0x02014b50,true);
+          cen.setUint16(4,20,true);            // version made by
+          cen.setUint16(6,20,true);
+          cen.setUint16(8,0x0800,true);
+          cen.setUint16(10,0,true);
+          cen.setUint16(12,dosTime,true);
+          cen.setUint16(14,dosDate,true);
+          cen.setUint32(16,crc,true);
+          cen.setUint32(20,bytes.length,true);
+          cen.setUint32(24,bytes.length,true);
+          cen.setUint16(28,nameBytes.length,true);
+          cen.setUint32(42,offset,true);
+          central.push(new Uint8Array(cen.buffer),nameBytes);
+          offset+=30+nameBytes.length+bytes.length;
+        });
+      });
+    });
+    return chain.then(function(){
+      var centralSize=central.reduce(function(a,p){return a+p.length;},0);
+      var end=new DataView(new ArrayBuffer(22));
+      end.setUint32(0,0x06054b50,true);
+      end.setUint16(8,entries.length,true);
+      end.setUint16(10,entries.length,true);
+      end.setUint32(12,centralSize,true);
+      end.setUint32(16,offset,true);
+      return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),
+                      {type:"application/zip"});
+    });
+  }
+  function downloadAll(){
+    var pending=items.filter(function(i){return !i.result;});
+    var go=function(){
+      var done=items.filter(function(i){return i.result;});
+      if(!done.length){ toast("لا توجد صور جاهزة للتنزيل بعد"); return; }
+      if(done.length===1){
+        downloadBlob(done[0].result.blob,done[0].result.filename);
+        toast("تم تنزيل الصورة المضغوطة");
+        return;
+      }
+      var seen={}, entries=done.map(function(i){
+        var name=i.result.filename;
+        if(seen[name]){
+          var dot=name.lastIndexOf(".");
+          var n=++seen[name];
+          name=name.slice(0,dot)+" ("+n+")"+name.slice(dot);
+        }else seen[name]=1;
+        return {name:name,blob:i.result.blob};
+      });
+      downloadAllBtn.disabled=true;
+      buildZip(entries).then(function(zip){
+        downloadBlob(zip,"صور-مصغرة.zip");
+        toast("تم تنزيل "+done.length+" صور في ملف ZIP واحد");
+      }).catch(function(){
+        // Fallback: sequential downloads.
+        done.forEach(function(i,idx){
+          setTimeout(function(){ downloadBlob(i.result.blob,i.result.filename); },idx*450);
+        });
+        toast("جارٍ تنزيل الصور واحدة تلو الأخرى");
+      }).then(function(){ renderSummaryButtons(); });
+    };
+    if(pending.length&&!processing){
+      compressItems(pending).then(go);
+    }else go();
+  }
+
+  /* ---------- compare dialog ---------- */
+  function openCompare(item){
+    if(!item.result) return;
+    dialogItemId=item.id;
+    $("compareTitle").textContent=item.name;
+    $("beforeImg").src=item.origUrl;
+    $("afterImg").src=item.result.url;
+    $("beforeMeta").innerHTML='<span class="ltr">'+fmtBytes(item.size)+'</span> · '
+      +'<span class="ltr">'+fmtDims(item.width,item.height)+'</span> بكسل · '
+      +'<span class="ltr">'+labelForMime(item.type)+'</span>';
+    var pct=savingPct(item);
+    $("afterMeta").innerHTML='<span class="ltr">'+fmtBytes(item.result.size)+'</span> · '
+      +'<span class="ltr">'+fmtDims(item.result.width,item.result.height)+'</span> بكسل · '
+      +'<span class="ltr">'+labelForMime(item.result.mime)+'</span>'
+      +(item.result.qualityUsed!=null?' · الجودة <span class="ltr">'+item.result.qualityUsed+'%</span>':"")
+      +'<br /><b>'+(pct>=0?"وفّرت ":"زاد الحجم ")+Math.abs(pct).toFixed(1)+'%</b>';
+    if(typeof dialog.showModal==="function"){ if(!dialog.open) dialog.showModal(); }
+    else dialog.setAttribute("open","");
+    $("closeDialogBtn").focus();
+  }
+  function closeCompare(){
+    if(typeof dialog.close==="function"&&dialog.open) dialog.close();
+    else dialog.removeAttribute("open");
+  }
+  $("closeDialogBtn").addEventListener("click",closeCompare);
+  $("dialogCloseBtn2").addEventListener("click",closeCompare);
+  dialog.addEventListener("click",function(e){ if(e.target===dialog) closeCompare(); });
+  $("dialogDownloadBtn").addEventListener("click",function(){
+    var item=items.filter(function(i){return i.id===dialogItemId;})[0];
+    if(item&&item.result) downloadBlob(item.result.blob,item.result.filename);
+  });
+
+  /* ---------- settings UI sync ---------- */
+  function syncQuality(){
+    var q=parseInt(qualityEl.value,10);
+    qualityOut.textContent=q+"%";
+    qualityHint.textContent=
+      q>=92?"جودة ممتازة قريبة من الأصل، لكن الحجم سيكون أكبر.":
+      q>=80?"توازن ممتاز بين الجودة والحجم — موصى بها لمعظم الصور.":
+      q>=65?"حجم أصغر بوضوح مع جودة جيدة للعرض على الشاشات والمواقع.":
+             "أصغر حجم ممكن، لكن قد تظهر آثار ضغط ملحوظة عند التكبير.";
+    Array.prototype.forEach.call($("qualityChips").children,function(chip){
+      chip.classList.toggle("active",parseInt(chip.getAttribute("data-q"),10)===q);
+    });
+  }
+  function syncDimChips(){
+    var w=maxWEl.value.trim(), h=maxHEl.value.trim();
+    Array.prototype.forEach.call($("dimChips").children,function(chip){
+      var v=chip.getAttribute("data-dim");
+      chip.classList.toggle("active", v==="" ? (!w&&!h) : (w===v&&h===v));
+    });
+  }
+  function syncTargetChips(){
+    var t=targetEl.value.trim();
+    Array.prototype.forEach.call($("targetChips").children,function(chip){
+      chip.classList.toggle("active",chip.getAttribute("data-t")===t);
+    });
+  }
+  function syncFormat(){
+    var fmt=document.querySelector('input[name="format"]:checked').value;
+    Array.prototype.forEach.call($("formatSeg").children,function(label){
+      label.classList.toggle("active",label.querySelector("input").checked);
+    });
+    formatHint.textContent=
+      fmt==="same"?"تبقى كل صورة بصيغتها الأصلية.":
+      fmt==="image/jpeg"?"مناسب للصور الفوتوغرافية. الشفافية تُستبدل بخلفية بيضاء.":
+      fmt==="image/webp"?"أصغر حجم عادة بنفس الجودة، ويدعم الشفافية. مناسب للمواقع الحديثة.":
+      "بدون فقدان للجودة ويدعم الشفافية — مناسب للشعارات ولقطات الشاشة، لكن الحجم غالبًا أكبر. منزلق الجودة لا يؤثر في PNG.";
+    qualityEl.disabled=(fmt==="image/png");
+    qualityEl.style.opacity=qualityEl.disabled?".45":"";
+  }
+  qualityEl.addEventListener("input",function(){ syncQuality(); markStale(); });
+  $("qualityChips").addEventListener("click",function(e){
+    var chip=e.target.closest("[data-q]"); if(!chip) return;
+    qualityEl.value=chip.getAttribute("data-q"); syncQuality(); markStale();
+  });
+  [maxWEl,maxHEl].forEach(function(el){
+    el.addEventListener("input",function(){ syncDimChips(); markStale(); });
+  });
+  $("dimChips").addEventListener("click",function(e){
+    var chip=e.target.closest("[data-dim]"); if(!chip) return;
+    var v=chip.getAttribute("data-dim");
+    maxWEl.value=v; maxHEl.value=v; syncDimChips(); markStale();
+  });
+  $("formatSeg").addEventListener("change",function(){ syncFormat(); markStale(); });
+  targetEl.addEventListener("input",function(){ syncTargetChips(); markStale(); });
+  $("targetChips").addEventListener("click",function(e){
+    var chip=e.target.closest("[data-t]"); if(!chip) return;
+    targetEl.value=chip.getAttribute("data-t"); syncTargetChips(); markStale();
+  });
+
+  /* ---------- actions ---------- */
+  compressBtn.addEventListener("click",function(){ compressItems(items.slice()); });
+  downloadAllBtn.addEventListener("click",downloadAll);
+  resetBtn.addEventListener("click",function(){
+    qualityEl.value=85; maxWEl.value=""; maxHEl.value=""; targetEl.value="";
+    document.querySelector('input[name="format"][value="same"]').checked=true;
+    syncQuality(); syncDimChips(); syncTargetChips(); syncFormat(); markStale();
+    toast("تمت إعادة ضبط الإعدادات إلى الافتراضية");
+  });
+  clearBtn.addEventListener("click",function(){
+    items.forEach(function(i){
+      URL.revokeObjectURL(i.origUrl);
+      if(i.result) URL.revokeObjectURL(i.result.url);
+    });
+    items=[]; fileInput.value=""; render();
+    toast("تم مسح كل الصور");
+  });
+  listEl.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-action]"); if(!btn||btn.disabled) return;
+    var id=parseInt(btn.getAttribute("data-id"),10);
+    var item=items.filter(function(i){return i.id===id;})[0];
+    if(!item) return;
+    var action=btn.getAttribute("data-action");
+    if(action==="compare") openCompare(item);
+    else if(action==="download"&&item.result){
+      downloadBlob(item.result.blob,item.result.filename);
+      toast("تم تنزيل "+item.result.filename);
+    }
+    else if(action==="retry") compressItems([item]);
+    else if(action==="remove"){
+      URL.revokeObjectURL(item.origUrl);
+      if(item.result) URL.revokeObjectURL(item.result.url);
+      items=items.filter(function(i){return i.id!==id;});
+      render();
+    }
+  });
+
+  /* ---------- file input / drag & drop / paste ---------- */
+  $("pickBtn").addEventListener("click",function(){ fileInput.click(); });
+  fileInput.addEventListener("change",function(){
+    addFiles(fileInput.files);
+    fileInput.value="";
+  });
+  ["dragenter","dragover"].forEach(function(ev){
+    window.addEventListener(ev,function(e){
+      e.preventDefault();
+      if(e.dataTransfer) e.dataTransfer.dropEffect="copy";
+      dropzone.classList.add("drag");
+    });
+  });
+  window.addEventListener("dragleave",function(e){
+    if(!e.relatedTarget) dropzone.classList.remove("drag");
+  });
+  window.addEventListener("drop",function(e){
+    e.preventDefault();
+    dropzone.classList.remove("drag");
+    if(e.dataTransfer&&e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  });
+  document.addEventListener("paste",function(e){
+    if(e.clipboardData&&e.clipboardData.files.length){
+      addFiles(e.clipboardData.files);
+      toast("تمت إضافة الصورة الملصقة");
+    }
+  });
+
+  syncQuality(); syncDimChips(); syncTargetChips(); syncFormat(); render();
+})();
+</script>
+</body>
+</html>
