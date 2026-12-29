@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>أداة إداريات لجان الامتحانات والكنترول</title>
+<style>
+:root{
+  --bg:#eef3f1; --card:#ffffff; --ink:#14231f; --muted:#5a6d67; --line:#cfddd7;
+  --brand:#0c5b4c; --brand2:#0a463b; --accent:#c98a1b; --accent-soft:#fdf3df;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#146c2e; --ok-soft:#e6f4ea;
+  --warn-soft:#fff4d6; --chip:#e3efe9; --input:#ffffff; --shadow:0 2px 10px rgba(10,50,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1714; --card:#182420; --ink:#e8f1ed; --muted:#a7bab2; --line:#2c4038;
+    --brand:#2ea88c; --brand2:#57c7ab; --accent:#e0aa3e; --accent-soft:#2e2716;
+    --danger:#ff8a80; --danger-soft:#3a1d1a; --ok:#7fd69a; --ok-soft:#17301f;
+    --warn-soft:#332b12; --chip:#22362f; --input:#101c18; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Traditional Arabic",Arial,sans-serif;
+  font-size:18px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border-radius:18px;
+  padding:22px 22px 18px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,4.5vw,36px);line-height:1.35}
+.hero p{margin:0;opacity:.93;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;
+  padding:6px 16px;font-size:16px}
+.stat b{font-size:21px}
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 8px;
+  display:flex;flex-wrap:wrap;gap:8px}
+nav.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;
+  padding:9px 16px;font-size:17px;font-weight:700;min-height:46px}
+nav.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+nav.tabs button .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:50%;background:var(--accent);color:#fff;font-size:15px;margin-inline-end:7px;vertical-align:-6px}
+section.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px;box-shadow:var(--shadow);margin-top:6px}
+section.panel.on{display:block}
+section.panel h2{margin:0 0 4px;font-size:26px;color:var(--brand2)}
+section.panel .sub{color:var(--muted);margin:0 0 18px;font-size:16.5px}
+section.panel h3{margin:24px 0 10px;font-size:21px;color:var(--brand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+label.f{display:block;font-weight:700;font-size:16.5px}
+label.f span{display:block;margin-bottom:5px}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=search],select,textarea{
+  width:100%;background:var(--input);border:1.5px solid var(--line);border-radius:10px;
+  padding:10px 12px;min-height:48px;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--brand);background:var(--brand);
+  color:#fff;border-radius:12px;padding:11px 22px;font-size:18px;font-weight:800;min-height:52px;text-decoration:none}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:transparent;color:var(--brand2)}
+.btn.ghost:hover{background:var(--chip)}
+.btn.amber{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.btn.sm{padding:6px 14px;font-size:16px;min-height:42px;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.note{border-radius:12px;padding:13px 16px;font-size:16.5px;margin:14px 0;border:1.5px solid var(--line);background:var(--chip)}
+.note.warn{background:var(--warn-soft);border-color:var(--accent)}
+.note.err{background:var(--danger-soft);border-color:var(--danger)}
+.note.ok{background:var(--ok-soft);border-color:var(--ok)}
+.tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;margin:12px 0}
+table.data{border-collapse:collapse;width:100%;font-size:16px;background:var(--card)}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:middle}
+table.data th{background:var(--chip);font-weight:800;white-space:nowrap}
+table.data tr:last-child td{border-bottom:none}
+table.data select{min-height:42px;padding:5px 8px;font-size:15.5px;min-width:150px}
+table.data input{min-height:42px;padding:5px 8px;font-size:15.5px}
+.tag{display:inline-block;border-radius:999px;padding:1px 11px;font-size:14.5px;font-weight:700;background:var(--chip)}
+.tag.red{background:var(--danger-soft);color:var(--danger)}
+.tag.amber{background:var(--warn-soft);color:#8a5d00}
+@media (prefers-color-scheme:dark){.tag.amber{color:var(--accent)}}
+.iconbtn{border:1.5px solid var(--line);background:var(--card);border-radius:9px;min-width:42px;min-height:42px;
+  font-size:16px;padding:4px 9px}
+.iconbtn.locked{background:var(--accent-soft);border-color:var(--accent);font-weight:800}
+.docgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.docbtn{text-align:right;border:1.5px solid var(--line);background:var(--card);border-radius:12px;
+  padding:12px 15px;font-size:17px;font-weight:700;min-height:54px}
+.docbtn:hover{border-color:var(--brand)}
+.docbtn small{display:block;font-weight:400;color:var(--muted);font-size:14.5px}
+.docbtn.on{border-color:var(--brand);background:var(--chip)}
+.cathead{grid-column:1/-1;font-size:19px;font-weight:800;color:var(--brand2);margin-top:10px}
+.previewbox{margin-top:18px}
+.previewbox .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet{background:#fff;color:#000;border:1.5px solid var(--line);border-radius:8px;padding:26px 28px;
+  box-shadow:var(--shadow);overflow-x:auto}
+.sheet:empty{display:none}
+footer{color:var(--muted);font-size:15.5px;text-align:center;margin-top:26px;line-height:1.8}
+.kbd{background:var(--chip);border-radius:6px;padding:0 8px;font-weight:700}
+ul.tight{margin:6px 0;padding-inline-start:24px}
+ul.tight li{margin:5px 0}
+@media (max-width:640px){
+  body{font-size:17px}
+  section.panel{padding:16px 13px}
+  .sheet{padding:16px 12px}
+  .btn{width:100%;justify-content:center}
+  .btn.sm{width:auto}
+  nav.tabs button{flex:1 1 42%;padding:8px 6px;font-size:15.5px}
+}
+
+/* ===== أوراق الطباعة A4 أبيض وأسود ===== */
+.paper{background:#fff;color:#000;font-size:18px;line-height:1.75}
+.paper .ph{text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:14px}
+.paper .ph .g{font-size:19px;font-weight:700}
+.paper .ph .d{font-size:18px}
+.paper .ph .t{font-size:24px;font-weight:800;margin-top:8px;text-decoration:underline}
+.paper .ph .s{font-size:17px}
+.paper table{border-collapse:collapse;width:100%;margin:12px 0;font-size:17px}
+.paper th,.paper td{border:1.5px solid #000;padding:7px 9px;text-align:right;vertical-align:top}
+.paper th{background:#eee;font-weight:800;text-align:center}
+.paper td.c,.paper th.c{text-align:center}
+.paper .sig{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;margin-top:34px;font-size:18px}
+.paper .sig div{min-width:180px;text-align:center}
+.paper .sig .ln{margin-top:44px;border-top:1.5px solid #000;padding-top:4px}
+.paper p{margin:9px 0;text-align:justify}
+.paper ul{margin:8px 0;padding-inline-start:26px}
+.paper li{margin:6px 0;text-align:justify}
+.paper .blank{display:inline-block;min-width:150px;border-bottom:1.5px dotted #000}
+.paper .stars{text-align:center;letter-spacing:3px;margin:4px 0}
+.paper.half{font-size:16.5px;line-height:1.6}
+.paper.half .ph .t{font-size:21px}
+.paper.half table{font-size:15.5px}
+.paper.half .sig{margin-top:18px}
+.paper.half .sig .ln{margin-top:26px}
+#printArea{display:none}
+#confirmBox{display:flex}
+#confirmBox[hidden]{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;padding:0}
+  body>*{display:none!important}
+  #printArea{display:block!important}
+  #printArea .paper{page-break-after:always;break-after:page}
+  #printArea .paper:last-child{page-break-after:auto;break-after:auto}
+  #printArea .paper.half{page-break-after:auto;break-after:auto;border-bottom:2px dashed #000;
+    padding-bottom:14px;margin-bottom:14px}
+  #printArea .paper.half:nth-child(even){page-break-after:always;break-after:page;border-bottom:none}
+  .paper th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="hero">
+    <h1>أداة إداريات لجان الامتحانات والكنترول</h1>
+    <p>للعاملين بالتربية والتعليم في مصر: بيانات العاملين، التوزيع التلقائي للملاحظين والمراقبين ورؤساء اللجان، أوراق لجان الامتحانات ولجنة النظام والمراقبة، وخطابات الندب — جاهزة للطباعة A4.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="خطوات الأداة"></nav>
+
+  <!-- 1 البيانات العامة -->
+  <section class="panel on" id="panel-general">
+    <h2>١) البيانات العامة</h2>
+    <p class="sub">تُستخدم تلقائيًا في ترويسات كل الأوراق وخطابات الندب. عدّلها مرة واحدة وتتحدث كل النماذج.</p>
+    <div class="grid" id="generalForm"></div>
+    <div class="note warn"><b>تنبيه مهم:</b> قواعد الموانع والتوزيع في هذه الأداة إرشادية مبنية على التعليمات المعروفة لامتحانات النقل والشهادات، والمرجع النهائي دائمًا هو تعليمات وزارة التربية والتعليم والمديرية والإدارة التعليمية للعام الدراسي الحالي. راجعها قبل اعتماد أي توزيع أو ندب.</div>
+  </section>
+
+  <!-- 2 العاملون -->
+  <section class="panel" id="panel-staff">
+    <h2>٢) بيانات العاملين</h2>
+    <p class="sub">أضف يدويًا أو استورد من Excel أو جدول Word أو الصق جدولًا منسوخًا. تُقرأ الملفات داخل متصفحك فقط ولا تُرفع لأي خادم.</p>
+
+    <h3>استيراد جماعي</h3>
+    <div class="row">
+      <label class="btn ghost" for="fileImport" style="cursor:pointer">استيراد ملف Excel / CSV / Word</label>
+      <input type="file" id="fileImport" accept=".xlsx,.csv,.docx,.txt" hidden>
+      <button class="btn ghost" id="btnTemplate" type="button">تنزيل قالب CSV فارغ</button>
+      <button class="btn amber" id="btnDemo" type="button">بيانات تجريبية وهمية للتجربة</button>
+    </div>
+    <label class="f"><span>أو الصق جدولًا منسوخًا من Excel أو Word هنا</span>
+      <textarea id="pasteBox" placeholder="الاسم	الوظيفة	المادة	المدرسة	المحمول	الدور المرشح له	لجان الأقارب&#10;أحمد محمد علي	معلم أول	لغة عربية	مدرسة النور	01000000000	ملاحظ	3"></textarea></label>
+    <div class="row"><button class="btn" id="btnPaste" type="button">معاينة الجدول الملصوق</button></div>
+    <div id="importPreview"></div>
+    <div class="note">الأعمدة المتعرف عليها تلقائيًا بأسماء عربية مرنة: <b>الاسم، الوظيفة، المادة/التخصص، المدرسة/جهة العمل، رقم المحمول، الرقم القومي (اختياري)، الدور المرشح له، لجان الأقارب</b> (أرقام اللجان التي بها أقارب حتى الدرجة الرابعة، مفصولة بفواصل)، <b>موانع/حرمان</b> (اكتب «نعم» للمستبعد)، <b>ملاحظات</b>. إن لم يوجد صف عناوين يُفترض هذا الترتيب.</div>
+
+    <h3 id="staffFormTitle">إضافة فرد يدويًا</h3>
+    <div class="grid" id="staffForm"></div>
+    <div class="row">
+      <button class="btn" id="btnAddStaff" type="button">حفظ الفرد</button>
+      <button class="btn ghost" id="btnCancelEdit" type="button" hidden>إلغاء التعديل</button>
+    </div>
+
+    <h3>قائمة العاملين <span class="tag" id="staffCount"></span></h3>
+    <div class="grid2">
+      <label class="f"><span>بحث بالاسم أو المدرسة أو المادة</span>
+        <input type="search" id="staffSearch" placeholder="اكتب للبحث…"></label>
+      <label class="f"><span>تصفية حسب الدور المرشح له</span><select id="staffRoleFilter"></select></label>
+    </div>
+    <div class="tblwrap"><table class="data" id="staffTable"></table></div>
+
+    <h3>النسخة الاحتياطية والخصوصية</h3>
+    <div class="note ok"><b>خصوصية بياناتك:</b> كل ما تدخله يبقى في متصفح هذا الجهاز فقط، ولا يُرسل لأي خادم. الحفظ التلقائي في المتصفح قد يُمحى عند مسح بيانات المتصفح، فاحتفظ بنسخة احتياطية JSON في مكان آمن، خاصة إن احتوت أرقامًا قومية.</div>
+    <div class="row">
+      <button class="btn ghost" id="btnExportJson" type="button">تصدير نسخة احتياطية JSON</button>
+      <label class="btn ghost" for="fileJson" style="cursor:pointer">استيراد نسخة احتياطية</label>
+      <input type="file" id="fileJson" accept=".json" hidden>
+      <button class="btn danger" id="btnClearAll" type="button">مسح كل البيانات</button>
+    </div>
+    <div id="staffMsg"></div>
+  </section>
+
+  <!-- 3 اللجان والجدول -->
+  <section class="panel" id="panel-committees">
+    <h2>٣) اللجان الفرعية وجدول الامتحان</h2>
+    <p class="sub">حدّد عدد اللجان وأدوارها وأرقام الجلوس، ثم أيام وفترات الامتحان وموادها. التوزيع التلقائي يبني عليها.</p>
+    <h3>إنشاء اللجان دفعة واحدة</h3>
+    <div class="grid">
+      <label class="f"><span>عدد اللجان الفرعية</span><input type="number" id="cCount" min="1" max="200" value="8"></label>
+      <label class="f"><span>عدد الأدوار (الطوابق)</span><input type="number" id="cFloors" min="1" max="20" value="2"></label>
+      <label class="f"><span>أول رقم جلوس</span><input type="number" id="cSeatStart" min="1" value="1"></label>
+      <label class="f"><span>عدد الطلاب في اللجنة</span><input type="number" id="cPer" min="1" max="200" value="20"></label>
+    </div>
+    <div class="row"><button class="btn" id="btnGenCommittees" type="button">إنشاء اللجان</button>
+    <button class="btn ghost" id="btnAddCommittee" type="button">إضافة لجنة واحدة</button></div>
+    <div class="tblwrap"><table class="data" id="committeeTable"></table></div>
+
+    <h3>أيام وفترات الامتحان</h3>
+    <div class="grid">
+      <label class="f"><span>التاريخ</span><input type="date" id="sDate"></label>
+      <label class="f"><span>الفترة</span><select id="sPeriod"><option>الأولى</option><option>الثانية</option><option>الثالثة</option></select></label>
+      <label class="f"><span>المادة</span><input type="text" id="sSubject" placeholder="مثال: اللغة العربية"></label>
+      <label class="f"><span>الصف</span><input type="text" id="sGrade" placeholder="مثال: الصف الثالث الإعدادي"></label>
+      <label class="f"><span>اللجان العاملة <small>(اتركها فارغة = كل اللجان، أو اكتب أرقامها: 1,2,3)</small></span>
+        <input type="text" id="sActive" placeholder="كل اللجان"></label>
+    </div>
+    <div class="row"><button class="btn" id="btnAddSession" type="button">إضافة فترة امتحان</button></div>
+    <div class="tblwrap"><table class="data" id="sessionTable"></table></div>
+
+    <h3>أسماء الطلاب (اختياري)</h3>
+    <p class="sub">سطر لكل طالب: <span class="kbd">رقم الجلوس - الاسم</span> أو الاسم فقط. تُستخدم في كشف المناداة وأرقام الجلوس والأرقام السرية وكشوف الرصد والنتيجة. إن تركتها فارغة تُطبع الكشوف بأرقام الجلوس وصفوف فارغة للأسماء.</p>
+    <textarea id="studentsBox" placeholder="1 - أحمد محمد علي&#10;2 - فاطمة السيد حسن"></textarea>
+  </section>
+
+  <!-- 4 التوزيع -->
+  <section class="panel" id="panel-distribute">
+    <h2>٤) التوزيع التلقائي</h2>
+    <p class="sub">ملاحظان لكل لجنة، مراقب لكل دور، رئيس لجنة ومراقب أول، احتياطي، وأمن يومي — مع عدالة توزيع الأحمال والتناوب بين اللجان.</p>
+    <div class="note">
+      <b>قواعد يطبقها التوزيع:</b>
+      <ul class="tight">
+        <li>لا يدخل ملاحظ لجنةً فيها قريب له (حتى الدرجة الرابعة، وقد تكون الثالثة في بعض لجان الشهادات — أدخل لجان الأقارب وفق تعليمات مديريتك)، ولا يراقب مراقبُ دورٍ دورًا فيه لجنة قريبه.</li>
+        <li>لا يلاحظ معلم مادةٍ في فترة امتحان مادته التي يدرّسها (يُعد احتياطيًا في ذلك اليوم وفق التعليمات).</li>
+        <li>يُستبعد المحروم من أعمال الامتحانات وذوو الموانع (الحرمان طبقًا للقرار الوزاري 113 لسنة 1992، والإحالة لمحاكمة تأديبية أو جنائية في جريمة تتعلق بأعمال الامتحانات أو تمس الشرف والأمانة).</li>
+        <li>لا يجمع الفرد بين عملين في الفترة نفسها، ويُراعى عدم وجود الزوج والزوجة في لجنة واحدة أو مع أقارب أحدهما حتى الدرجة الثانية — تحقق من ذلك يدويًا عند وجود أزواج.</li>
+        <li>عند غياب بديل صالح يُعيَّن اضطراريًا أقربُ فرد مع تعليم الخانة وسببها، لتراجعها وتعالجها قبل الاعتماد.</li>
+      </ul>
+    </div>
+    <div class="grid">
+      <label class="f"><span>عدد الاحتياطي في الفترة</span><input type="number" id="optReserve" min="0" max="50" value="2"></label>
+      <label class="f"><span>عدد أفراد الأمن اليومي</span><input type="number" id="optSecurity" min="0" max="20" value="1"></label>
+      <label class="f"><span>ملاحظون لكل لجنة</span><input type="number" id="optObs" min="1" max="4" value="2"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnDistribute" type="button">تنفيذ التوزيع التلقائي</button>
+      <button class="btn ghost" id="btnClearAssign" type="button">مسح التوزيع</button>
+    </div>
+    <div id="distMsg"></div>
+    <div id="assignView"></div>
+    <h3>أحمال العمل</h3>
+    <div class="tblwrap"><table class="data" id="loadTable"></table></div>
+  </section>
+
+  <!-- 5 الأوراق -->
+  <section class="panel" id="panel-papers">
+    <h2>٥) الأوراق الإدارية الجاهزة للطباعة</h2>
+    <p class="sub">تُملأ تلقائيًا من بياناتك والتوزيع. اختر الورقة للمعاينة، واطبعها منفردة أو اطبع المجموعة كلها. الطباعة A4 أبيض وأسود بخط كبير واتجاه من اليمين لليسار.</p>
+    <div class="grid2">
+      <label class="f"><span>فترة الامتحان المستخدمة في الأوراق اليومية</span><select id="paperSession"></select></label>
+      <label class="f"><span>مادة كشف الرصد / محضر التقدير</span><input type="text" id="paperSubject" placeholder="تُؤخذ من الفترة إن تُركت فارغة"></label>
+    </div>
+    <div class="row"><button class="btn amber" id="btnPrintAllPapers" type="button">طباعة كل الأوراق دفعة واحدة</button></div>
+    <div class="docgrid" id="docGrid"></div>
+    <div class="previewbox">
+      <div class="bar"><b id="paperTitle">معاينة الورقة</b>
+        <button class="btn sm" id="btnPrintPaper" type="button">طباعة هذه الورقة</button></div>
+      <div class="sheet" id="paperPreview"></div>
+    </div>
+  </section>
+
+  <!-- 6 الندب -->
+  <section class="panel" id="panel-nadb">
+    <h2>٦) خطابات الندب</h2>
+    <p class="sub">إخطار ندب لكل منتدب بنفس بنية النموذج المصري المعروف، من التوزيع التلقائي وأعضاء الكنترول والأمن والعمال. راجع الأسماء والتواريخ قبل الطباعة والتوقيع والختم.</p>
+    <div class="grid2">
+      <label class="f"><span>اختر المنتدب للمعاينة</span><select id="nadbPerson"></select></label>
+      <label class="f"><span>تاريخ بدء العمل <small>(يُؤخذ من أول فترة إن تُرك فارغًا)</small></span>
+        <input type="date" id="nadbStart"></label>
+    </div>
+    <label class="f" style="margin-top:10px"><span><input type="checkbox" id="nadbHalf" style="width:22px;height:22px;vertical-align:-5px"> نموذجان في الصفحة الواحدة عند طباعة الكل</span></label>
+    <div class="row">
+      <button class="btn" id="btnPrintNadbOne" type="button">طباعة خطاب المحدد</button>
+      <button class="btn amber" id="btnPrintNadbAll" type="button">طباعة كل خطابات الندب</button>
+    </div>
+    <div class="docgrid" id="nadbDocs"></div>
+    <div class="previewbox">
+      <div class="bar"><b id="nadbTitle">معاينة خطاب الندب</b></div>
+      <div class="sheet" id="nadbPreview"></div>
+    </div>
+  </section>
+
+  <!-- 7 مساعدة -->
+  <section class="panel" id="panel-help">
+    <h2>٧) مساعدة وضوابط</h2>
+    <h3>خطوات الاستخدام</h3>
+    <ul class="tight">
+      <li><b>١ البيانات العامة:</b> المحافظة والمديرية والإدارة والمقر ونوع الامتحان والمسؤولون.</li>
+      <li><b>٢ العاملون:</b> إضافة يدوية أو استيراد Excel ‏(.xlsx و.csv) أو جدول Word ‏(.docx) أو لصق جدول منسوخ، مع معاينة قبل الاعتماد.</li>
+      <li><b>٣ اللجان والجدول:</b> اللجان الفرعية وأدوارها وأرقام الجلوس، وأيام وفترات الامتحان وموادها.</li>
+      <li><b>٤ التوزيع:</b> تنفيذ تلقائي بقيود القرابة والمادة والموانع، ثم تعديل يدوي وتثبيت خانات وإعادة توليد.</li>
+      <li><b>٥ الأوراق:</b> معاينة وطباعة فردية أو مجمعة لكل إداريات اللجنة والكنترول.</li>
+      <li><b>٦ الندب:</b> خطابات إخطار الندب وكشف المنتدبين وإقرار القيام بالعمل وإخلاء الطرف وبيان أيام الحضور.</li>
+    </ul>
+    <h3>ضوابط الموانع الإرشادية</h3>
+    <ul class="tight">
+      <li>مانع القرابة: حتى الدرجة الرابعة على مستوى اللجنة التي يعمل بها الفرد، وحتى الدرجة الثانية على مستوى أوسع لبعض الفئات في الشهادات (رؤساء اللجان والمراقبون الأوائل والمراقبون)، وفق نشرات الوزارة والمديريات.</li>
+      <li>الحرمان من أعمال الامتحانات طبقًا للقرار الوزاري 113 لسنة 1992، والإحالة لمحاكمة تأديبية أو جنائية في جريمة تتعلق بأعمال الامتحانات أو تمس الشرف والأمانة.</li>
+      <li>معلم المادة لا يلاحظ في فترة مادته، ويُمنع اصطحاب الهواتف المحمولة داخل اللجان للطلاب والقائمين على الامتحان.</li>
+      <li>تُفتح مظاريف الأسئلة داخل اللجنة الفرعية قبل بدء الامتحان بخمس دقائق وبمحضر فتح يوقعه الملاحظون، وفق تعليمات المديرية.</li>
+      <li>لا يُقبل الاعتذار عن الندب إلا عن طريق القومسيون الطبي، ويُلغى الندب عند ثبوت موانع مع إخطار لجنة الإدارة.</li>
+    </ul>
+    <div class="note warn">هذه الضوابط إرشادية عامة لامتحانات النقل والشهادات في كل المحافظات، وليست بديلًا عن النشرات الرسمية. التعليمات الرسمية للعام الدراسي والمديرية والإدارة هي المرجع النهائي في الأعداد والمعدلات والموانع والنماذج المعتمدة (ومنها استمارات الشهادات المرقمة مثل 3د و5د و6د و18د في الثانوية العامة).</div>
+    <h3>الخصوصية</h3>
+    <p>تعمل الأداة بالكامل داخل متصفحك: لا تُرفع بيانات العاملين أو الطلاب لأي خادم، والحفظ التلقائي في جهازك فقط. خذ نسخة احتياطية JSON دوريًا، واستخدم «مسح كل البيانات» في قسم العاملين عند انتهاء العمل على جهاز مشترك.</p>
+  </section>
+
+  <footer>أداة مساعدة لإعداد إداريات لجان الامتحانات ولجنة النظام والمراقبة — راجع التعليمات الرسمية قبل الاعتماد والطباعة والتوقيع.</footer>
+</div>
+<div id="confirmBox" hidden role="alertdialog" aria-modal="true" style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:18px">
+  <div style="background:var(--card);color:var(--ink);border-radius:16px;padding:24px;max-width:460px;width:100%;box-shadow:var(--shadow)">
+    <p id="confirmText" style="font-size:19px;margin:0 0 18px"></p>
+    <div class="row" style="margin:0"><button class="btn" id="confirmYes" type="button">نعم، متابعة</button>
+    <button class="btn ghost" id="confirmNo" type="button">إلغاء</button></div>
+  </div></div>
+<div id="printArea" aria-hidden="true"></div>
+<script>
+"use strict";
+/* ================= أدوات عامة ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const arNum=n=>Number(n||0).toLocaleString("ar-EG");
+function norm(s){return String(s??"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();}
+function fmtDate(iso){ if(!iso) return "…… / …… / ……"; const d=new Date(iso+"T12:00:00");
+  if(isNaN(d)) return iso;
+  const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  return days[d.getDay()]+" "+d.getDate()+" / "+(d.getMonth()+1)+" / "+d.getFullYear(); }
+function download(name,content,type){ const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));
+  a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400); }
+
+const GOVERNORATES=["القاهرة","الجيزة","الإسكندرية","الدقهلية","البحر الأحمر","البحيرة","الفيوم","الغربية","الإسماعيلية","المنوفية","المنيا","القليوبية","الوادي الجديد","السويس","أسوان","أسيوط","بني سويف","بورسعيد","دمياط","الشرقية","جنوب سيناء","كفر الشيخ","مطروح","الأقصر","قنا","شمال سيناء","سوهاج"];
+const EXAM_TYPES=["امتحان نقل","الشهادة الإعدادية","الثانوية العامة","الدبلومات الفنية","تربية خاصة (صم وضعاف سمع / مكفوفين)"];
+const ROLES=["رئيس لجنة","مراقب أول","مراقب دور","ملاحظ","عضو كنترول","أمن","إداري","عامل"];
+const STAFF_FIELDS=[
+  ["name","الاسم بالكامل *","text"],["job","الوظيفة","text"],["subject","المادة / التخصص","text"],
+  ["school","المدرسة / جهة العمل","text"],["phone","رقم المحمول","tel"],["nid","الرقم القومي (اختياري)","text"],
+  ["role","الدور المرشح له","role"],["relatives","لجان الأقارب (أرقام مفصولة بفواصل)","text"],
+  ["barred","موانع / حرمان (اكتب: نعم للمستبعد)","text"],["notes","ملاحظات","text"]];
+const GENERAL_FIELDS=[
+  ["gov","المحافظة","gov"],["directorate","مديرية التربية والتعليم","text"],
+  ["admin","الإدارة التعليمية","text"],["school","المدرسة / مقر اللجنة","text"],
+  ["examType","نوع الامتحان","exam"],["grade","الصف","text"],
+  ["term","الفصل الدراسي","term"],["year","العام الدراسي","text"],
+  ["headName","اسم رئيس اللجنة","text"],["firstName","اسم المراقب الأول","text"],
+  ["controlHead","اسم رئيس الكنترول (لجنة النظام والمراقبة)","text"],
+  ["principal","اسم مدير المدرسة / مدير عام الإدارة","text"]];
+
+function blankState(){return {
+  general:{gov:"",directorate:"",admin:"",school:"",examType:"امتحان نقل",grade:"",term:"الفصل الدراسي الأول",
+    year:"2025 / 2026",headName:"",firstName:"",controlHead:"",principal:""},
+  staff:[],committees:[],sessions:[],assignments:{},studentsText:"",
+  options:{reserve:2,security:1,obs:2}};}
+let state=blankState();
+const LS_KEY="examAdminTool.v1";
+let saveTimer=null;
+function save(){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>{ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){} },250); }
+function load(){ try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const s=JSON.parse(raw);
+  state=Object.assign(blankState(),s); state.general=Object.assign(blankState().general,s.general||{});
+  state.options=Object.assign(blankState().options,s.options||{}); } }catch(e){} }
+
+/* ================= تبويبات وبيانات عامة ================= */
+const TABS=[["general","البيانات العامة"],["staff","العاملون"],["committees","اللجان والجدول"],
+  ["distribute","التوزيع التلقائي"],["papers","الأوراق الإدارية"],["nadb","خطابات الندب"],["help","مساعدة وضوابط"]];
+const AR_DIGITS=["١","٢","٣","٤","٥","٦","٧","٨"];
+function buildTabs(){ $("#tabs").innerHTML=TABS.map((t,i)=>
+  `<button type="button" data-tab="${t[0]}" class="${i===0?"on":""}"><span class="n">${AR_DIGITS[i]}</span>${t[1]}</button>`).join("");
+  $$("#tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab)); }
+function showTab(id){ $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+  TABS.forEach(t=>$("#panel-"+t[0]).classList.toggle("on",t[0]===id));
+  if(id==="papers") renderPaperPreview();
+  if(id==="nadb") renderNadb();
+  if(id==="distribute") renderAssignments();
+  window.scrollTo({top:0,behavior:"smooth"}); }
+function fieldHtml(prefix,f,val){
+  const [key,label,type]=f; let inner="";
+  if(type==="gov") inner=`<select id="${prefix}-${key}"><option value="">اختر المحافظة…</option>`+
+    GOVERNORATES.map(g=>`<option ${g===val?"selected":""}>${g}</option>`).join("")+"</select>";
+  else if(type==="exam") inner=`<select id="${prefix}-${key}">`+EXAM_TYPES.map(g=>`<option ${g===val?"selected":""}>${g}</option>`).join("")+"</select>";
+  else if(type==="term") inner=`<select id="${prefix}-${key}">`+["الفصل الدراسي الأول","الفصل الدراسي الثاني","الدور الثاني"].map(g=>`<option ${g===val?"selected":""}>${g}</option>`).join("")+"</select>";
+  else if(type==="role") inner=`<select id="${prefix}-${key}">`+ROLES.map(g=>`<option ${g===val?"selected":""}>${g}</option>`).join("")+"</select>";
+  else inner=`<input type="${type}" id="${prefix}-${key}" value="${esc(val||"")}">`;
+  return `<label class="f"><span>${label}</span>${inner}</label>`; }
+function buildGeneral(){ $("#generalForm").innerHTML=GENERAL_FIELDS.map(f=>fieldHtml("g",f,state.general[f[0]])).join("");
+  GENERAL_FIELDS.forEach(f=>{ const el=$("#g-"+f[0]);
+    el.oninput=()=>{ state.general[f[0]]=el.value;
+      if(f[0]==="gov"&&el.value&&!state.general.directorate){ state.general.directorate="مديرية التربية والتعليم بـ"+el.value;
+        const d=$("#g-directorate"); if(d) d.value=state.general.directorate; }
+      save(); renderStats(); }; }); }
+function renderStats(){ const a=Object.keys(state.assignments).length;
+  $("#stats").innerHTML=
+   `<span class="stat">العاملون <b>${arNum(state.staff.length)}</b></span>
+    <span class="stat">اللجان الفرعية <b>${arNum(state.committees.length)}</b></span>
+    <span class="stat">فترات الامتحان <b>${arNum(state.sessions.length)}</b></span>
+    <span class="stat">فترات موزعة <b>${arNum(a)}</b></span>
+    <span class="stat">${esc(state.general.examType||"")}${state.general.gov?" — "+esc(state.general.gov):""}</span>`; }
+function msg(el,text,kind){ $(el).innerHTML=text?`<div class="note ${kind||""}">${text}</div>`:""; }
+let confirmCallback=null;
+function askConfirm(text,onYes){ $("#confirmText").textContent=text; confirmCallback=onYes;
+  const box=$("#confirmBox"); box.hidden=false; box.style.display="flex"; $("#confirmYes").focus(); }
+function closeConfirm(){ const box=$("#confirmBox"); box.hidden=true; box.style.display="none"; confirmCallback=null; }
+
+/* ================= العاملون: إضافة وتعديل وعرض ================= */
+let editingId=null;
+function buildStaffForm(){ $("#staffForm").innerHTML=STAFF_FIELDS.map(f=>fieldHtml("st",f,f[0]==="role"?"ملاحظ":"")).join(""); }
+function readStaffForm(){ const o={}; STAFF_FIELDS.forEach(f=>o[f[0]]=$("#st-"+f[0]).value.trim()); return o; }
+function fillStaffForm(p){ STAFF_FIELDS.forEach(f=>{ $("#st-"+f[0]).value=p? (p[f[0]]||"") : (f[0]==="role"?"ملاحظ":""); }); }
+function isBarred(p){ const b=norm(p.barred); return !!b && !["لا","لايوجد","لا يوجد","بدون","-"].includes(b); }
+function relativeCommittees(p){ return String(p.relatives||"").split(/[^0-9\u0660-\u0669]+/)
+  .map(x=>parseInt(x.replace(/[\u0660-\u0669]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)),10)).filter(n=>n>0); }
+function renderStaff(){ const q=norm($("#staffSearch").value), rf=$("#staffRoleFilter").value;
+  const list=state.staff.filter(p=>(!rf||p.role===rf)&&(!q||norm(p.name+" "+p.school+" "+p.subject).includes(q)));
+  $("#staffCount").textContent=arNum(state.staff.length)+" فردًا";
+  $("#staffTable").innerHTML=`<tr><th>م</th><th>الاسم</th><th>الوظيفة</th><th>المادة</th><th>المدرسة</th>
+    <th>المحمول</th><th>الدور</th><th>لجان الأقارب</th><th>موانع</th><th>إجراءات</th></tr>`+
+    (list.length? list.map((p,i)=>`<tr><td>${arNum(i+1)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.job)}</td>
+      <td>${esc(p.subject)}</td><td>${esc(p.school)}</td><td dir="ltr" style="text-align:right">${esc(p.phone)}</td>
+      <td><span class="tag">${esc(p.role)}</span></td><td>${esc(p.relatives)||"—"}</td>
+      <td>${isBarred(p)?'<span class="tag red">'+esc(p.barred)+"</span>":"—"}</td>
+      <td style="white-space:nowrap"><button class="iconbtn" data-edit="${p.id}" title="تعديل">تعديل</button>
+      <button class="iconbtn" data-del="${p.id}" title="حذف">حذف</button></td></tr>`).join("")
+    :`<tr><td colspan="10" style="text-align:center;color:var(--muted)">لا يوجد عاملون بعد — أضف يدويًا أو استورد ملفًا أو جرّب البيانات التجريبية.</td></tr>`);
+  $$("#staffTable [data-edit]").forEach(b=>b.onclick=()=>{ const p=state.staff.find(x=>x.id===b.dataset.edit);
+    editingId=p.id; fillStaffForm(p); $("#staffFormTitle").textContent="تعديل بيانات: "+p.name;
+    $("#btnCancelEdit").hidden=false; $("#staffForm").scrollIntoView({behavior:"smooth"}); });
+  $$("#staffTable [data-del]").forEach(b=>b.onclick=()=>{ const p=state.staff.find(x=>x.id===b.dataset.del);
+    askConfirm("حذف "+p.name+" نهائيًا من القائمة؟",()=>{ state.staff=state.staff.filter(x=>x.id!==p.id);
+      save(); refreshAll(); }); }); }
+function addStaffFromForm(){ const o=readStaffForm();
+  if(!o.name){ msg("#staffMsg","اكتب اسم الفرد أولًا.","err"); return; }
+  if(editingId){ Object.assign(state.staff.find(x=>x.id===editingId),o); editingId=null;
+    $("#staffFormTitle").textContent="إضافة فرد يدويًا"; $("#btnCancelEdit").hidden=true; }
+  else state.staff.push(Object.assign({id:uid()},o));
+  fillStaffForm(null); save(); refreshAll(); msg("#staffMsg","تم حفظ بيانات <b>"+esc(o.name)+"</b>.","ok"); }
+
+/* ================= الاستيراد: CSV / TSV / XLSX / DOCX محليًا ================= */
+const HEADER_MAP=[
+  ["name",["الاسم","اسم","الاسم بالكامل","اسم المعلم","اسم العامل","الاسم رباعي"]],
+  ["job",["الوظيفة","الوظيفه","المسمى الوظيفي","الدرجة"]],
+  ["subject",["المادة","الماده","التخصص","المادة التخصص","مادة التدريس"]],
+  ["school",["المدرسة","المدرسه","جهة العمل","جهه العمل","المدرسة الأصلية","مكان العمل"]],
+  ["phone",["المحمول","رقم المحمول","الهاتف","رقم الهاتف","الموبايل","رقم الموبايل","تليفون"]],
+  ["nid",["الرقم القومي","رقم قومي","البطاقة","رقم البطاقة"]],
+  ["role",["الدور","الدور المرشح له","العمل المكلف به","المهمة","التكليف","العمل"]],
+  ["relatives",["لجان الأقارب","لجان الاقارب","الأقارب","الاقارب","لجنة القريب","موانع قرابة"]],
+  ["barred",["موانع","حرمان","موانع حرمان","محروم","مانع"]],
+  ["notes",["ملاحظات","ملحوظات","بيانات أخرى"]]];
+function mapHeaders(row){ const map={}; let hits=0;
+  row.forEach((cell,i)=>{ const c=norm(cell); if(!c) return;
+    for(const [key,aliases] of HEADER_MAP){ if(map[key]!==undefined) continue;
+      if(aliases.some(a=>c===norm(a)||c.includes(norm(a)))){ map[key]=i; hits++; break; } } });
+  return hits>=2?map:null; }
+function rowsToStaff(rows){ rows=rows.filter(r=>r&&r.some(c=>String(c??"").trim()!==""));
+  if(!rows.length) return [];
+  let map=mapHeaders(rows[0]), start=0;
+  if(map) start=1; else { map={}; STAFF_FIELDS.forEach((f,i)=>map[f[0]]=i); }
+  const out=[];
+  for(let r=start;r<rows.length;r++){ const o={id:uid()};
+    STAFF_FIELDS.forEach(f=>{ const i=map[f[0]]; o[f[0]]=i!==undefined?String(rows[r][i]??"").trim():""; });
+    if(!o.name) continue;
+    const roleHit=ROLES.find(x=>norm(x)===norm(o.role))||ROLES.find(x=>norm(o.role).includes(norm(x)));
+    o.role=roleHit||"ملاحظ";
+    out.push(o); }
+  return out; }
+function parseDelimited(text){ text=text.replace(/^\uFEFF/,"");
+  const firstLine=text.split(/\r?\n/)[0]||"";
+  const delim=firstLine.includes("\t")?"\t":(firstLine.split(";").length>firstLine.split(",").length?";":",");
+  const rows=[]; let row=[],cell="",inQ=false;
+  for(let i=0;i<text.length;i++){ const ch=text[i];
+    if(inQ){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else inQ=false; } else cell+=ch; }
+    else if(ch==='"') inQ=true;
+    else if(ch===delim){ row.push(cell); cell=""; }
+    else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&text[i+1]==="\n") i++;
+      row.push(cell); cell=""; rows.push(row); row=[]; }
+    else cell+=ch; }
+  row.push(cell); rows.push(row);
+  return rows; }
+function xmlUnescape(s){ return String(s||"").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+  .replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n))
+  .replace(/&amp;/g,"&"); }
+function xmlTexts(xml,tag){ const out=[]; const re=new RegExp("<"+tag+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+tag+">","g");
+  let m; while((m=re.exec(xml))) out.push(xmlUnescape(m[1].replace(/<[^>]+>/g,""))); return out; }
+async function unzipEntries(buf){ const dv=new DataView(buf), u8=new Uint8Array(buf);
+  let eocd=-1; for(let i=buf.byteLength-22;i>=0;i--){ if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;} }
+  if(eocd<0) throw new Error("الملف ليس بصيغة ZIP صالحة (xlsx/docx).");
+  const count=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true); const entries={};
+  for(let n=0;n<count;n++){ if(dv.getUint32(off,true)!==0x02014b50) break;
+    const method=dv.getUint16(off+10,true), compSize=dv.getUint32(off+20,true);
+    const nameLen=dv.getUint16(off+28,true), extraLen=dv.getUint16(off+30,true), commentLen=dv.getUint16(off+32,true);
+    const localOff=dv.getUint32(off+42,true);
+    const name=new TextDecoder().decode(u8.subarray(off+46,off+46+nameLen));
+    const lNameLen=dv.getUint16(localOff+26,true), lExtraLen=dv.getUint16(localOff+28,true);
+    const dataStart=localOff+30+lNameLen+lExtraLen;
+    entries[name]={method,data:u8.subarray(dataStart,dataStart+compSize)};
+    off+=46+nameLen+extraLen+commentLen; }
+  return entries; }
+async function entryText(entry){ if(!entry) return "";
+  if(entry.method===0) return new TextDecoder().decode(entry.data);
+  if(entry.method===8){ if(typeof DecompressionStream==="undefined")
+      throw new Error("متصفحك لا يدعم فك ضغط الملفات؛ جرّب متصفحًا حديثًا أو احفظ الملف CSV.");
+    const stream=new Blob([entry.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return await new Response(stream).text(); }
+  throw new Error("طريقة ضغط غير مدعومة داخل الملف."); }
+function colIndex(ref){ const m=/^([A-Z]+)/.exec(ref||""); if(!m) return 0;
+  let n=0; for(const ch of m[1]) n=n*26+(ch.charCodeAt(0)-64); return n-1; }
+async function parseXlsx(buf){ const entries=await unzipEntries(buf);
+  let shared=[];
+  if(entries["xl/sharedStrings.xml"]){ const xml=await entryText(entries["xl/sharedStrings.xml"]);
+    shared=xml.split(/<si(?:\s[^>]*)?>/).slice(1).map(si=>xmlTexts(si.split("</si>")[0],"t").join("")); }
+  const sheetName=Object.keys(entries).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];
+  if(!sheetName) throw new Error("لم أجد ورقة عمل داخل ملف Excel.");
+  const xml=await entryText(entries[sheetName]); const rows=[];
+  for(const rowXml of xml.split(/<row(?:\s[^>]*)?>/).slice(1)){ const body=rowXml.split("</row>")[0];
+    const cells=[]; const re=/<c\s([^>]*)>([\s\S]*?)<\/c>|<c\s([^>]*)\/>/g; let m;
+    while((m=re.exec(body))){ const attrs=m[1]||m[3]||"", inner=m[2]||"";
+      const ref=(/r="([A-Z]+\d+)"/.exec(attrs)||[])[1];
+      const type=(/t="(\w+)"/.exec(attrs)||[])[1];
+      let val="";
+      if(type==="s"){ const v=xmlTexts(inner,"v")[0]; val=shared[parseInt(v,10)]??""; }
+      else if(type==="inlineStr") val=xmlTexts(inner,"t").join("");
+      else val=xmlTexts(inner,"v")[0]??"";
+      cells[colIndex(ref)]=val; }
+    rows.push(cells.map(c=>c??"")); }
+  return rows; }
+async function parseDocx(buf){ const entries=await unzipEntries(buf);
+  const xml=await entryText(entries["word/document.xml"]);
+  if(!xml) throw new Error("لم أجد محتوى داخل ملف Word.");
+  const rows=[];
+  for(const tr of xml.split(/<w:tr(?:\s[^>]*)?>/).slice(1)){ const body=tr.split("</w:tr>")[0];
+    const cells=[];
+    for(const tc of body.split(/<w:tc(?:\s[^>]*)?>/).slice(1))
+      cells.push(xmlTexts(tc.split("</w:tc>")[0],"w:t").join(" ").replace(/\s+/g," ").trim());
+    if(cells.length) rows.push(cells); }
+  if(!rows.length) throw new Error("لا يوجد جدول داخل ملف Word؛ ضع البيانات في جدول ثم أعد المحاولة.");
+  return rows; }
+let pendingImport=[];
+function previewImport(list,sourceLabel){ pendingImport=list;
+  if(!list.length){ $("#importPreview").innerHTML=`<div class="note err">لم أتعرف على أي أسماء في ${esc(sourceLabel)}. تأكد أن أول عمود هو الاسم أو أن صف العناوين موجود.</div>`; return; }
+  $("#importPreview").innerHTML=`<div class="note warn"><b>معاينة قبل الاعتماد:</b> وُجد ${arNum(list.length)} فردًا في ${esc(sourceLabel)}. راجع ثم اعتمد، ولن يُضاف مكرر بنفس الاسم والمحمول.</div>
+  <div class="tblwrap"><table class="data"><tr><th>م</th><th>الاسم</th><th>الوظيفة</th><th>المادة</th><th>المدرسة</th><th>المحمول</th><th>الدور</th><th>لجان الأقارب</th><th>موانع</th></tr>
+  ${list.slice(0,60).map((p,i)=>`<tr><td>${arNum(i+1)}</td><td>${esc(p.name)}</td><td>${esc(p.job)}</td><td>${esc(p.subject)}</td><td>${esc(p.school)}</td><td>${esc(p.phone)}</td><td>${esc(p.role)}</td><td>${esc(p.relatives)}</td><td>${esc(p.barred)}</td></tr>`).join("")}
+  </table></div>${list.length>60?`<p>… وتُعرض أول ٦٠ فقط في المعاينة، وسيُعتمد الكل.</p>`:""}
+  <div class="row"><button class="btn" id="btnConfirmImport" type="button">اعتماد وإضافة ${arNum(list.length)} فردًا</button>
+  <button class="btn ghost" id="btnCancelImport" type="button">إلغاء</button></div>`;
+  $("#btnConfirmImport").onclick=()=>{ let added=0,skipped=0;
+    for(const p of pendingImport){ const dup=state.staff.some(x=>norm(x.name)===norm(p.name)&&
+        (!p.phone||!x.phone||x.phone===p.phone));
+      if(dup) skipped++; else { state.staff.push(p); added++; } }
+    pendingImport=[]; $("#importPreview").innerHTML=""; save(); refreshAll();
+    msg("#staffMsg",`تمت إضافة <b>${arNum(added)}</b> فردًا${skipped?"، وتخطي "+arNum(skipped)+" مكررًا":""}.`,"ok"); };
+  $("#btnCancelImport").onclick=()=>{ pendingImport=[]; $("#importPreview").innerHTML=""; }; }
+async function handleImportFile(file){ try{
+    const name=file.name.toLowerCase(); let rows;
+    if(name.endsWith(".xlsx")) rows=await parseXlsx(await file.arrayBuffer());
+    else if(name.endsWith(".docx")) rows=await parseDocx(await file.arrayBuffer());
+    else rows=parseDelimited(await file.text());
+    previewImport(rowsToStaff(rows),"الملف «"+file.name+"»");
+  }catch(e){ $("#importPreview").innerHTML=`<div class="note err">تعذرت قراءة الملف: ${esc(e.message)}</div>`; } }
+function demoData(){ const subjects=["لغة عربية","رياضيات","لغة إنجليزية","علوم","دراسات اجتماعية","تربية دينية"];
+  const schools=["مدرسة النور الإعدادية","مدرسة الشهيد أحمد المنسي","مدرسة الحرية الابتدائية","مدرسة النصر الإعدادية"];
+  const first=["أحمد","محمد","فاطمة","مريم","خالد","سارة","عمر","نورهان","يوسف","هبة","كريم","دينا","طارق","ريم","حسن","منى","عادل","شيماء","وليد","إيمان","سامح","أمل","هشام","رانيا","محمود","سحر"];
+  const last=["محمد علي","السيد حسن","إبراهيم خليل","عبد الرحمن سامي","حسين عمر","مصطفى كامل","علي حسن","إسماعيل رضوان"];
+  state.staff=first.map((f,i)=>({id:uid(),name:f+" "+last[i%last.length]+" (تجريبي)",
+    job:i<2?"وكيل مدرسة":"معلم "+(i%3===0?"أول":""),subject:subjects[i%subjects.length],
+    school:schools[i%schools.length],phone:"01000000"+String(100+i),nid:"",
+    role:i===0?"رئيس لجنة":i===1?"مراقب أول":i<5?"مراقب دور":i<9?"عضو كنترول":i===9?"أمن":i===10?"عامل":"ملاحظ",
+    relatives:i===12?"2":i===15?"5,6":"",barred:i===20?"نعم — حرمان":"",notes:"بيانات وهمية للتجربة"}));
+  if(!state.committees.length) genCommittees(6,2,1,20);
+  if(!state.sessions.length){ const base=new Date(); base.setDate(base.getDate()+7);
+    const iso=d=>d.toISOString().slice(0,10);
+    state.sessions=[0,1,2].map(i=>{ const d=new Date(base); d.setDate(d.getDate()+i);
+      return {id:uid(),date:iso(d),period:"الأولى",subject:subjects[i],grade:state.general.grade||"الصف الثالث الإعدادي",active:""}; }); }
+  save(); refreshAll();
+  msg("#staffMsg","أُضيفت بيانات <b>تجريبية وهمية</b> (٢٦ فردًا) مع لجان وفترات للتجربة. امسحها من «مسح كل البيانات» قبل العمل الحقيقي.","warn"); }
+
+/* ================= اللجان والفترات والطلاب ================= */
+function genCommittees(count,floors,seatStart,per){ state.committees=[];
+  const perFloor=Math.ceil(count/Math.max(1,floors));
+  for(let i=0;i<count;i++){ const from=seatStart+i*per;
+    state.committees.push({id:uid(),num:i+1,floor:Math.min(floors,Math.floor(i/perFloor)+1),
+      seatFrom:from,seatTo:from+per-1,students:per}); } }
+function renderCommittees(){ $("#committeeTable").innerHTML=
+  `<tr><th>رقم اللجنة</th><th>الدور</th><th>أرقام الجلوس من</th><th>إلى</th><th>عدد الطلاب</th><th></th></tr>`+
+  (state.committees.length? state.committees.map(c=>`<tr>
+    <td><input type="number" data-c="${c.id}" data-k="num" value="${c.num}" style="width:90px"></td>
+    <td><input type="number" data-c="${c.id}" data-k="floor" value="${c.floor}" style="width:90px"></td>
+    <td><input type="number" data-c="${c.id}" data-k="seatFrom" value="${c.seatFrom}" style="width:120px"></td>
+    <td><input type="number" data-c="${c.id}" data-k="seatTo" value="${c.seatTo}" style="width:120px"></td>
+    <td><input type="number" data-c="${c.id}" data-k="students" value="${c.students}" style="width:110px"></td>
+    <td><button class="iconbtn" data-cdel="${c.id}">حذف</button></td></tr>`).join("")
+  :`<tr><td colspan="6" style="text-align:center;color:var(--muted)">لا توجد لجان بعد.</td></tr>`);
+  $$("#committeeTable input").forEach(inp=>inp.onchange=()=>{ const c=state.committees.find(x=>x.id===inp.dataset.c);
+    c[inp.dataset.k]=parseInt(inp.value,10)||0; save(); renderStats(); });
+  $$("#committeeTable [data-cdel]").forEach(b=>b.onclick=()=>{ state.committees=state.committees.filter(x=>x.id!==b.dataset.cdel);
+    save(); refreshAll(); }); }
+function renderSessions(){ $("#sessionTable").innerHTML=
+  `<tr><th>م</th><th>اليوم والتاريخ</th><th>الفترة</th><th>المادة</th><th>الصف</th><th>اللجان العاملة</th><th></th></tr>`+
+  (state.sessions.length? state.sessions.map((s,i)=>`<tr><td>${arNum(i+1)}</td><td>${esc(fmtDate(s.date))}</td>
+    <td>${esc(s.period)}</td><td><b>${esc(s.subject)}</b></td><td>${esc(s.grade)}</td>
+    <td>${esc(s.active)||"كل اللجان"}</td>
+    <td><button class="iconbtn" data-sdel="${s.id}">حذف</button></td></tr>`).join("")
+  :`<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد فترات امتحان بعد.</td></tr>`);
+  $$("#sessionTable [data-sdel]").forEach(b=>b.onclick=()=>{ state.sessions=state.sessions.filter(x=>x.id!==b.dataset.sdel);
+    delete state.assignments[b.dataset.sdel]; save(); refreshAll(); });
+  const sel=$("#paperSession"); const cur=sel.value;
+  sel.innerHTML=state.sessions.length? state.sessions.map(s=>
+    `<option value="${s.id}">${esc(fmtDate(s.date))} — ${esc(s.period)} — ${esc(s.subject)}</option>`).join("")
+    :`<option value="">(لا توجد فترات)</option>`;
+  if(cur) sel.value=cur; }
+function activeCommittees(session){ const nums=String(session.active||"").split(/[^0-9]+/).map(x=>parseInt(x,10)).filter(Boolean);
+  const list=nums.length? state.committees.filter(c=>nums.includes(c.num)) : state.committees.slice();
+  return list.sort((a,b)=>a.num-b.num); }
+function parseStudents(){ const out=[];
+  for(const line of String(state.studentsText||"").split(/\r?\n/)){ const t=line.trim(); if(!t) continue;
+    const m=/^(\d+)\s*[-–:،]?\s*(.*)$/.exec(t);
+    if(m&&m[2]) out.push({seat:parseInt(m[1],10),name:m[2].trim()});
+    else out.push({seat:out.length+1,name:t}); }
+  return out.sort((a,b)=>a.seat-b.seat); }
+function studentRows(minRows){ const st=parseStudents();
+  if(st.length) return st;
+  const rows=[]; const total=state.committees.reduce((s,c)=>s+(+c.students||0),0);
+  const n=Math.max(minRows||20,Math.min(total||0,60));
+  let seat=state.committees.length?Math.min(...state.committees.map(c=>+c.seatFrom||1)):1;
+  for(let i=0;i<n;i++) rows.push({seat:seat+i,name:""});
+  return rows; }
+
+/* ================= التوزيع التلقائي ================= */
+function staffById(id){ return state.staff.find(p=>p.id===id); }
+function subjectClash(p,session){ const a=norm(p.subject),b=norm(session.subject);
+  return !!(a&&b&&(a===b||a.includes(b)||b.includes(a))); }
+function violations(p,session,committeeNums,checkSubject){ const v=[];
+  if(isBarred(p)) v.push("لديه مانع/حرمان: "+p.barred);
+  const rel=relativeCommittees(p).filter(n=>committeeNums.includes(n));
+  if(rel.length) v.push("قريب في اللجنة رقم "+rel.join("، "));
+  if(checkSubject&&subjectClash(p,session)) v.push("معلم مادة "+session.subject+" في فترة مادته");
+  return v; }
+function distribute(){ const warnings=[];
+  if(!state.staff.length){ msg("#distMsg","أضف بيانات العاملين أولًا من الخطوة ٢.","err"); return; }
+  if(!state.committees.length||!state.sessions.length){ msg("#distMsg","أنشئ اللجان وفترات الامتحان أولًا من الخطوة ٣.","err"); return; }
+  state.options={reserve:Math.max(0,parseInt($("#optReserve").value,10)||0),
+    security:Math.max(0,parseInt($("#optSecurity").value,10)||0),
+    obs:Math.max(1,parseInt($("#optObs").value,10)||2)};
+  const loads={},lastCommittee={};
+  state.staff.forEach(p=>loads[p.id]=0);
+  const newAssign={};
+  state.sessions.forEach((session,si)=>{
+    const committees=activeCommittees(session);
+    const floors=[...new Set(committees.map(c=>c.floor))].sort((a,b)=>a-b);
+    const prev=state.assignments[session.id]||{};
+    const a={head:"",first:"",floors:{},obs:{},reserve:[],security:[],locked:prev.locked||{},emergency:{}};
+    const used=new Set();
+    const takeLocked=(key,get,set)=>{ if(a.locked[key]){ const id=get(prev); if(id&&staffById(id)){ set(id); used.add(id); loads[id]++; return true; } } return false; };
+    function pick(roleWanted,committeeNums,checkSubject,committeeNum){
+      const pool=state.staff.filter(p=>!used.has(p.id));
+      if(!pool.length) return {id:"",emergency:"نقص في عدد العاملين — لا يوجد فرد متاح"};
+      const scored=pool.map(p=>{ const v=violations(p,session,committeeNums,checkSubject);
+        let score=loads[p.id]*10+v.length*1000;
+        if(roleWanted&&p.role===roleWanted) score-=50;
+        if(roleWanted==="ملاحظ"&&["عضو كنترول","إداري"].includes(p.role)) score+=30;
+        if(["رئيس لجنة","مراقب أول"].includes(p.role)&&roleWanted==="ملاحظ") score+=60;
+        if(committeeNum&&lastCommittee[p.id]===committeeNum) score+=25; /* تناوب */
+        score+=((si*7+ (p.name.length))%5); /* كسر تعادل ثابت */
+        return {p,v,score}; }).sort((x,y)=>x.score-y.score);
+      const best=scored[0]; used.add(best.p.id); loads[best.p.id]++;
+      if(committeeNum) lastCommittee[best.p.id]=committeeNum;
+      return {id:best.p.id,emergency:best.v.length?("تعيين اضطراري — "+best.v.join("؛ ")+" — عالجه قبل الاعتماد"):""}; }
+    const allNums=committees.map(c=>c.num);
+    if(!takeLocked("head",p=>p.head,id=>a.head=id)){ const r=pick("رئيس لجنة",allNums,false);
+      a.head=r.id; if(r.emergency)a.emergency.head=r.emergency; }
+    if(!takeLocked("first",p=>p.first,id=>a.first=id)){ const r=pick("مراقب أول",allNums,false);
+      a.first=r.id; if(r.emergency)a.emergency.first=r.emergency; }
+    floors.forEach(f=>{ const key="floor-"+f, nums=committees.filter(c=>c.floor===f).map(c=>c.num);
+      if(!takeLocked(key,p=>(p.floors||{})[f],id=>a.floors[f]=id)){
+        const r=pick("مراقب دور",nums,true); a.floors[f]=r.id; if(r.emergency)a.emergency[key]=r.emergency; } });
+    committees.forEach(c=>{ a.obs[c.id]=[];
+      for(let k=0;k<state.options.obs;k++){ const key="obs-"+c.id+"-"+k;
+        if(!takeLocked(key,p=>((p.obs||{})[c.id]||[])[k],id=>a.obs[c.id][k]=id)){
+          const r=pick("ملاحظ",[c.num],true,c.num); a.obs[c.id][k]=r.id;
+          if(r.emergency)a.emergency[key]=r.emergency; } } });
+    for(let k=0;k<state.options.security;k++){ const key="sec-"+k;
+      if(!takeLocked(key,p=>(p.security||[])[k],id=>a.security[k]=id)){
+        const r=pick("أمن",[],false); a.security[k]=r.id; if(r.emergency)a.emergency[key]=r.emergency; } }
+    for(let k=0;k<state.options.reserve;k++){ const key="res-"+k;
+      if(!takeLocked(key,p=>(p.reserve||[])[k],id=>a.reserve[k]=id)){
+        const r=pick("ملاحظ",[],true); a.reserve[k]=r.id; if(r.emergency)a.emergency[key]=r.emergency; } }
+    const needed=2+floors.length+committees.length*state.options.obs+state.options.security+state.options.reserve;
+    if(needed>state.staff.length) warnings.push("فترة "+session.subject+" ("+fmtDate(session.date)+
+      "): المطلوب "+needed+" فردًا والمتاح "+state.staff.length+" — يوجد نقص "+(needed-state.staff.length)+".");
+    const em=Object.keys(a.emergency).length;
+    if(em) warnings.push("فترة "+session.subject+": "+em+" خانة بتعيين اضطراري معلّمة بالأحمر تحتاج معالجة.");
+    newAssign[session.id]=a; });
+  state.assignments=newAssign; save(); renderStats(); renderAssignments();
+  msg("#distMsg",warnings.length? "<b>تم التوزيع مع تنبيهات:</b><br>"+warnings.map(esc).join("<br>")
+    :"<b>تم التوزيع بنجاح</b> دون تعارض مع قيود القرابة والمادة والموانع، وبأحمال متوازنة.",
+    warnings.length?"warn":"ok"); }
+function slotSelect(sessionId,key,currentId){ const opts=[`<option value="">— غير معيّن —</option>`]
+  .concat(state.staff.map(p=>`<option value="${p.id}" ${p.id===currentId?"selected":""}>${esc(p.name)} (${esc(p.role)})</option>`));
+  return `<select data-slot="${key}" data-session="${sessionId}">${opts.join("")}</select>`; }
+function lockBtn(sessionId,key,locked){ return `<button class="iconbtn ${locked?"locked":""}" data-lock="${key}" data-session="${sessionId}"
+  title="${locked?"خانة مثبتة — لن تتغير عند إعادة التوليد":"تثبيت الخانة عند إعادة التوليد"}">${locked?"مثبتة":"تثبيت"}</button>`; }
+function emergencyTag(a,key){ return a.emergency&&a.emergency[key]?
+  `<div><span class="tag red">${esc(a.emergency[key])}</span></div>`:""; }
+function renderAssignments(){ const box=$("#assignView");
+  if(!state.sessions.length){ box.innerHTML=`<div class="note">أضف فترات الامتحان من الخطوة ٣ أولًا.</div>`; renderLoads(); return; }
+  box.innerHTML=state.sessions.map(session=>{ const a=state.assignments[session.id];
+    const committees=activeCommittees(session);
+    const floors=[...new Set(committees.map(c=>c.floor))].sort((x,y)=>x-y);
+    let h=`<h3>${esc(fmtDate(session.date))} — الفترة ${esc(session.period)} — ${esc(session.subject)}${session.grade?" — "+esc(session.grade):""}</h3>`;
+    if(!a) return h+`<div class="note">لم تُوزع هذه الفترة بعد — اضغط «تنفيذ التوزيع التلقائي».</div>`;
+    h+=`<div class="tblwrap"><table class="data"><tr><th>المهمة</th><th>الاسم (قابل للتعديل اليدوي)</th><th></th></tr>
+      <tr><td><b>رئيس اللجنة</b>${emergencyTag(a,"head")}</td><td>${slotSelect(session.id,"head",a.head)}</td><td>${lockBtn(session.id,"head",a.locked.head)}</td></tr>
+      <tr><td><b>المراقب الأول</b>${emergencyTag(a,"first")}</td><td>${slotSelect(session.id,"first",a.first)}</td><td>${lockBtn(session.id,"first",a.locked.first)}</td></tr>
+      ${floors.map(f=>`<tr><td><b>مراقب الدور ${arNum(f)}</b>${emergencyTag(a,"floor-"+f)}</td>
+        <td>${slotSelect(session.id,"floor-"+f,a.floors[f])}</td><td>${lockBtn(session.id,"floor-"+f,a.locked["floor-"+f])}</td></tr>`).join("")}
+      </table></div>`;
+    h+=`<div class="tblwrap"><table class="data"><tr><th>اللجنة</th><th>الدور</th><th>أرقام الجلوس</th>${Array.from({length:state.options.obs},(_,k)=>`<th>ملاحظ ${arNum(k+1)}</th><th></th>`).join("")}</tr>
+      ${committees.map(c=>`<tr><td><b>${arNum(c.num)}</b></td><td>${arNum(c.floor)}</td><td>${arNum(c.seatFrom)} – ${arNum(c.seatTo)}</td>
+        ${Array.from({length:state.options.obs},(_,k)=>`<td>${slotSelect(session.id,"obs-"+c.id+"-"+k,(a.obs[c.id]||[])[k])}${emergencyTag(a,"obs-"+c.id+"-"+k)}</td>
+        <td>${lockBtn(session.id,"obs-"+c.id+"-"+k,a.locked["obs-"+c.id+"-"+k])}</td>`).join("")}</tr>`).join("")}
+      </table></div>`;
+    h+=`<div class="tblwrap"><table class="data"><tr><th>المهمة</th><th>الاسم</th><th></th></tr>
+      ${(a.security||[]).map((id,k)=>`<tr><td><b>أمن اللجنة ${arNum(k+1)}</b>${emergencyTag(a,"sec-"+k)}</td>
+        <td>${slotSelect(session.id,"sec-"+k,id)}</td><td>${lockBtn(session.id,"sec-"+k,a.locked["sec-"+k])}</td></tr>`).join("")}
+      ${(a.reserve||[]).map((id,k)=>`<tr><td><b>احتياطي ${arNum(k+1)}</b>${emergencyTag(a,"res-"+k)}</td>
+        <td>${slotSelect(session.id,"res-"+k,id)}</td><td>${lockBtn(session.id,"res-"+k,a.locked["res-"+k])}</td></tr>`).join("")}
+      </table></div>`;
+    return h; }).join("");
+  $$("#assignView select[data-slot]").forEach(sel=>sel.onchange=()=>{
+    setSlot(sel.dataset.session,sel.dataset.slot,sel.value); });
+  $$("#assignView [data-lock]").forEach(b=>b.onclick=()=>{ const a=state.assignments[b.dataset.session];
+    a.locked[b.dataset.lock]=!a.locked[b.dataset.lock]; save(); renderAssignments(); });
+  renderLoads(); }
+function setSlot(sessionId,key,staffId){ const a=state.assignments[sessionId]; if(!a) return;
+  const session=state.sessions.find(s=>s.id===sessionId);
+  if(key==="head")a.head=staffId; else if(key==="first")a.first=staffId;
+  else if(key.startsWith("floor-"))a.floors[key.slice(6)]=staffId;
+  else if(key.startsWith("sec-"))a.security[+key.slice(4)]=staffId;
+  else if(key.startsWith("res-"))a.reserve[+key.slice(4)]=staffId;
+  else if(key.startsWith("obs-")){ const parts=key.split("-"); const cid=parts.slice(1,-1).join("-");
+    a.obs[cid]=a.obs[cid]||[]; a.obs[cid][+parts[parts.length-1]]=staffId; }
+  /* إعادة فحص القيود بعد التعديل اليدوي */
+  delete a.emergency[key];
+  const p=staffById(staffId);
+  if(p&&session){ let nums=[],checkSubj=false;
+    if(key.startsWith("obs-")){ const cid=key.split("-").slice(1,-1).join("-");
+      const c=state.committees.find(x=>x.id===cid); nums=c?[c.num]:[]; checkSubj=true; }
+    else if(key.startsWith("floor-")){ const f=+key.slice(6);
+      nums=activeCommittees(session).filter(c=>c.floor===f).map(c=>c.num); checkSubj=true; }
+    else if(key==="head"||key==="first") nums=activeCommittees(session).map(c=>c.num);
+    const v=violations(p,session,nums,checkSubj);
+    const dup=countInSession(a,staffId)>1;
+    if(v.length||dup) a.emergency[key]="تنبيه: "+v.concat(dup?["مكلف بعمل آخر في الفترة نفسها"]:[]).join("؛ "); }
+  save(); renderAssignments(); }
+function countInSession(a,id){ if(!id) return 0; let n=0;
+  if(a.head===id)n++; if(a.first===id)n++;
+  Object.values(a.floors||{}).forEach(x=>{if(x===id)n++;});
+  Object.values(a.obs||{}).forEach(arr=>(arr||[]).forEach(x=>{if(x===id)n++;}));
+  (a.security||[]).forEach(x=>{if(x===id)n++;}); (a.reserve||[]).forEach(x=>{if(x===id)n++;});
+  return n; }
+function computeLoads(){ const loads={}; state.staff.forEach(p=>loads[p.id]={total:0,obs:0,mon:0,other:0});
+  Object.values(state.assignments).forEach(a=>{ const add=(id,k)=>{ if(loads[id]){loads[id].total++;loads[id][k]++;} };
+    add(a.head,"other"); add(a.first,"other");
+    Object.values(a.floors||{}).forEach(id=>add(id,"mon"));
+    Object.values(a.obs||{}).forEach(arr=>(arr||[]).forEach(id=>add(id,"obs")));
+    (a.security||[]).forEach(id=>add(id,"other")); (a.reserve||[]).forEach(id=>add(id,"other")); });
+  return loads; }
+function renderLoads(){ const loads=computeLoads();
+  const list=state.staff.slice().sort((a,b)=>(loads[b.id]?.total||0)-(loads[a.id]?.total||0));
+  $("#loadTable").innerHTML=`<tr><th>الاسم</th><th>الدور المرشح</th><th>ملاحظة</th><th>مراقبة دور</th><th>مهام أخرى</th><th>الإجمالي</th></tr>`+
+   (list.length?list.map(p=>{const l=loads[p.id]||{total:0,obs:0,mon:0,other:0};
+     return `<tr><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td>${arNum(l.obs)}</td><td>${arNum(l.mon)}</td><td>${arNum(l.other)}</td><td><b>${arNum(l.total)}</b></td></tr>`;}).join("")
+   :`<tr><td colspan="6" style="text-align:center;color:var(--muted)">لا يوجد عاملون بعد.</td></tr>`); }
+
+/* ================= الأوراق الإدارية ================= */
+function G(){ return state.general; }
+function examTitle(){ const g=G(); return [g.examType,g.grade,g.term,"للعام الدراسي "+g.year].filter(Boolean).join(" — "); }
+function chosenSession(){ const id=$("#paperSession")?$("#paperSession").value:"";
+  return state.sessions.find(s=>s.id===id)||state.sessions[0]||null; }
+function paperSubject(){ const v=$("#paperSubject")?$("#paperSubject").value.trim():"";
+  const s=chosenSession(); return v||(s?s.subject:""); }
+function nameOf(id){ const p=staffById(id); return p?p.name:""; }
+function headName(){ const s=chosenSession(),a=s?state.assignments[s.id]:null;
+  return G().headName||(a?nameOf(a.head):"")||""; }
+function firstName(){ const s=chosenSession(),a=s?state.assignments[s.id]:null;
+  return G().firstName||(a?nameOf(a.first):"")||""; }
+function controlMembers(){ const m=state.staff.filter(p=>p.role==="عضو كنترول");
+  return m.length?m:state.staff.filter(p=>p.role==="إداري"); }
+function blankRows(n,cols){ return Array.from({length:n},(_,i)=>
+  `<tr><td class="c">${arNum(i+1)}</td>${"<td></td>".repeat(cols)}</tr>`).join(""); }
+function paperHead(title,sub){ const g=G();
+  return `<div class="ph"><div class="g">محافظة ${esc(g.gov||"…………")}</div>
+  <div class="d">${esc(g.directorate||"مديرية التربية والتعليم")}${g.admin?" — "+esc(g.admin):""}</div>
+  <div class="d">${esc(g.school||"مقر اللجنة: …………")}</div>
+  <div class="t">${esc(title)}</div>
+  <div class="s">${esc(sub||examTitle())}</div></div>`; }
+function sigBlock(items){ return `<div class="sig">${items.map(t=>
+  `<div>${esc(t)}<div class="ln">الاسم: ……………………&nbsp;&nbsp; التوقيع: ……………………</div></div>`).join("")}</div>`; }
+function sessionLine(s){ return s?`يوم ${fmtDate(s.date)} — الفترة ${s.period} — مادة ${s.subject}${s.grade?" — "+s.grade:""}`:"يوم …… / …… / …… — الفترة …… — مادة ………………"; }
+function staffTable(list,extraCols){ const rows=list.length?list.map((p,i)=>
+    `<tr><td class="c">${arNum(i+1)}</td><td>${esc(p.name)}</td><td>${esc(p.job)}</td><td>${esc(p.school)}</td>${extraCols?extraCols(p):""}</tr>`).join("")
+  :blankRows(10,3+(extraCols?1:0));
+  return rows; }
+
+const DOCS=[
+ {id:"form-exam",cat:"تشكيلات وإقرارات",title:"تشكيل لجنة الامتحان",gen(){ const s=chosenSession(),a=s?state.assignments[s.id]:null;
+   const committees=s?activeCommittees(s):state.committees;
+   const floors=[...new Set(committees.map(c=>c.floor))].sort((x,y)=>x-y);
+   return paperHead("تشكيل لجنة سير الامتحان")+
+   `<p>تقرر تشكيل لجنة سير ${esc(examTitle())} بمقر ${esc(G().school||"…………")} على النحو التالي، على أن يلتزم الجميع بتعليمات الامتحانات والموانع المقررة:</p>
+   <table><tr><th>المهمة</th><th>الاسم</th><th>الوظيفة / جهة العمل</th><th>التوقيع</th></tr>
+   <tr><td>رئيس اللجنة</td><td>${esc(headName())}</td><td></td><td></td></tr>
+   <tr><td>المراقب الأول</td><td>${esc(firstName())}</td><td></td><td></td></tr>
+   ${floors.map(f=>`<tr><td>مراقب الدور ${arNum(f)}</td><td>${esc(a?nameOf(a.floors[f]):"")}</td><td>${esc(a?(staffById(a.floors[f])||{}).school||"":"")}</td><td></td></tr>`).join("")}
+   ${a?(a.security||[]).map(id=>`<tr><td>أمن اللجنة</td><td>${esc(nameOf(id))}</td><td></td><td></td></tr>`).join(""):""}
+   ${a?(a.reserve||[]).map(id=>`<tr><td>احتياطي</td><td>${esc(nameOf(id))}</td><td></td><td></td></tr>`).join(""):""}
+   </table><p>عدد اللجان الفرعية: <b>${arNum(committees.length)}</b> لجنة، وإجمالي الطلاب: <b>${arNum(committees.reduce((x,c)=>x+(+c.students||0),0))}</b> طالبًا. ويُرفق كشف توزيع الملاحظين والمراقبين اليومي.</p>`
+   +sigBlock(["رئيس اللجنة","مدير المدرسة / مدير عام الإدارة"]); }},
+ {id:"form-control",cat:"تشكيلات وإقرارات",title:"تشكيل لجنة النظام والمراقبة (الكنترول)",gen(){
+   const members=controlMembers();
+   return paperHead("تشكيل لجنة النظام والمراقبة (الكنترول)")+
+   `<p>تقرر تشكيل لجنة النظام والمراقبة لأعمال ${esc(examTitle())} على النحو التالي:</p>
+   <table><tr><th class="c">م</th><th>الاسم</th><th>الوظيفة</th><th>جهة العمل</th><th>الصفة باللجنة</th><th>التوقيع</th></tr>
+   <tr><td class="c">${arNum(1)}</td><td>${esc(G().controlHead||"")}</td><td></td><td></td><td>رئيس اللجنة</td><td></td></tr>
+   ${members.length?members.map((p,i)=>`<tr><td class="c">${arNum(i+2)}</td><td>${esc(p.name)}</td><td>${esc(p.job)}</td><td>${esc(p.school)}</td><td>عضو</td><td></td></tr>`).join(""):blankRows(6,5)}
+   </table>
+   <p>تتولى اللجنة: استلام مظاريف الأسئلة ونماذج الإجابة وحفظها، فرز أوراق الإجابة وترقيمها سريًا، توزيعها على المصححين واستلامها، مراجعة الرصد والتجميع، إعداد كشوف النتيجة، وحفظ جميع الأوراق بحجرة الكنترول المشمعة. ولا يجوز دخول حجرة الكنترول لغير أعضائها إلا بمحضر.</p>`
+   +sigBlock(["رئيس لجنة النظام والمراقبة","مدير المدرسة / مدير عام الإدارة"]); }},
+ {id:"control-tasks",cat:"تشكيلات وإقرارات",title:"توزيع العمل على أعضاء الكنترول",gen(){
+   const members=controlMembers(); const tasks=["استلام مظاريف الأسئلة ونماذج الإجابة وتسجيلها بسجل التسليم والتسلم",
+     "فتح مظاريف الأسئلة وتوزيعها على اللجان الفرعية","استلام أوراق الإجابة من الملاحظين وعدّها ومطابقتها بكشوف الغياب",
+     "فرز أوراق الإجابة وترقيمها بالأرقام السرية","توزيع أوراق الإجابة على المصححين واستلامها بمحاضر",
+     "مراجعة تقدير الدرجات ومراجعة 10%","رصد الدرجات بكشوف الرصد","تجميع النتيجة ومراجعتها",
+     "إعداد كشوف الناجحين والراسبين والغائبين وبطاقات الإخطار","تشميع حجرة الكنترول وفتحها بمحاضر يومية",
+     "حفظ الأوراق والمظاريف وترتيبها بالأرشيف","أعمال إدارية وكتابية مساعدة"];
+   return paperHead("توزيع العمل داخل لجنة النظام والمراقبة")+
+   `<table><tr><th class="c">م</th><th>العمل المكلف به</th><th>القائم بالعمل</th><th>التوقيع بالعلم</th></tr>
+   ${tasks.map((t,i)=>{ const m=members.length?members[i%members.length]:null;
+     return `<tr><td class="c">${arNum(i+1)}</td><td>${esc(t)}</td><td>${esc(m?m.name:"")}</td><td></td></tr>`;}).join("")}
+   </table><p>يُحظر على أعضاء اللجنة اصطحاب الهواتف المحمولة داخل حجرة الكنترول، ويلتزم كل عضو بسرية الأعمال وعدم إفشاء أي بيانات تخص الامتحان.</p>`
+   +sigBlock(["رئيس لجنة النظام والمراقبة"]); }},
+ {id:"iqrar",cat:"تشكيلات وإقرارات",title:"إقرار موانع وقرابة",gen(){
+   const list=state.staff;
+   return paperHead("إقرار بعدم وجود موانع")+
+   `<p>أقر أنا الموقع أدناه بأنه لا توجد بيني وبين أي من الطلاب المتقدمين لأداء ${esc(examTitle())} صلة قرابة حتى الدرجة الرابعة على مستوى اللجنة التي أعمل بها (وحتى الدرجة الثانية على المستوى الأوسع للفئات المقررة في الشهادات)، وأني غير محروم من أعمال الامتحانات طبقًا للقرار الوزاري 113 لسنة 1992، وغير محال لمحاكمة تأديبية أو جنائية في جريمة تتعلق بأعمال الامتحانات أو تمس الشرف والأمانة، وأني لن أجمع بين أكثر من عمل من أعمال الامتحانات في الفترة نفسها. وإذا طرأ مانع أتعهد بإخطار رئيس اللجنة ولجنة الإدارة فورًا. وهذا إقرار مني بذلك.</p>
+   <table><tr><th class="c">م</th><th>الاسم</th><th>الوظيفة / جهة العمل</th><th>العمل المكلف به</th><th>التوقيع</th></tr>
+   ${list.length?list.map((p,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(p.name)}</td><td>${esc(p.job)}${p.school?" — "+esc(p.school):""}</td><td>${esc(p.role)}</td><td></td></tr>`).join(""):blankRows(12,4)}
+   </table>`+sigBlock(["رئيس اللجنة"]); }},
+ {id:"daily-dist",cat:"كشوف يومية",title:"كشف توزيع الملاحظين والمراقبين اليومي",gen(){
+   const s=chosenSession(),a=s?state.assignments[s.id]:null;
+   const committees=s?activeCommittees(s):state.committees;
+   return paperHead("كشف توزيع الملاحظين والمراقبين",sessionLine(s))+
+   `<p>رئيس اللجنة: <b>${esc(headName())}</b> &nbsp;|&nbsp; المراقب الأول: <b>${esc(firstName())}</b></p>
+   <table><tr><th class="c">اللجنة</th><th class="c">الدور</th><th class="c">أرقام الجلوس</th><th>مراقب الدور</th>${Array.from({length:state.options.obs},(_,k)=>`<th>ملاحظ ${arNum(k+1)}</th>`).join("")}<th>توقيع الملاحظين</th></tr>
+   ${committees.map(c=>`<tr><td class="c"><b>${arNum(c.num)}</b></td><td class="c">${arNum(c.floor)}</td>
+     <td class="c">${arNum(c.seatFrom)} – ${arNum(c.seatTo)}</td>
+     <td>${esc(a?nameOf(a.floors[c.floor]):"")}</td>
+     ${Array.from({length:state.options.obs},(_,k)=>`<td>${esc(a?nameOf((a.obs[c.id]||[])[k]):"")}</td>`).join("")}<td></td></tr>`).join("")}
+   </table>
+   <p>الاحتياطي: <b>${esc(a?(a.reserve||[]).map(nameOf).filter(Boolean).join("، "):"")}</b> &nbsp;|&nbsp; أمن اللجنة: <b>${esc(a?(a.security||[]).map(nameOf).filter(Boolean).join("، "):"")}</b></p>`
+   +sigBlock(["المراقب الأول","رئيس اللجنة"]); }},
+ {id:"attendance",cat:"كشوف يومية",title:"كشف حضور وانصراف المنتدبين",gen(){
+   const s=chosenSession(); const list=state.staff;
+   return paperHead("كشف حضور وانصراف العاملين بلجنة الامتحان",sessionLine(s))+
+   `<table><tr><th class="c">م</th><th>الاسم</th><th>العمل المكلف به</th><th class="c">وقت الحضور</th><th>توقيع الحضور</th><th class="c">وقت الانصراف</th><th>توقيع الانصراف</th></tr>
+   ${list.length?list.map((p,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td></td><td></td><td></td><td></td></tr>`).join(""):blankRows(15,6)}
+   </table>`+sigBlock(["المراقب الأول","رئيس اللجنة"]); }},
+ {id:"monada",cat:"كشوف يومية",title:"كشف مناداة الطلاب",gen(){
+   const rows=studentRows(25); const s=chosenSession();
+   return paperHead("كشف مناداة الطلاب",sessionLine(s))+
+   `<table><tr><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">حاضر / غائب</th><th>توقيع الطالب</th><th>ملاحظات</th></tr>
+   ${rows.map(r=>`<tr><td class="c">${arNum(r.seat)}</td><td>${esc(r.name)}</td><td></td><td></td><td></td></tr>`).join("")}
+   </table>`+sigBlock(["ملاحظ اللجنة","مراقب الدور"]); }},
+ {id:"absence",cat:"كشوف يومية",title:"استمارة غياب يومية",gen(){
+   const s=chosenSession(); const committees=s?activeCommittees(s):state.committees;
+   return paperHead("استمارة غياب الطلاب اليومية",sessionLine(s))+
+   `<table><tr><th class="c">اللجنة</th><th class="c">إجمالي الطلاب</th><th class="c">الحاضرون</th><th class="c">الغائبون</th><th>أرقام جلوس الغائبين</th><th>توقيع الملاحظ</th></tr>
+   ${committees.map(c=>`<tr><td class="c"><b>${arNum(c.num)}</b></td><td class="c">${arNum(c.students)}</td><td></td><td></td><td></td><td></td></tr>`).join("")}
+   <tr><td class="c"><b>الإجمالي</b></td><td class="c"><b>${arNum(committees.reduce((x,c)=>x+(+c.students||0),0))}</b></td><td></td><td></td><td></td><td></td></tr>
+   </table><p>أسماء الغائبين بالكامل (إن وجد): ………………………………………………………………………………………………………………………………</p>`
+   +sigBlock(["مراقب الدور","المراقب الأول","رئيس اللجنة"]); }},
+ {id:"open-env",cat:"محاضر الكنترول",title:"محضر فتح مظروف أسئلة",gen(){
+   const s=chosenSession(),a=s?state.assignments[s.id]:null;
+   const committees=s?activeCommittees(s):state.committees;
+   return paperHead("محضر فتح مظاريف الأسئلة",sessionLine(s))+
+   `<p>في يوم ${esc(s?fmtDate(s.date):"…… / …… / ……")} وقبل بدء الامتحان بخمس دقائق، فُتحت مظاريف أسئلة مادة <b>${esc(s?s.subject:paperSubject())}</b> داخل اللجان الفرعية بمعرفة الملاحظين، بعد التأكد من سلامة المظاريف وأختامها، ووُزعت أوراق الأسئلة على الطلاب في الموعد المحدد. وبيانها:</p>
+   <table><tr><th class="c">اللجنة</th><th class="c">أرقام الجلوس</th><th class="c">عدد أوراق الأسئلة بالمظروف</th><th>اسم الملاحظ</th><th>توقيعه</th><th>مراقب الدور وتوقيعه</th></tr>
+   ${committees.map(c=>`<tr><td class="c"><b>${arNum(c.num)}</b></td><td class="c">${arNum(c.seatFrom)} – ${arNum(c.seatTo)}</td><td></td>
+     <td>${esc(a?nameOf((a.obs[c.id]||[])[0]):"")}</td><td></td><td>${esc(a?nameOf(a.floors[c.floor]):"")}</td></tr>`).join("")}
+   </table><p>ملاحظات على حالة المظاريف أو العدد: ………………………………………………………………………………………………………………………………</p>`
+   +sigBlock(["المراقب الأول","رئيس اللجنة"]); }},
+ {id:"open-model",cat:"محاضر الكنترول",title:"محضر فتح نموذج إجابة",gen(){
+   return paperHead("محضر فتح نموذج الإجابة")+
+   `<p>في يوم <span class="blank"></span> الساعة <span class="blank" style="min-width:90px"></span>، وبحضور لجنة النظام والمراقبة، فُتح مظروف نموذج إجابة مادة <b>${esc(paperSubject()||"………………")}</b> الخاص بـ${esc(examTitle())}، وكان المظروف سليمًا ومشمعًا، وسُلّم النموذج إلى رئيس لجنة تقدير الدرجات للعمل بموجبه، على أن يُحفظ بحجرة الكنترول ولا يخرج منها.</p>
+   <table><tr><th class="c">م</th><th>الاسم</th><th>الصفة</th><th>التوقيع</th></tr>
+   <tr><td class="c">${arNum(1)}</td><td>${esc(G().controlHead||"")}</td><td>رئيس لجنة النظام والمراقبة</td><td></td></tr>
+   ${controlMembers().slice(0,4).map((p,i)=>`<tr><td class="c">${arNum(i+2)}</td><td>${esc(p.name)}</td><td>عضو كنترول</td><td></td></tr>`).join("")}
+   <tr><td class="c">${arNum(6)}</td><td></td><td>رئيس لجنة تقدير الدرجات</td><td></td></tr></table>`
+   +sigBlock(["رئيس لجنة النظام والمراقبة","رئيس اللجنة"]); }},
+ {id:"receive-papers",cat:"محاضر الكنترول",title:"محضر استلام أوراق إجابة للتصحيح",gen(){
+   return paperHead("محضر تسليم وتسلم أوراق إجابة للتصحيح")+
+   `<p>استلمت لجنة تقدير درجات مادة <b>${esc(paperSubject()||"………………")}</b> من لجنة النظام والمراقبة أوراق إجابة ${esc(examTitle())} لتصحيحها وفق نموذج الإجابة المعتمد، وبيانها:</p>
+   <table><tr><th class="c">م</th><th>اللجنة / المجموعة</th><th class="c">أرقام الجلوس من – إلى</th><th class="c">عدد الأوراق</th><th>المصحح المستلم</th><th>توقيعه</th></tr>
+   ${state.committees.length?state.committees.map((c,i)=>`<tr><td class="c">${arNum(i+1)}</td><td class="c">لجنة ${arNum(c.num)}</td><td class="c">${arNum(c.seatFrom)} – ${arNum(c.seatTo)}</td><td></td><td></td><td></td></tr>`).join(""):blankRows(8,5)}
+   </table><p>يلتزم المصحح بعدم اصطحاب أوراق الإجابة خارج مقر التصحيح، وإعادتها كاملة بعد الانتهاء مع كشف الدرجات موقعًا منه ومن المراجع.</p>`
+   +sigBlock(["رئيس لجنة النظام والمراقبة","رئيس لجنة تقدير الدرجات"]); }},
+ {id:"grading",cat:"محاضر الكنترول",title:"محضر تقدير درجات",gen(){
+   return paperHead("محضر تقدير الدرجات")+
+   `<p>اجتمعت لجنة تقدير درجات مادة <b>${esc(paperSubject()||"………………")}</b> لتصحيح أوراق إجابة ${esc(examTitle())} وفق نموذج الإجابة وتوزيع الدرجات المعتمد، بعد عقد جلسة تنسيق بين المصححين على عينة من الأوراق. وبيان أعضاء اللجنة والأوراق المسندة لكل مصحح:</p>
+   <table><tr><th class="c">م</th><th>اسم المصحح</th><th>جهة العمل</th><th class="c">عدد الأوراق</th><th>أرقام الجلوس / السرية من – إلى</th><th>التوقيع</th></tr>
+   ${blankRows(10,5)}</table>
+   <p>النهاية العظمى للمادة: <span class="blank" style="min-width:90px"></span> درجة، ودرجة النجاح: <span class="blank" style="min-width:90px"></span> درجة. بدأ التصحيح يوم <span class="blank"></span> وانتهى يوم <span class="blank"></span>.</p>`
+   +sigBlock(["رئيس لجنة تقدير الدرجات","رئيس لجنة النظام والمراقبة"]); }},
+ {id:"review10",cat:"محاضر الكنترول",title:"محضر مراجعة 10%",gen(){
+   return paperHead("محضر مراجعة نسبة 10% من أوراق الإجابة")+
+   `<p>قامت لجنة النظام والمراقبة بمراجعة نسبة 10% من أوراق إجابة مادة <b>${esc(paperSubject()||"………………")}</b> بعد تصحيحها، للتأكد من مطابقة التصحيح لنموذج الإجابة وصحة جمع الدرجات ورصدها. وبيان العينة المراجعة:</p>
+   <table><tr><th class="c">م</th><th class="c">الرقم السري / الجلوس</th><th>المصحح</th><th class="c">الدرجة قبل المراجعة</th><th class="c">الدرجة بعد المراجعة</th><th>المراجع وتوقيعه</th></tr>
+   ${blankRows(12,5)}</table>
+   <p>نتيجة المراجعة: <span class="blank" style="min-width:320px"></span></p>`
+   +sigBlock(["عضو الكنترول المراجع","رئيس لجنة النظام والمراقبة"]); }},
+ {id:"sorting",cat:"محاضر الكنترول",title:"محضر فرز أوراق إجابة",gen(){
+   const s=chosenSession(); const committees=s?activeCommittees(s):state.committees;
+   return paperHead("محضر فرز أوراق الإجابة",sessionLine(s))+
+   `<p>قامت لجنة النظام والمراقبة بفرز أوراق إجابة مادة <b>${esc(s?s.subject:paperSubject())}</b> وعدّها ومطابقتها بكشوف الغياب، ثم ترقيمها بالأرقام السرية وتجهيزها للتصحيح. وبيان الفرز:</p>
+   <table><tr><th class="c">اللجنة</th><th class="c">إجمالي الطلاب</th><th class="c">الحاضرون</th><th class="c">عدد أوراق الإجابة</th><th class="c">الأرقام السرية من – إلى</th><th>القائم بالفرز وتوقيعه</th></tr>
+   ${committees.map(c=>`<tr><td class="c"><b>${arNum(c.num)}</b></td><td class="c">${arNum(c.students)}</td><td></td><td></td><td></td><td></td></tr>`).join("")}
+   </table><p>ملاحظات (أوراق تالفة / محاضر إثبات حالة مرفقة): ……………………………………………………………………………………………………</p>`
+   +sigBlock(["عضو الكنترول","رئيس لجنة النظام والمراقبة"]); }},
+ {id:"envelopes-log",cat:"محاضر الكنترول",title:"سجل تسليم وتسلم مظاريف",gen(){
+   return paperHead("سجل تسليم وتسلم المظاريف")+
+   `<table><tr><th class="c">م</th><th>اليوم والتاريخ</th><th>بيان المظروف (أسئلة / إجابة / نموذج)</th><th class="c">العدد</th><th>المسلِّم وتوقيعه</th><th>المستلم وتوقيعه</th><th class="c">الساعة</th></tr>
+   ${state.sessions.length?state.sessions.map((s,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(fmtDate(s.date))}</td><td>مظاريف أسئلة مادة ${esc(s.subject)} — الفترة ${esc(s.period)}</td><td></td><td></td><td></td><td></td></tr>`).join(""):blankRows(10,6)}
+   ${blankRows(6,6)}</table>`+sigBlock(["رئيس لجنة النظام والمراقبة","رئيس اللجنة"]); }},
+ {id:"control-room",cat:"محاضر الكنترول",title:"محضر فتح / غلق وتشميع حجرة الكنترول",gen(){
+   return paperHead("محضر فتح وغلق وتشميع حجرة الكنترول")+
+   `<p><b>أولًا — الفتح:</b> في يوم <span class="blank"></span> الساعة <span class="blank" style="min-width:90px"></span>، فُتحت حجرة الكنترول بمعرفة لجنة النظام والمراقبة، وكانت الأختام والتشميع سليمة ولم يطرأ عليها عبث، وذلك لمباشرة أعمال ${esc(examTitle())}.</p>
+   <p><b>ثانيًا — الغلق والتشميع:</b> وفي نهاية العمل يوم <span class="blank"></span> الساعة <span class="blank" style="min-width:90px"></span>، أُغلقت حجرة الكنترول وشُمّعت بالشمع الأحمر بعد حفظ جميع المظاريف وأوراق الإجابة بداخلها، وسُلّم المفتاح إلى <span class="blank"></span>.</p>
+   <table><tr><th class="c">م</th><th>الاسم</th><th>الصفة</th><th>توقيع الفتح</th><th>توقيع الغلق والتشميع</th></tr>
+   <tr><td class="c">${arNum(1)}</td><td>${esc(G().controlHead||"")}</td><td>رئيس الكنترول</td><td></td><td></td></tr>
+   ${controlMembers().slice(0,5).map((p,i)=>`<tr><td class="c">${arNum(i+2)}</td><td>${esc(p.name)}</td><td>عضو كنترول</td><td></td><td></td></tr>`).join("")}
+   <tr><td class="c">${arNum(8)}</td><td>${esc(headName())}</td><td>رئيس اللجنة</td><td></td><td></td></tr></table>`
+   +sigBlock(["رئيس لجنة النظام والمراقبة","رئيس اللجنة"]); }},
+ {id:"incident",cat:"محاضر الكنترول",title:"محضر إثبات حالة",gen(){
+   const s=chosenSession();
+   return paperHead("محضر إثبات حالة",sessionLine(s))+
+   `<p>إنه في يوم ${esc(s?fmtDate(s.date):"…… / …… / ……")} الساعة <span class="blank" style="min-width:90px"></span>، وبلجنة الامتحان رقم <span class="blank" style="min-width:80px"></span>، أثبتنا نحن الموقعين أدناه ما يلي:</p>
+   <p>اسم الطالب: <span class="blank" style="min-width:260px"></span> &nbsp; رقم الجلوس: <span class="blank" style="min-width:110px"></span> &nbsp; الصف: <span class="blank" style="min-width:150px"></span></p>
+   <p>الواقعة: …………………………………………………………………………………………………………………………………………………………………………</p>
+   <p>……………………………………………………………………………………………………………………………………………………………………………………</p>
+   <p>……………………………………………………………………………………………………………………………………………………………………………………</p>
+   <p>وقد اتُّخذ الإجراء التالي وفق تعليمات الامتحانات: ……………………………………………………………………………………………………</p>
+   <p>وأُرفق بالمحضر: <span class="blank" style="min-width:300px"></span>، وأُقفل المحضر على ذلك في ساعته وتاريخه.</p>
+   <table><tr><th class="c">م</th><th>الاسم</th><th>الصفة</th><th>التوقيع</th></tr>
+   ${blankRows(4,3)}</table>`+sigBlock(["مراقب الدور","المراقب الأول","رئيس اللجنة"]); }},
+ {id:"instructions",cat:"تعليمات وأدلة",title:"تعليمات الملاحظين والمراقبين",gen(){
+   return paperHead("تعليمات للملاحظين والمراقبين")+
+   `<p>على جميع العاملين بلجنة سير ${esc(examTitle())} الالتزام بما يلي:</p><ul>
+   <li>الحضور قبل بدء الامتحان بوقت كافٍ والتوقيع بدفتر الحضور والانصراف، وعدم مغادرة اللجنة إلا بإذن رئيسها.</li>
+   <li>يُمنع منعًا باتًا اصطحاب الهواتف المحمولة داخل اللجان للطلاب والقائمين على الامتحان.</li>
+   <li>لا يلاحظ معلم مادةٍ في فترة امتحان مادته، ولا يدخل ملاحظ لجنةً بها قريب له حتى الدرجة الرابعة؛ ومن يطرأ له مانع يُخطر رئيس اللجنة فورًا.</li>
+   <li>فتح مظروف الأسئلة داخل اللجنة الفرعية قبل بدء الامتحان بخمس دقائق وبمحضر فتح، والتأكد من سلامة المظروف وعدد الأوراق.</li>
+   <li>المناداة على الطلاب ومطابقة أرقام الجلوس وبطاقاتهم، وتسجيل الغياب باستمارة الغياب اليومية.</li>
+   <li>توزيع أوراق الأسئلة والإجابة في الموعد المحدد، وعدم شرح أي سؤال أو الإجابة عن استفسارات تتعلق بالمادة.</li>
+   <li>منع الغش بجميع صوره، وتحرير محضر إثبات حالة عند أي مخالفة وإخطار مراقب الدور ورئيس اللجنة.</li>
+   <li>عدم السماح بخروج أي طالب قبل مضي نصف الوقت، وبعد تسليم ورقة الإجابة والتوقيع بكشف المناداة.</li>
+   <li>في نهاية الوقت: جمع أوراق الإجابة وعدّها ومطابقتها بعدد الحاضرين، وتسليمها لمراقب الدور ثم للكنترول بمحضر.</li>
+   <li>لا يُقبل الاعتذار عن العمل باللجنة إلا عن طريق القومسيون الطبي، والتخلف يعرض صاحبه للمساءلة.</li></ul>
+   <p>وقّعنا بالعلم والالتزام:</p>
+   <table><tr><th class="c">م</th><th>الاسم</th><th>العمل المكلف به</th><th>التوقيع بالعلم</th></tr>
+   ${state.staff.length?state.staff.map((p,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td></td></tr>`).join(""):blankRows(12,3)}
+   </table>`+sigBlock(["رئيس اللجنة"]); }},
+ {id:"seat-numbers",cat:"كشوف الطلاب والنتيجة",title:"كشف أرقام جلوس",gen(){
+   const rows=studentRows(30);
+   return paperHead("كشف أرقام جلوس الطلاب")+
+   `<table><tr><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">اللجنة</th><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">اللجنة</th></tr>
+   ${Array.from({length:Math.ceil(rows.length/2)},(_,i)=>{ const a=rows[i],b=rows[i+Math.ceil(rows.length/2)];
+     const com=r=>{ const c=state.committees.find(x=>r&&r.seat>=x.seatFrom&&r.seat<=x.seatTo); return c?arNum(c.num):""; };
+     return `<tr><td class="c">${a?arNum(a.seat):""}</td><td>${esc(a?a.name:"")}</td><td class="c">${com(a)}</td>
+     <td class="c">${b?arNum(b.seat):""}</td><td>${esc(b?b.name:"")}</td><td class="c">${com(b)}</td></tr>`;}).join("")}
+   </table>`+sigBlock(["رئيس لجنة النظام والمراقبة","مدير المدرسة"]); }},
+ {id:"secret-numbers",cat:"كشوف الطلاب والنتيجة",title:"كشف أرقام سرية",gen(){
+   const rows=studentRows(30);
+   return paperHead("كشف الأرقام السرية","يُحفظ بحجرة الكنترول ولا يطلع عليه المصححون")+
+   `<table><tr><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">الرقم السري</th><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">الرقم السري</th></tr>
+   ${Array.from({length:Math.ceil(rows.length/2)},(_,i)=>{ const a=rows[i],b=rows[i+Math.ceil(rows.length/2)];
+     return `<tr><td class="c">${a?arNum(a.seat):""}</td><td>${esc(a?a.name:"")}</td><td></td>
+     <td class="c">${b?arNum(b.seat):""}</td><td>${esc(b?b.name:"")}</td><td></td></tr>`;}).join("")}
+   </table>`+sigBlock(["رئيس لجنة النظام والمراقبة"]); }},
+ {id:"marks",cat:"كشوف الطلاب والنتيجة",title:"كشف رصد درجات مادة",gen(){
+   const rows=studentRows(30);
+   return paperHead("كشف رصد درجات مادة "+(paperSubject()||"………………"))+
+   `<p>النهاية العظمى: <span class="blank" style="min-width:80px"></span> &nbsp; درجة النجاح: <span class="blank" style="min-width:80px"></span> &nbsp; الصف: ${esc(G().grade||"…………")}</p>
+   <table><tr><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">الرقم السري</th><th class="c">الدرجة بالأرقام</th><th>الدرجة بالحروف</th><th class="c">ناجح / راسب / غائب</th></tr>
+   ${rows.map(r=>`<tr><td class="c">${arNum(r.seat)}</td><td>${esc(r.name)}</td><td></td><td></td><td></td><td></td></tr>`).join("")}
+   </table>`+sigBlock(["الراصد","المراجع","رئيس لجنة النظام والمراقبة"]); }},
+ {id:"result-summary",cat:"كشوف الطلاب والنتيجة",title:"كشف تجميع نتيجة",gen(){
+   const rows=studentRows(25);
+   const subjects=[...new Set(state.sessions.map(s=>s.subject).filter(Boolean))];
+   const cols=subjects.length?subjects:["المادة الأولى","المادة الثانية","المادة الثالثة","المادة الرابعة"];
+   return paperHead("كشف تجميع نتيجة الطلاب")+
+   `<div style="overflow-x:auto"><table><tr><th class="c">رقم الجلوس</th><th>اسم الطالب</th>
+   ${cols.map(s=>`<th class="c">${esc(s)}</th>`).join("")}<th class="c">المجموع</th><th class="c">النسبة %</th><th class="c">الحالة</th></tr>
+   ${rows.map(r=>`<tr><td class="c">${arNum(r.seat)}</td><td>${esc(r.name)}</td>${"<td></td>".repeat(cols.length+3)}</tr>`).join("")}
+   </table></div>`+sigBlock(["المجمع","المراجع","رئيس لجنة النظام والمراقبة","مدير المدرسة"]); }},
+ {id:"pass-fail",cat:"كشوف الطلاب والنتيجة",title:"كشوف ناجحين / راسبين / غائبين",gen(){
+   const part=(t)=>`<p><b>${t}</b> — العدد: <span class="blank" style="min-width:80px"></span></p>
+     <table><tr><th class="c">م</th><th class="c">رقم الجلوس</th><th>اسم الطالب</th><th class="c">المجموع / الملاحظات</th></tr>${blankRows(10,3)}</table>`;
+   return paperHead("كشوف الناجحين والراسبين والغائبين")+part("أولًا: الناجحون")+part("ثانيًا: الراسبون")+part("ثالثًا: الغائبون")
+   +sigBlock(["رئيس لجنة النظام والمراقبة","مدير المدرسة"]); }},
+ {id:"result-card",cat:"كشوف الطلاب والنتيجة",title:"بطاقة إخطار بالنتيجة",gen(){
+   const rows=studentRows(4).slice(0,4);
+   const subjects=[...new Set(state.sessions.map(s=>s.subject).filter(Boolean))];
+   const cols=subjects.length?subjects:["المادة الأولى","المادة الثانية","المادة الثالثة"];
+   return rows.map(r=>`<div style="border:2px solid #000;padding:14px 18px;margin-bottom:18px">
+     ${paperHead("بطاقة إخطار بنتيجة الطالب")}
+     <p>اسم الطالب: <b>${esc(r.name)||"…………………………………………"}</b> &nbsp; رقم الجلوس: <b>${arNum(r.seat)}</b> &nbsp; الصف: ${esc(G().grade||"…………")}</p>
+     <table><tr><th>المادة</th><th class="c">الدرجة</th><th class="c">النهاية العظمى</th><th class="c">التقدير</th></tr>
+     ${cols.map(s=>`<tr><td>${esc(s)}</td><td></td><td></td><td></td></tr>`).join("")}
+     <tr><td><b>المجموع الكلي</b></td><td></td><td></td><td></td></tr></table>
+     <p>حالة الطالب: ناجح / راسب / له دور ثانٍ في: …………………………</p>
+     ${sigBlock(["رئيس لجنة النظام والمراقبة","مدير المدرسة"])}</div>`).join(""); }},
+ {id:"committee-guide",cat:"تعليمات وأدلة",title:"دليل لجان",gen(){
+   const s=chosenSession(),a=s?state.assignments[s.id]:null;
+   return paperHead("دليل اللجان الفرعية")+
+   `<table><tr><th class="c">اللجنة</th><th class="c">الدور / المكان</th><th class="c">أرقام الجلوس</th><th class="c">عدد الطلاب</th><th>مراقب الدور</th><th>الملاحظون</th></tr>
+   ${state.committees.map(c=>`<tr><td class="c"><b>${arNum(c.num)}</b></td><td class="c">${arNum(c.floor)}</td>
+     <td class="c">${arNum(c.seatFrom)} – ${arNum(c.seatTo)}</td><td class="c">${arNum(c.students)}</td>
+     <td>${esc(a?nameOf(a.floors[c.floor]):"")}</td>
+     <td>${esc(a?(a.obs[c.id]||[]).map(nameOf).filter(Boolean).join(" — "):"")}</td></tr>`).join("")}
+   </table><p>إجمالي الطلاب: <b>${arNum(state.committees.reduce((x,c)=>x+(+c.students||0),0))}</b> طالبًا في <b>${arNum(state.committees.length)}</b> لجنة فرعية.</p>`
+   +sigBlock(["المراقب الأول","رئيس اللجنة"]); }},
+ {id:"envelope-covers",cat:"تعليمات وأدلة",title:"أغلفة مظاريف اللجان",gen(){
+   const s=chosenSession();
+   const list=state.committees.length?state.committees:[{num:1,floor:1,seatFrom:1,seatTo:20,students:20}];
+   return list.map(c=>`<div style="border:2.5px solid #000;padding:20px 24px;margin-bottom:22px;text-align:center">
+     <div style="font-size:19px;font-weight:700">محافظة ${esc(G().gov||"…………")} — ${esc(G().directorate||"مديرية التربية والتعليم")}</div>
+     <div style="font-size:26px;font-weight:800;margin:10px 0">مظروف لجنة الامتحان رقم (${arNum(c.num)})</div>
+     <div style="font-size:19px">${esc(examTitle())}</div>
+     <table><tr><th>المادة</th><td>${esc(s?s.subject:paperSubject())}</td><th>اليوم والتاريخ</th><td>${esc(s?fmtDate(s.date):"")}</td></tr>
+     <tr><th>أرقام الجلوس</th><td>${arNum(c.seatFrom)} – ${arNum(c.seatTo)}</td><th>عدد الطلاب</th><td>${arNum(c.students)}</td></tr>
+     <tr><th>الحاضرون</th><td></td><th>الغائبون</th><td></td></tr>
+     <tr><th>أوراق الإجابة بالداخل</th><td></td><th>ملاحظات</th><td></td></tr></table>
+     <p>لا يُفتح إلا داخل اللجنة الفرعية قبل بدء الامتحان بخمس دقائق وبمحضر فتح.</p></div>`).join(""); }},
+ {id:"guard-letter",cat:"خطابات واحتياجات",title:"خطاب توفير حراسة ورعاية صحية",gen(){
+   const first=state.sessions[0],last=state.sessions[state.sessions.length-1];
+   const period=first?("من "+fmtDate(first.date)+(last&&last!==first?" حتى "+fmtDate(last.date):"")):"خلال فترة الامتحانات";
+   return paperHead("خطاب توفير حراسة ورعاية صحية للجنة الامتحان")+
+   `<p>السيد / مأمور مركز شرطة <span class="blank"></span> &nbsp;&nbsp; تحية طيبة وبعد،،</p>
+   <p>نرجو التكرم بتوفير الحراسة اللازمة للجنة سير ${esc(examTitle())} بمقر ${esc(G().school||"…………")} ${esc(period)}، وتأمين نقل مظاريف الأسئلة وأوراق الإجابة، حفاظًا على أمن اللجنة وسلامة الطلاب والعاملين.</p>
+   <p>كما نرجو من السيد / مدير الإدارة الصحية توفير زائرة صحية أو مسعف باللجنة طوال فترة الامتحانات للتعامل مع الحالات الطارئة.</p>
+   <p>وتفضلوا بقبول وافر التحية،،</p>`+sigBlock(["رئيس اللجنة","مدير عام الإدارة التعليمية"]); }},
+ {id:"needs",cat:"خطابات واحتياجات",title:"احتياجات اللجنة من الأدوات",gen(){
+   const n=state.committees.length||1, students=state.committees.reduce((x,c)=>x+(+c.students||0),0);
+   const items=[["أوراق إجابة / بوكليت",students?students+" + احتياطي":""],["مظاريف أسئلة مغلقة",n+" لكل مادة"],
+     ["مظاريف أوراق إجابة",n+" لكل مادة"],["أقلام جاف زرقاء",n*2],["دبابيس ودباسة",n],
+     ["شمع أحمر وختم اللجنة","1"],["أشرطة لاصقة وخيوط تربيط",n],["مساطر وأدوات هندسية احتياطية",n],
+     ["كشوف مناداة وغياب مطبوعة",n+" لكل فترة"],["بطاقات أرقام جلوس للطلاب",students||""],
+     ["لافتات أرقام اللجان وأرقام الجلوس",n],["أدوات نظافة وتعقيم","حسب الحاجة"],
+     ["مياه شرب وأكواب","حسب الحاجة"],["حقيبة إسعافات أولية","1"]];
+   return paperHead("بيان احتياجات لجنة الامتحان من الأدوات")+
+   `<table><tr><th class="c">م</th><th>الصنف</th><th class="c">الكمية المطلوبة</th><th class="c">المستلم</th><th>ملاحظات</th></tr>
+   ${items.map((it,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(it[0])}</td><td class="c">${esc(it[1])}</td><td></td><td></td></tr>`).join("")}
+   </table>`+sigBlock(["المراقب الأول","رئيس اللجنة"]); }},
+];
+let currentDoc="form-exam";
+function buildDocGrid(){ let lastCat="";
+  $("#docGrid").innerHTML=DOCS.map(d=>{ const head=d.cat!==lastCat?`<div class="cathead">${esc(d.cat)}</div>`:"";
+    lastCat=d.cat;
+    return head+`<button type="button" class="docbtn ${d.id===currentDoc?"on":""}" data-doc="${d.id}">${esc(d.title)}</button>`; }).join("");
+  $$("#docGrid .docbtn").forEach(b=>b.onclick=()=>{ currentDoc=b.dataset.doc; buildDocGrid(); renderPaperPreview(); }); }
+function renderPaperPreview(){ const d=DOCS.find(x=>x.id===currentDoc)||DOCS[0];
+  $("#paperTitle").textContent="معاينة: "+d.title;
+  $("#paperPreview").innerHTML=`<div class="paper">${d.gen()}</div>`; }
+function printHtml(html){ $("#printArea").innerHTML=html; window.print(); }
+
+/* ================= خطابات الندب ================= */
+const ROLE_RANK={"رئيس لجنة":1,"مراقب أول":2,"مراقب دور":3,"عضو كنترول":4,"ملاحظ":5,"أمن":6,"إداري":7,"عامل":8};
+function nadbList(){ const map=new Map();
+  const add=(id,role)=>{ const p=staffById(id); if(!p) return;
+    const cur=map.get(id);
+    if(!cur||ROLE_RANK[role]<ROLE_RANK[cur.role]) map.set(id,{person:p,role}); };
+  Object.values(state.assignments).forEach(a=>{ add(a.head,"رئيس لجنة"); add(a.first,"مراقب أول");
+    Object.values(a.floors||{}).forEach(id=>add(id,"مراقب دور"));
+    Object.values(a.obs||{}).forEach(arr=>(arr||[]).forEach(id=>add(id,"ملاحظ")));
+    (a.security||[]).forEach(id=>add(id,"أمن")); });
+  state.staff.filter(p=>["عضو كنترول","أمن","عامل"].includes(p.role)).forEach(p=>add(p.id,p.role));
+  if(!map.size) state.staff.forEach(p=>add(p.id,p.role));
+  return [...map.values()].sort((a,b)=>ROLE_RANK[a.role]-ROLE_RANK[b.role]||a.person.name.localeCompare(b.person.name,"ar")); }
+function nadbStartDate(){ const v=$("#nadbStart")?$("#nadbStart").value:"";
+  if(v) return v; const s=state.sessions[0]; return s?s.date:""; }
+function nadbLetter(entry,half){ const p=entry.person,g=G();
+  const committeeName="لجنة سير امتحان "+[g.examType,g.grade].filter(Boolean).join(" ");
+  return `<div class="paper ${half?"half":""}">
+  <div class="ph"><div class="g">محافظة ${esc(g.gov||"…………")}</div>
+  <div class="d">${esc(g.directorate||"مديرية التربية والتعليم")}${g.admin?" — "+esc(g.admin):""}</div>
+  <div class="d">لجنة النظام والمراقبة لامتحان ${esc([g.examType,g.grade].filter(Boolean).join(" "))}</div>
+  <div class="s">${esc(g.term||"")} ${esc(g.year||"")}</div>
+  <div class="stars">************************</div>
+  <div class="t">إخطار ندب</div></div>
+  <table><tr><th style="width:22%">اللجنة</th><td>${esc(committeeName)}</td></tr>
+  <tr><th>العمل المكلف به</th><td><b>${esc(entry.role)}</b></td></tr>
+  <tr><th>مقر العمل</th><td>${esc(g.school||"…………")}</td></tr>
+  <tr><th>تاريخ بدء العمل</th><td>${esc(fmtDate(nadbStartDate()))}</td></tr>
+  <tr><th>ملاحظات</th><td>${esc(p.notes||"")}</td></tr></table>
+  <p>السيد الأستاذ / <b>${esc(p.name)}</b>${p.school?" &nbsp; بمدرسة: <b>"+esc(p.school)+"</b>":""}${p.job?" &nbsp; الوظيفة: "+esc(p.job):""}</p>
+  <p>بعد التحية:</p>
+  <p>تقرر ندبكم للأعمال المذكورة بالجدول عاليه، رجاء التواجد بمقر اللجنة في التواريخ المحددة، ونحملكم مسئولية التخلف، ولا تقبل الاعتذار إلا عن طريق القومسيون الطبي، ومن يثبت أن لديه موانع أو أي مانع يعتبر الندب لاغيًا وتخطر لجنة الإدارة بذلك.</p>
+  <p>مع قبول وافر التحية،،</p>
+  <div class="sig"><div>رئيس اللجنة<div class="ln">${esc(headName()||"الاسم: ……………………")}<br>التوقيع والختم: ……………………</div></div>
+  <div>توقيع المنتدب بالعلم<div class="ln">الاسم: ${esc(p.name)}<br>التوقيع: …………………… &nbsp; التاريخ: …… / …… / ……</div></div></div>
+  </div>`; }
+const NADB_DOCS=[
+ {id:"nadb-summary",title:"كشف مجمع بالمنتدبين",gen(){ const list=nadbList();
+   return `<div class="paper">${paperHead("كشف مجمع بالمنتدبين للعمل بلجنة الامتحان")}
+   <table><tr><th class="c">م</th><th>الاسم</th><th>الوظيفة</th><th>جهة العمل</th><th>رقم المحمول</th><th>العمل المكلف به</th><th>توقيع الاستلام</th></tr>
+   ${list.length?list.map((e,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(e.person.name)}</td><td>${esc(e.person.job)}</td><td>${esc(e.person.school)}</td><td dir="ltr" style="text-align:right">${esc(e.person.phone)}</td><td>${esc(e.role)}</td><td></td></tr>`).join(""):blankRows(12,6)}
+   </table>${sigBlock(["رئيس لجنة النظام والمراقبة","رئيس اللجنة"])}</div>`; }},
+ {id:"nadb-iqrar",title:"إقرار قيام بالعمل وإخلاء طرف",gen(){ const list=nadbList();
+   const sel=$("#nadbPerson")?$("#nadbPerson").value:"";
+   const entry=list.find(e=>e.person.id===sel)||list[0];
+   const p=entry?entry.person:{name:"",school:"",job:""};
+   return `<div class="paper">${paperHead("إقرار قيام بالعمل وإخلاء طرف")}
+   <p>أقر أنا / <b>${esc(p.name)||"…………………………………………"}</b>، الوظيفة: ${esc(p.job)||"……………………"}، جهة العمل الأصلية: ${esc(p.school)||"…………………………………………"}، بأني قمت بالعمل المكلف به بلجنة سير ${esc(examTitle())} بمقر ${esc(G().school||"…………")} بصفة <b>${esc(entry?entry.role:"…………")}</b>، اعتبارًا من ${esc(fmtDate(nadbStartDate()))} حتى نهاية أعمال الامتحان، وقد سلّمت ما بعهدتي من أوراق ومستندات، ولا توجد لدي أي عهدة طرف اللجنة.</p>
+   <p>وهذا إقرار مني بذلك،،</p>
+   ${sigBlock(["المقر بما فيه","رئيس اللجنة"])}
+   <p style="margin-top:26px"><b>إخلاء طرف:</b> تشهد لجنة الامتحان بأن المذكور أعلاه قد أدى العمل المكلف به وأخلى طرفه من جميع العهد والأوراق، ولا مانع من عودته إلى جهة عمله الأصلية اعتبارًا من …… / …… / ……</p>
+   ${sigBlock(["رئيس لجنة النظام والمراقبة","رئيس اللجنة"])}</div>`; }},
+ {id:"nadb-days",title:"بيان أيام الحضور الفعلية",gen(){ const list=nadbList();
+   const sessions=state.sessions;
+   return `<div class="paper">${paperHead("بيان أيام الحضور الفعلية للمنتدبين")}
+   <div style="overflow-x:auto"><table><tr><th class="c">م</th><th>الاسم</th><th>العمل المكلف به</th>
+   ${sessions.length?sessions.map(s=>`<th class="c">${esc(s.subject)}<br>${esc(fmtDate(s.date))}</th>`).join(""):'<th class="c">اليوم الأول</th><th class="c">اليوم الثاني</th><th class="c">اليوم الثالث</th>'}
+   <th class="c">إجمالي الأيام</th></tr>
+   ${list.length?list.map((e,i)=>`<tr><td class="c">${arNum(i+1)}</td><td>${esc(e.person.name)}</td><td>${esc(e.role)}</td>${"<td></td>".repeat((sessions.length||3)+1)}</tr>`).join(""):blankRows(12,3+(sessions.length||3))}
+   </table></div><p>يُعلَّم بعلامة (✓) أمام يوم الحضور الفعلي، ويُعتمد البيان لصرف مستحقات أعمال الامتحانات وفق القواعد المالية المقررة.</p>
+   ${sigBlock(["المراقب الأول","رئيس اللجنة"])}</div>`; }},
+];
+let currentNadbDoc=null;
+function renderNadb(){ const list=nadbList(); const sel=$("#nadbPerson"); const cur=sel.value;
+  sel.innerHTML=list.length?list.map(e=>`<option value="${e.person.id}">${esc(e.person.name)} — ${esc(e.role)}</option>`).join("")
+    :`<option value="">(لا يوجد منتدبون — أضف عاملين ونفّذ التوزيع)</option>`;
+  if(cur&&list.some(e=>e.person.id===cur)) sel.value=cur;
+  $("#nadbDocs").innerHTML=NADB_DOCS.map(d=>
+    `<button type="button" class="docbtn ${d.id===currentNadbDoc?"on":""}" data-ndoc="${d.id}">${esc(d.title)}<small>معاينة وطباعة</small></button>`).join("");
+  $$("#nadbDocs .docbtn").forEach(b=>b.onclick=()=>{ currentNadbDoc=b.dataset.ndoc; renderNadb();
+    const d=NADB_DOCS.find(x=>x.id===currentNadbDoc);
+    $("#nadbTitle").textContent="معاينة: "+d.title;
+    $("#nadbPreview").innerHTML=d.gen(); });
+  if(!currentNadbDoc){ const entry=list.find(e=>e.person.id===sel.value)||list[0];
+    $("#nadbTitle").textContent="معاينة خطاب الندب";
+    $("#nadbPreview").innerHTML=entry?nadbLetter(entry,false)
+      :`<div class="paper"><p>أضف بيانات العاملين ونفّذ التوزيع التلقائي لتظهر خطابات الندب هنا.</p></div>`; } }
+
+/* ================= تهيئة وربط الأحداث ================= */
+function refreshAll(){ renderStats(); renderStaff(); renderCommittees(); renderSessions();
+  renderAssignments(); buildDocGrid(); renderPaperPreview(); renderNadb(); }
+function init(){ load(); buildTabs(); buildGeneral(); buildStaffForm();
+  $("#confirmYes").onclick=()=>{ const cb=confirmCallback; closeConfirm(); if(cb)cb(); };
+  $("#confirmNo").onclick=closeConfirm;
+  $("#confirmBox").addEventListener("click",e=>{ if(e.target.id==="confirmBox") closeConfirm(); });
+  $("#staffRoleFilter").innerHTML=`<option value="">كل الأدوار</option>`+ROLES.map(r=>`<option>${r}</option>`).join("");
+  $("#studentsBox").value=state.studentsText||"";
+  $("#optReserve").value=state.options.reserve; $("#optSecurity").value=state.options.security;
+  $("#optObs").value=state.options.obs;
+  refreshAll();
+  $("#btnAddStaff").onclick=addStaffFromForm;
+  $("#btnCancelEdit").onclick=()=>{ editingId=null; fillStaffForm(null);
+    $("#staffFormTitle").textContent="إضافة فرد يدويًا"; $("#btnCancelEdit").hidden=true; };
+  $("#staffSearch").oninput=renderStaff; $("#staffRoleFilter").onchange=renderStaff;
+  $("#fileImport").onchange=e=>{ if(e.target.files[0]) handleImportFile(e.target.files[0]); e.target.value=""; };
+  $("#btnPaste").onclick=()=>{ const t=$("#pasteBox").value.trim();
+    if(!t){ msg("#staffMsg","الصق الجدول أولًا في المربع.","err"); return; }
+    previewImport(rowsToStaff(parseDelimited(t)),"الجدول الملصوق"); };
+  $("#btnTemplate").onclick=()=>download("قالب-بيانات-العاملين.csv",
+    "\uFEFFالاسم,الوظيفة,المادة,المدرسة,رقم المحمول,الرقم القومي,الدور المرشح له,لجان الأقارب,موانع/حرمان,ملاحظات\n"+
+    "مثال: أحمد محمد علي,معلم أول,لغة عربية,مدرسة النور,01000000000,,ملاحظ,\"3,5\",,\n","text/csv;charset=utf-8");
+  $("#btnDemo").onclick=()=>{ if(state.staff.length) askConfirm("سيستبدل هذا قائمة العاملين الحالية ببيانات تجريبية وهمية. متابعة؟",demoData); else demoData(); };
+  $("#btnExportJson").onclick=()=>download("نسخة-احتياطية-إداريات-الامتحانات.json",
+    JSON.stringify(state,null,2),"application/json;charset=utf-8");
+  $("#fileJson").onchange=async e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
+    try{ const s=JSON.parse(await f.text());
+      if(!s||typeof s!=="object"||!Array.isArray(s.staff)) throw new Error("صيغة غير صحيحة");
+      state=Object.assign(blankState(),s);
+      state.general=Object.assign(blankState().general,s.general||{});
+      state.options=Object.assign(blankState().options,s.options||{});
+      buildGeneral(); $("#studentsBox").value=state.studentsText||"";
+      $("#optReserve").value=state.options.reserve; $("#optSecurity").value=state.options.security;
+      $("#optObs").value=state.options.obs;
+      save(); refreshAll(); msg("#staffMsg","تمت استعادة النسخة الاحتياطية بنجاح.","ok");
+    }catch(err){ msg("#staffMsg","تعذرت استعادة النسخة: "+esc(err.message),"err"); } };
+  $("#btnClearAll").onclick=()=>askConfirm("مسح كل البيانات نهائيًا من هذا المتصفح؟ خذ نسخة احتياطية JSON أولًا إن احتجتها.",()=>{
+    state=blankState(); try{localStorage.removeItem(LS_KEY);}catch(e){}
+    buildGeneral(); buildStaffForm(); $("#studentsBox").value=""; $("#importPreview").innerHTML="";
+    save(); refreshAll(); msg("#staffMsg","تم مسح كل البيانات.","ok"); });
+  $("#btnGenCommittees").onclick=()=>{ const count=Math.min(200,Math.max(1,parseInt($("#cCount").value,10)||1));
+    genCommittees(count,Math.max(1,parseInt($("#cFloors").value,10)||1),
+      Math.max(1,parseInt($("#cSeatStart").value,10)||1),Math.max(1,parseInt($("#cPer").value,10)||20));
+    save(); refreshAll(); };
+  $("#btnAddCommittee").onclick=()=>{ const last=state.committees[state.committees.length-1];
+    state.committees.push({id:uid(),num:last?last.num+1:1,floor:last?last.floor:1,
+      seatFrom:last?last.seatTo+1:1,seatTo:last?last.seatTo+20:20,students:20});
+    save(); refreshAll(); };
+  $("#btnAddSession").onclick=()=>{ const subject=$("#sSubject").value.trim();
+    if(!$("#sDate").value||!subject){ askConfirm("أدخل تاريخ الفترة واسم المادة أولًا.",()=>{}); return; }
+    state.sessions.push({id:uid(),date:$("#sDate").value,period:$("#sPeriod").value,
+      subject,grade:$("#sGrade").value.trim()||state.general.grade,active:$("#sActive").value.trim()});
+    state.sessions.sort((a,b)=>(a.date+a.period).localeCompare(b.date+b.period));
+    $("#sSubject").value=""; save(); refreshAll(); };
+  $("#studentsBox").oninput=e=>{ state.studentsText=e.target.value; save(); };
+  $("#btnDistribute").onclick=distribute;
+  $("#btnClearAssign").onclick=()=>askConfirm("مسح التوزيع الحالي لكل الفترات؟",()=>{
+    state.assignments={}; save(); refreshAll(); msg("#distMsg","تم مسح التوزيع.","ok"); });
+  $("#paperSession").onchange=renderPaperPreview;
+  $("#paperSubject").oninput=renderPaperPreview;
+  $("#btnPrintPaper").onclick=()=>{ const d=DOCS.find(x=>x.id===currentDoc)||DOCS[0];
+    printHtml(`<div class="paper">${d.gen()}</div>`); };
+  $("#btnPrintAllPapers").onclick=()=>printHtml(DOCS.map(d=>`<div class="paper">${d.gen()}</div>`).join(""));
+  $("#nadbPerson").onchange=()=>{ currentNadbDoc=null; renderNadb(); };
+  $("#nadbStart").onchange=()=>{ currentNadbDoc=null; renderNadb(); };
+  $("#btnPrintNadbOne").onclick=()=>{ const list=nadbList();
+    const entry=list.find(e=>e.person.id===$("#nadbPerson").value)||list[0];
+    if(entry) printHtml(nadbLetter(entry,false)); };
+  $("#btnPrintNadbAll").onclick=()=>{ const half=$("#nadbHalf").checked;
+    printHtml(nadbList().map(e=>nadbLetter(e,half)).join("")); };
+}
+document.addEventListener("DOMContentLoaded",init);
+/* واجهة اختبار داخلية */
+window.__examTool={get state(){return state;},set state(v){state=v;},
+  parseDelimited,rowsToStaff,parseXlsx,parseDocx,distribute,nadbList,nadbLetter,DOCS,genCommittees,violations};
+</script>
+</body>
+</html>
