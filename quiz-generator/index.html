@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مولّد الاختبارات وبطاقات الحفظ</title>
+<meta name="description" content="أداة مجانية من أدوات عطيوى التعليمية لتحويل المصطلحات والأسئلة إلى بطاقات حفظ واختبارات شهرية وورقة امتحان قابلة للطباعة وتصدير Word.">
+</head>
+<body>
+<!-- ===== بداية الأداة: للصق في Blogger انسخ كل ما بين هذا السطر وسطر النهاية ===== -->
+<style>
+#mtq-wrap{--mtq-bg:#edf2f6;--mtq-card:#ffffff;--mtq-soft:#f7fafc;--mtq-text:#172635;--mtq-muted:#526579;--mtq-line:#c7d3df;--mtq-navy:#0b2a4a;--mtq-navy2:#123f68;--mtq-gold:#c79a2b;--mtq-goldsoft:#fbf0cf;--mtq-green:#178a5b;--mtq-greensoft:#e4f4ec;--mtq-accent:#0f5f8f;--mtq-on:#ffffff;--mtq-ok:#177245;--mtq-okbg:#e5f3e7;--mtq-bad:#b3261e;--mtq-badbg:#fbe9e9;--mtq-warn:#7a5200;--mtq-warnbg:#fff3d1;--mtq-infobg:#e8f0fb;
+  direction:rtl;text-align:right;font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;font-size:17px;line-height:1.8;color:var(--mtq-text);background:var(--mtq-bg);border:1px solid var(--mtq-line);border-radius:18px;padding:20px;margin:16px auto;max-width:1060px;box-sizing:border-box;box-shadow:0 10px 30px rgba(11,42,74,.08);}
+#mtq-wrap.mtq-dark{--mtq-bg:#101923;--mtq-card:#1a2634;--mtq-soft:#16212e;--mtq-text:#e8eff6;--mtq-muted:#aebdd0;--mtq-line:#38506a;--mtq-navy:#d9b45c;--mtq-navy2:#9fc7e8;--mtq-gold:#d9b45c;--mtq-goldsoft:#3a3014;--mtq-green:#58c48d;--mtq-greensoft:#173527;--mtq-accent:#62b3e6;--mtq-on:#07131f;--mtq-ok:#8fd694;--mtq-okbg:#1e3424;--mtq-bad:#ff9d9d;--mtq-badbg:#3b2020;--mtq-warn:#ffd166;--mtq-warnbg:#3a3014;--mtq-infobg:#1d2d44;}
+#mtq-wrap *{box-sizing:border-box;}
+#mtq-wrap .mtq-brandbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--mtq-gold);padding-bottom:14px;margin-bottom:14px;}
+#mtq-wrap .mtq-logo{flex:0 0 auto;width:72px;height:72px;}
+#mtq-wrap .mtq-brandtext{flex:1 1 260px;min-width:0;}
+#mtq-wrap .mtq-brandname{font-size:1.35em;font-weight:bold;color:var(--mtq-navy);line-height:1.45;}
+#mtq-wrap .mtq-brandlatin{direction:ltr;text-align:right;letter-spacing:.22em;font-size:12px;font-weight:bold;color:var(--mtq-green);}
+#mtq-wrap .mtq-title{font-size:1.65em;font-weight:bold;margin:2px 0;color:var(--mtq-text);line-height:1.5;}
+#mtq-wrap .mtq-sub{margin:0;color:var(--mtq-muted);font-size:16px;}
+#mtq-wrap .mtq-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;}
+#mtq-wrap .mtq-step{background:var(--mtq-card);border:1px solid var(--mtq-line);border-top:4px solid var(--mtq-green);border-radius:12px;padding:9px 11px;font-size:15px;line-height:1.55;}
+#mtq-wrap .mtq-step b{display:block;color:var(--mtq-navy);}
+#mtq-wrap .mtq-section{background:var(--mtq-soft);border:1px solid var(--mtq-line);border-radius:14px;padding:14px;margin:12px 0;}
+#mtq-wrap .mtq-label{display:block;font-weight:bold;margin:8px 0 4px;}
+#mtq-wrap .mtq-help,#mtq-wrap .mtq-hint{font-size:15px;color:var(--mtq-muted);margin:5px 0 9px;}
+#mtq-wrap .mtq-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:7px 0;}
+#mtq-wrap .mtq-h3{font-size:1.18em;font-weight:bold;margin:16px 0 5px;color:var(--mtq-navy);}
+#mtq-wrap .mtq-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mtq-muted);margin-top:18px;border-top:2px solid var(--mtq-gold);padding-top:12px;}
+#mtq-wrap .mtq-foot .mtq-logo{width:42px;height:42px;}
+#mtq-wrap .mtq-foot a{color:var(--mtq-accent);font-weight:bold;padding:6px 2px;}
+#mtq-wrap button{font:inherit;font-size:16px;color:var(--mtq-text);background:var(--mtq-card);border:1px solid var(--mtq-line);border-radius:10px;padding:9px 16px;min-height:48px;margin:2px;cursor:pointer;line-height:1.45;}
+#mtq-wrap button:hover{border-color:var(--mtq-gold);}
+#mtq-wrap button:focus-visible,#mtq-wrap input:focus-visible,#mtq-wrap select:focus-visible,#mtq-wrap textarea:focus-visible,#mtq-wrap summary:focus-visible,#mtq-wrap .mtq-card-face:focus-visible{outline:3px solid var(--mtq-gold);outline-offset:2px;}
+#mtq-wrap button.mtq-main,#mtq-wrap button[aria-selected=true],#mtq-wrap button.mtq-model-on{background:var(--mtq-navy);color:#fff;border-color:var(--mtq-navy);font-weight:bold;}
+#mtq-wrap.mtq-dark button.mtq-main,#mtq-wrap.mtq-dark button[aria-selected=true],#mtq-wrap.mtq-dark button.mtq-model-on{background:var(--mtq-gold);color:#07131f;border-color:var(--mtq-gold);}
+#mtq-wrap button.mtq-green{background:var(--mtq-green);border-color:var(--mtq-green);color:#fff;font-weight:bold;}
+#mtq-wrap button.mtq-good{color:var(--mtq-ok);}
+#mtq-wrap button.mtq-again{color:var(--mtq-warn);}
+#mtq-wrap button:disabled{opacity:.55;cursor:not-allowed;}
+#mtq-wrap textarea,#mtq-wrap input[type=text],#mtq-wrap input[type=number],#mtq-wrap select{font:inherit;font-size:17px;color:var(--mtq-text);background:var(--mtq-card);border:1px solid var(--mtq-line);border-radius:10px;padding:9px 11px;min-height:48px;width:100%;}
+#mtq-wrap textarea{min-height:190px;resize:vertical;line-height:1.9;}
+#mtq-wrap textarea.mtq-small{min-height:120px;}
+#mtq-wrap select{width:auto;min-width:180px;max-width:100%;}
+#mtq-wrap input[type=text].mtq-inline{width:auto;min-width:230px;}
+#mtq-wrap input[type=text].mtq-ans{width:300px;max-width:100%;}
+#mtq-wrap input[type=file]{font:inherit;font-size:15px;max-width:100%;padding:8px;background:var(--mtq-card);border:1px dashed var(--mtq-line);border-radius:10px;min-height:48px;}
+#mtq-wrap input[type=radio],#mtq-wrap input[type=checkbox]{width:20px;height:20px;margin:0 4px 0 0;vertical-align:middle;}
+#mtq-wrap label.mtq-check{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 6px;cursor:pointer;}
+#mtq-wrap details{margin-top:12px;}
+#mtq-wrap summary{cursor:pointer;font-weight:bold;color:var(--mtq-navy);min-height:44px;padding:8px 4px;}
+#mtq-wrap .mtq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px 14px;}
+#mtq-wrap .mtq-field label{display:block;font-weight:bold;margin-bottom:3px;}
+#mtq-wrap .mtq-msg{padding:11px 13px;border-radius:10px;margin:8px 0;}
+#mtq-wrap .mtq-msg-err{background:var(--mtq-badbg);color:var(--mtq-bad);}
+#mtq-wrap .mtq-msg-warn{background:var(--mtq-warnbg);color:var(--mtq-warn);}
+#mtq-wrap .mtq-msg-ok{background:var(--mtq-okbg);color:var(--mtq-ok);}
+#mtq-wrap .mtq-msg-info{background:var(--mtq-infobg);color:var(--mtq-text);}
+#mtq-wrap .mtq-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0 8px;border-bottom:2px solid var(--mtq-line);padding-bottom:8px;}
+#mtq-wrap .mtq-panel{display:none;}
+#mtq-wrap .mtq-panel.mtq-on{display:block;}
+#mtq-wrap .mtq-card-face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;padding:24px;border:2px solid var(--mtq-line);border-radius:16px;background:var(--mtq-card);cursor:pointer;user-select:none;-webkit-user-select:none;margin:10px 0;}
+#mtq-wrap .mtq-card-face.mtq-k{border-color:var(--mtq-green);}
+#mtq-wrap .mtq-card-face.mtq-r{border-color:var(--mtq-gold);}
+#mtq-wrap .mtq-card-label{font-size:14px;color:var(--mtq-muted);margin-bottom:8px;}
+#mtq-wrap .mtq-card-text{font-size:1.3em;font-weight:bold;line-height:1.7;word-break:break-word;}
+#mtq-wrap .mtq-counter{font-weight:bold;text-align:center;color:var(--mtq-muted);}
+#mtq-wrap .mtq-stats{color:var(--mtq-muted);font-size:15px;margin:4px 0;}
+#mtq-wrap .mtq-q{background:var(--mtq-card);border:1px solid var(--mtq-line);border-radius:12px;padding:13px 15px;margin:10px 0;}
+#mtq-wrap .mtq-q-title{font-weight:bold;margin-bottom:4px;}
+#mtq-wrap .mtq-opt{display:block;padding:8px;border-radius:8px;cursor:pointer;min-height:44px;}
+#mtq-wrap .mtq-opt:hover{background:rgba(120,130,150,.14);}
+#mtq-wrap .mtq-opt.mtq-right{background:var(--mtq-okbg);color:var(--mtq-ok);}
+#mtq-wrap .mtq-opt.mtq-wrong{background:var(--mtq-badbg);color:var(--mtq-bad);}
+#mtq-wrap .mtq-fb{margin-top:6px;padding:7px 10px;border-radius:8px;}
+#mtq-wrap .mtq-fb:empty{display:none;}
+#mtq-wrap .mtq-fb.mtq-right{background:var(--mtq-okbg);color:var(--mtq-ok);}
+#mtq-wrap .mtq-fb.mtq-wrong{background:var(--mtq-badbg);color:var(--mtq-bad);}
+#mtq-wrap .mtq-score{font-size:1.15em;font-weight:bold;padding:11px 13px;border-radius:10px;background:var(--mtq-infobg);margin:10px 0;}
+#mtq-wrap .mtq-config{border:1px solid var(--mtq-line);border-radius:12px;overflow:hidden;background:var(--mtq-card);}
+#mtq-wrap .mtq-config-row{display:grid;grid-template-columns:1.5fr .75fr .85fr .85fr;gap:8px;align-items:center;padding:9px 11px;border-top:1px solid var(--mtq-line);}
+#mtq-wrap .mtq-config-row:first-child{border-top:0;background:var(--mtq-goldsoft);font-weight:bold;}
+#mtq-wrap .mtq-config-row label{font-size:14px;color:var(--mtq-muted);display:block;}
+#mtq-wrap .mtq-subtotal{font-weight:bold;color:var(--mtq-navy);text-align:center;}
+#mtq-wrap .mtq-summary{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:bold;}
+#mtq-wrap .mtq-summary.mtq-oksum{background:var(--mtq-okbg);color:var(--mtq-ok);}
+#mtq-wrap .mtq-summary.mtq-badsum{background:var(--mtq-warnbg);color:var(--mtq-warn);}
+#mtq-wrap .mtq-preview{margin-top:10px;}
+#mtq-wrap .mtq-table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--mtq-card);font-size:15px;}
+#mtq-wrap .mtq-table th,#mtq-wrap .mtq-table td{border:1px solid var(--mtq-line);padding:7px 9px;vertical-align:top;word-break:break-word;}
+#mtq-wrap .mtq-table th{background:var(--mtq-goldsoft);color:var(--mtq-navy);}
+#mtq-wrap .mtq-bank{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--mtq-card);border:1px solid var(--mtq-line);border-radius:12px;padding:10px 12px;margin:8px 0;}
+#mtq-wrap .mtq-bank-name{flex:1 1 220px;font-weight:bold;}
+#mtq-wrap .mtq-bank-meta{color:var(--mtq-muted);font-size:14px;font-weight:normal;}
+#mtq-wrap .mtq-sheetwrap{margin-top:12px;}
+#mtq-wrap .mtq-sheet{background:#ffffff;color:#111111;border:1px solid #bbbbbb;border-radius:8px;padding:24px 28px;line-height:2;font-size:17px;}
+#mtq-wrap .mtq-sheet .mtq-s-title{font-size:1.45em;font-weight:bold;text-align:center;color:#0b2a4a;line-height:1.6;}
+#mtq-wrap .mtq-sheet .mtq-s-subtitle{text-align:center;font-weight:bold;}
+#mtq-wrap .mtq-sheet .mtq-s-center{text-align:center;}
+#mtq-wrap .mtq-sheet .mtq-s-meta{margin:6px 0 10px;}
+#mtq-wrap .mtq-sheet .mtq-s-sec{font-weight:bold;margin-top:16px;border-bottom:2px solid #c79a2b;color:#0b2a4a;}
+#mtq-wrap .mtq-sheet .mtq-s-q{margin-top:7px;}
+#mtq-wrap .mtq-sheet .mtq-s-opt{padding-right:24px;}
+#mtq-wrap .mtq-sheet .mtq-s-opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;padding-right:24px;}
+#mtq-wrap .mtq-sheet .mtq-s-sub{padding-right:24px;}
+#mtq-wrap .mtq-sheet .mtq-s-keyhead{font-weight:bold;font-size:1.25em;margin-top:8px;text-align:center;color:#0b2a4a;}
+#mtq-wrap .mtq-sheet .mtq-s-brandfoot{margin-top:22px;padding-top:7px;border-top:1px solid #c79a2b;text-align:center;font-size:12px;color:#526579;line-height:1.7;}
+#mtq-wrap .mtq-sheet table{width:100%;border-collapse:collapse;margin:8px 0;table-layout:fixed;}
+#mtq-wrap .mtq-sheet td{border:1px solid #8a97a5;padding:5px 9px;vertical-align:top;word-break:break-word;}
+#mtq-wrap .mtq-sheet table.mtq-noborder td{border:0;padding:3px 6px;}
+#mtq-wrap .mtq-sheet .mtq-blankline{border-bottom:1px dotted #777;height:1.65em;margin:2px 24px 2px 0;}
+#mtq-wrap .mtq-pagebreak{height:0;}
+#mtq-wrap .mtq-print-overlay{position:fixed;inset:0;z-index:9999;background:#dfe7ef;overflow:auto;padding:14px;}
+#mtq-wrap .mtq-print-toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:900px;margin:0 auto 12px;background:#0b2a4a;color:#fff;border-bottom:3px solid #c79a2b;border-radius:12px;padding:12px 14px;}
+#mtq-wrap .mtq-print-toolbar span{flex:1 1 280px;}
+#mtq-wrap .mtq-print-overlay .mtq-sheet{max-width:900px;margin:0 auto;}
+@media (max-width:700px){
+  #mtq-wrap{padding:12px;font-size:16px;border-radius:12px;}
+  #mtq-wrap .mtq-steps{grid-template-columns:1fr 1fr;}
+  #mtq-wrap .mtq-logo{width:58px;height:58px;}
+  #mtq-wrap .mtq-title{font-size:1.35em;}
+  #mtq-wrap .mtq-card-face{min-height:170px;}
+  #mtq-wrap .mtq-card-text{font-size:1.12em;}
+  #mtq-wrap select{min-width:0;width:100%;}
+  #mtq-wrap input[type=text].mtq-inline{min-width:0;width:100%;}
+  #mtq-wrap .mtq-config-row{grid-template-columns:1fr 1fr;}
+  #mtq-wrap .mtq-config-head{display:none !important;}
+  #mtq-wrap .mtq-sheet{padding:16px 14px;font-size:16px;}
+  #mtq-wrap .mtq-sheet .mtq-s-opts{grid-template-columns:1fr;}
+  #mtq-wrap button{flex:1 1 auto;}
+}
+@media print{
+  body.mtq-print-now *{visibility:hidden !important;}
+  body.mtq-print-now .mtq-print-target,body.mtq-print-now .mtq-print-target *{visibility:visible !important;}
+  body.mtq-print-now .mtq-print-target{position:absolute;left:0;top:0;width:100%;margin:0;border:0;border-radius:0;padding:0;}
+  body.mtq-print-now .mtq-pagebreak{break-before:page;page-break-before:always;}
+  body.mtq-print-now .mtq-sheet .mtq-s-q,body.mtq-print-now .mtq-sheet .mtq-s-opts,body.mtq-print-now .mtq-sheet .mtq-s-opt{break-inside:avoid;}
+  body.mtq-print-now .mtq-print-toolbar{display:none !important;}
+}
+</style>
+
+<div id="mtq-wrap" dir="rtl" lang="ar">
+  <div class="mtq-brandbar">
+    <svg class="mtq-logo" viewBox="0 0 96 96" role="img" aria-label="شعار أدوات عطيوى التعليمية">
+      <path d="M48 5 82 16v30c0 24-14 39-34 45C28 85 14 70 14 46V16Z" fill="#0b2a4a" stroke="#c79a2b" stroke-width="4"/>
+      <path d="M48 35c-7-6-16-8-25-6v34c9-2 18 0 25 6 7-6 16-8 25-6V29c-9-2-18 0-25 6Z" fill="#ffffff"/>
+      <path d="M48 35v34" stroke="#178a5b" stroke-width="3"/>
+      <path d="M29 39c5-1 9 0 13 2M29 48c5-1 9 0 13 2M54 41c4-2 8-3 13-2M54 50c4-2 8-3 13-2" stroke="#0b2a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M48 12l2.7 6.2L57 21l-6.3 2.8L48 30l-2.7-6.2L39 21l6.3-2.8Z" fill="#c79a2b"/>
+      <circle cx="48" cy="21" r="2.2" fill="#178a5b"/>
+    </svg>
+    <div class="mtq-brandtext">
+      <div class="mtq-brandname">أدوات عطيوى التعليمية</div>
+      <div class="mtq-brandlatin">METEWY EDTECH</div>
+      <div class="mtq-title">مولّد الاختبارات وبطاقات الحفظ</div>
+      <p class="mtq-sub">حوّل المصطلحات والأسئلة إلى بطاقات حفظ وتدريب تفاعلي واختبار شهري رسمي، ثم اطبعه أو صدّره ملف Word قابلًا للتحرير. كل المعالجة تتم داخل متصفحك.</p>
+    </div>
+    <button type="button" id="mtq-theme">الوضع الداكن</button>
+  </div>
+
+  <div class="mtq-steps" aria-label="خطوات الاستخدام">
+    <div class="mtq-step"><b>١ ـ أدخل أو استورد</b>اكتب المصطلحات أو استوردها من Excel أو Word.</div>
+    <div class="mtq-step"><b>٢ ـ أنشئ المواد</b>اضغط زر الإنشاء لتجهيز البطاقات والأسئلة.</div>
+    <div class="mtq-step"><b>٣ ـ اختر النشاط</b>بطاقات، تدريب، ورقة امتحان، أو اختبار شهري.</div>
+    <div class="mtq-step"><b>٤ ـ اطبع أو صدّر</b>معاينة طباعة أو ملف Word وTXT وCSV.</div>
+  </div>
+
+  <section class="mtq-section" aria-labelledby="mtq-input-title">
+    <div class="mtq-h3" id="mtq-input-title">الخطوة الأولى: المصطلحات والأسئلة</div>
+    <label class="mtq-label" for="mtq-input">النص</label>
+    <textarea id="mtq-input" dir="auto" rows="9" placeholder="مثال:&#10;التعلم النشط : طريقة تعليم تجعل الطالب يشارك في بناء معرفته&#10;ما هو الذكاء الاصطناعي؟ فرع من علوم الحاسب يهدف إلى بناء أنظمة ذكية"></textarea>
+    <div class="mtq-help">كل سطر بصيغة «المصطلح : التعريف» أو «سؤال ؟ الإجابة». ويمكن كتابة جمل عادية لاستخدامها في ملء الفراغ. الأسئلة المقالية لها خانة مستقلة في تبويب الاختبار الشهري.</div>
+    <div class="mtq-row">
+      <button type="button" class="mtq-main" id="mtq-build">ابدأ وأنشئ المواد</button>
+      <button type="button" id="mtq-example">أدخل مثالًا جاهزًا</button>
+      <button type="button" id="mtq-clear">امسح النص</button>
+    </div>
+    <div class="mtq-row">
+      <label class="mtq-check"><input type="checkbox" id="mtq-save"> تذكّر النص والإعدادات والتقدم على هذا الجهاز</label>
+      <button type="button" id="mtq-forget">امسح ما هو محفوظ</button>
+    </div>
+
+    <details id="mtq-import-box">
+      <summary>استيراد من Excel أو Word أو لصق جدول</summary>
+      <div class="mtq-help">الملفات المدعومة: Excel بصيغة ‎.xlsx‎، وCSV، وجدول Word بصيغة ‎.docx‎. يُقرأ الملف محليًا، وتظهر معاينة قبل اعتماد أي بيانات. العمود الأول للمصطلح أو السؤال، والثاني للتعريف أو الإجابة، والثالث اختياري لدرجة السؤال المقالي.</div>
+      <div class="mtq-grid">
+        <div class="mtq-field">
+          <label for="mtq-import-file">اختر ملفًا</label>
+          <input type="file" id="mtq-import-file" accept=".xlsx,.csv,.docx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        </div>
+        <div class="mtq-field">
+          <label for="mtq-import-target">وجهة الاستيراد</label>
+          <select id="mtq-import-target">
+            <option value="terms">المصطلحات والأسئلة</option>
+            <option value="essay">الأسئلة المقالية</option>
+          </select>
+        </div>
+        <div class="mtq-field">
+          <label for="mtq-import-mode">طريقة الدمج</label>
+          <select id="mtq-import-mode">
+            <option value="append">إضافة إلى الموجود</option>
+            <option value="replace">استبدال الموجود</option>
+          </select>
+        </div>
+      </div>
+      <label class="mtq-check"><input type="checkbox" id="mtq-import-skip"> تجاهل أول صف لأنه عناوين أعمدة</label>
+      <label class="mtq-label" for="mtq-import-paste">أو الصق جدولًا هنا</label>
+      <textarea id="mtq-import-paste" class="mtq-small" dir="auto" placeholder="انسخ صفوفًا من Excel أو Word والصقها هنا، بحيث يكون المصطلح في العمود الأول والتعريف في الثاني"></textarea>
+      <div class="mtq-row">
+        <button type="button" id="mtq-import-paste-btn">معاينة الجدول الملصق</button>
+      </div>
+      <div id="mtq-import-preview" class="mtq-preview" aria-live="polite"></div>
+    </details>
+  </section>
+
+  <div id="mtq-msgs" role="status" aria-live="polite"></div>
+
+  <div class="mtq-tabs" role="tablist" aria-label="أنشطة الأداة">
+    <button type="button" role="tab" data-tab="cards" aria-selected="true">بطاقات الحفظ</button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false">اختبار متعدد الخيارات</button>
+    <button type="button" role="tab" data-tab="practice" aria-selected="false">صح/خطأ وملء الفراغ</button>
+    <button type="button" role="tab" data-tab="exam" aria-selected="false">ورقة الامتحان</button>
+    <button type="button" role="tab" data-tab="monthly" aria-selected="false">اختبار شهري</button>
+    <button type="button" role="tab" data-tab="banks" aria-selected="false">بنوك الأسئلة</button>
+  </div>
+
+  <div id="mtq-p-cards" class="mtq-panel mtq-on" role="tabpanel">
+    <div class="mtq-row">
+      <select id="mtq-filter" aria-label="عرض البطاقات">
+        <option value="all">كل البطاقات</option>
+        <option value="review">التي لم أعرفها بعد فقط</option>
+      </select>
+      <button type="button" id="mtq-shuffle">خلط البطاقات</button>
+      <button type="button" id="mtq-reset">ابدأ المراجعة من جديد</button>
+    </div>
+    <div class="mtq-stats" id="mtq-stats"></div>
+    <div class="mtq-counter" id="mtq-counter"></div>
+    <div id="mtq-card" class="mtq-card-face" role="button" tabindex="0" aria-label="بطاقة، اضغط لقلبها"></div>
+    <div class="mtq-hint">اضغط على البطاقة لقلبها. الأسهم ← و → تعمل أيضًا على الكمبيوتر.</div>
+    <div class="mtq-row">
+      <button type="button" id="mtq-prev">السابق</button>
+      <button type="button" id="mtq-flip">اقلب البطاقة</button>
+      <button type="button" id="mtq-next">التالي</button>
+    </div>
+    <div class="mtq-row">
+      <button type="button" class="mtq-good" id="mtq-known">عرفتها</button>
+      <button type="button" class="mtq-again" id="mtq-again">أعد مراجعتها</button>
+    </div>
+  </div>
+
+  <div id="mtq-p-quiz" class="mtq-panel" role="tabpanel">
+    <div class="mtq-row">
+      <label>عدد الأسئلة: <select id="mtq-quiz-n"></select></label>
+      <button type="button" id="mtq-quiz-new">أسئلة جديدة</button>
+      <button type="button" class="mtq-main" id="mtq-quiz-check">صحّح الإجابات</button>
+    </div>
+    <div id="mtq-quiz-body"></div>
+    <div id="mtq-quiz-score"></div>
+  </div>
+
+  <div id="mtq-p-practice" class="mtq-panel" role="tabpanel">
+    <div class="mtq-row">
+      <button type="button" id="mtq-practice-new">أسئلة جديدة</button>
+      <button type="button" class="mtq-main" id="mtq-practice-check">صحّح الكل</button>
+    </div>
+    <div class="mtq-h3">صح أو خطأ</div>
+    <div id="mtq-tf-body"></div>
+    <div class="mtq-h3">ملء الفراغ</div>
+    <div id="mtq-fill-body"></div>
+    <div id="mtq-practice-score"></div>
+  </div>
+
+  <div id="mtq-p-exam" class="mtq-panel" role="tabpanel">
+    <div class="mtq-row">
+      <label>عنوان الورقة: <input type="text" id="mtq-ex-title" class="mtq-inline" value="اختبار"></label>
+      <label>نموذج الإجابة:
+        <select id="mtq-ex-keyplace">
+          <option value="last">في صفحة أخيرة</option>
+          <option value="separate">في ملف منفصل عند التصدير</option>
+          <option value="none">بدون نموذج إجابة</option>
+        </select>
+      </label>
+      <button type="button" id="mtq-ex-new">أسئلة جديدة</button>
+    </div>
+    <div class="mtq-row">
+      <button type="button" class="mtq-main" id="mtq-print">معاينة طباعة الورقة</button>
+      <button type="button" class="mtq-green" id="mtq-dl-docx">تنزيل Word ‏DOCX</button>
+      <button type="button" id="mtq-dl-txt">تحميل ملف TXT</button>
+      <button type="button" id="mtq-dl-csv">تحميل ملف CSV للبطاقات</button>
+    </div>
+    <div class="mtq-hint">ملف Word حقيقي وقابل للتحرير، بتنسيق عربي من اليمين لليسار. عند اختيار «ملف منفصل» يُنزَّل الامتحان ثم نموذج الإجابة.</div>
+    <div class="mtq-sheetwrap"><div id="mtq-sheet" class="mtq-sheet"></div></div>
+  </div>
+
+  <div id="mtq-p-monthly" class="mtq-panel" role="tabpanel">
+    <div class="mtq-h3">إعداد الاختبار الشهري للمناهج الدراسية</div>
+    <p class="mtq-help">املأ بيانات الترويسة، وحدد عدد الأسئلة ودرجة كل قسم. ستُحسب الدرجات تلقائيًا، ويمكن إنشاء نماذج أ/ب/ج/د بالأسئلة نفسها مع خلط ترتيب الأسئلة والاختيارات ونموذج إجابة مستقل لكل نموذج.</p>
+    <div class="mtq-grid">
+      <div class="mtq-field"><label for="mtq-m-gov">المحافظة</label><input type="text" id="mtq-m-gov" placeholder="مثال: محافظة جنوب سيناء"></div>
+      <div class="mtq-field"><label for="mtq-m-admin">الإدارة التعليمية</label><input type="text" id="mtq-m-admin" placeholder="مثال: إدارة الطور التعليمية"></div>
+      <div class="mtq-field"><label for="mtq-m-school">المدرسة</label><input type="text" id="mtq-m-school" placeholder="اسم المدرسة"></div>
+      <div class="mtq-field"><label for="mtq-m-subject">المادة</label><input type="text" id="mtq-m-subject" placeholder="مثال: الحاسب الآلي"></div>
+      <div class="mtq-field"><label for="mtq-m-grade">الصف</label><input type="text" id="mtq-m-grade" placeholder="مثال: الصف الأول الإعدادي"></div>
+      <div class="mtq-field"><label for="mtq-m-term">الفصل الدراسي</label>
+        <select id="mtq-m-term"><option value="">اختر الفصل</option><option>الفصل الدراسي الأول</option><option>الفصل الدراسي الثاني</option></select>
+      </div>
+      <div class="mtq-field"><label for="mtq-m-month">الشهر</label>
+        <select id="mtq-m-month">
+          <option value="">اختر الشهر</option><option>أكتوبر</option><option>نوفمبر</option><option>ديسمبر</option>
+          <option>فبراير</option><option>مارس</option><option>أبريل</option><option>مايو</option>
+        </select>
+      </div>
+      <div class="mtq-field"><label for="mtq-m-year">العام الدراسي</label><input type="text" id="mtq-m-year" placeholder="مثال: 2026 / 2027"></div>
+      <div class="mtq-field"><label for="mtq-m-total">الدرجة الكلية</label><input type="number" id="mtq-m-total" min="0" step="0.5" value="20"></div>
+      <div class="mtq-field"><label for="mtq-m-duration">زمن الاختبار بالدقائق</label><input type="number" id="mtq-m-duration" min="0" step="5" value="45"></div>
+      <div class="mtq-field"><label for="mtq-m-teacher">اسم المعلم</label><input type="text" id="mtq-m-teacher" placeholder="اسم معلم المادة"></div>
+      <div class="mtq-field"><label for="mtq-m-models">عدد النماذج</label>
+        <select id="mtq-m-models"><option value="1">نموذج واحد</option><option value="2" selected>نموذجان أ / ب</option><option value="3">ثلاثة نماذج أ / ب / ج</option><option value="4">أربعة نماذج أ / ب / ج / د</option></select>
+      </div>
+    </div>
+
+    <label class="mtq-label" for="mtq-essay">الأسئلة المقالية القصيرة</label>
+    <textarea id="mtq-essay" class="mtq-small" dir="auto" placeholder="سؤال في كل سطر بصيغة: علل: ...؟ الإجابة النموذجية | 2&#10;ما النتائج المترتبة على ...؟ الإجابة النموذجية"></textarea>
+    <div class="mtq-help">الصيغة: «السؤال ؟ الإجابة النموذجية». لإعطاء سؤال درجة مختلفة أضف في آخر السطر «| الدرجة» مثل «| 2». وإن لم تضف درجة، تُستخدم الدرجة الموحدة للمقالي في جدول الأقسام.</div>
+
+    <div class="mtq-h3">عدد الأسئلة ودرجات الأقسام</div>
+    <div class="mtq-config" aria-label="توزيع أسئلة ودرجات الاختبار الشهري">
+      <div class="mtq-config-row mtq-config-head"><span>القسم</span><span>عدد الأسئلة</span><span>درجة السؤال</span><span>مجموع القسم</span></div>
+      <div class="mtq-config-row">
+        <strong>الاختيار من متعدد</strong>
+        <span><label for="mtq-m-mcq-count">عدد الأسئلة</label><input type="number" id="mtq-m-mcq-count" min="0" max="100" step="1" value="5"></span>
+        <span><label for="mtq-m-mcq-mark">درجة السؤال</label><input type="number" id="mtq-m-mcq-mark" min="0" step="0.5" value="1"></span>
+        <span class="mtq-subtotal" id="mtq-m-mcq-subtotal">5</span>
+      </div>
+      <div class="mtq-config-row">
+        <strong>صح أو خطأ</strong>
+        <span><label for="mtq-m-tf-count">عدد الأسئلة</label><input type="number" id="mtq-m-tf-count" min="0" max="100" step="1" value="5"></span>
+        <span><label for="mtq-m-tf-mark">درجة السؤال</label><input type="number" id="mtq-m-tf-mark" min="0" step="0.5" value="1"></span>
+        <span class="mtq-subtotal" id="mtq-m-tf-subtotal">5</span>
+      </div>
+      <div class="mtq-config-row">
+        <strong>ملء الفراغ</strong>
+        <span><label for="mtq-m-fill-count">عدد الأسئلة</label><input type="number" id="mtq-m-fill-count" min="0" max="100" step="1" value="5"></span>
+        <span><label for="mtq-m-fill-mark">درجة السؤال</label><input type="number" id="mtq-m-fill-mark" min="0" step="0.5" value="1"></span>
+        <span class="mtq-subtotal" id="mtq-m-fill-subtotal">5</span>
+      </div>
+      <div class="mtq-config-row">
+        <strong>المقالي القصير</strong>
+        <span><label for="mtq-m-essay-count">عدد الأسئلة</label><input type="number" id="mtq-m-essay-count" min="0" max="100" step="1" value="2"></span>
+        <span><label for="mtq-m-essay-mark">الدرجة الموحدة</label><input type="number" id="mtq-m-essay-mark" min="0" step="0.5" value="2.5"></span>
+        <span class="mtq-subtotal" id="mtq-m-essay-subtotal">5</span>
+      </div>
+    </div>
+    <div id="mtq-m-summary" class="mtq-summary mtq-oksum" role="status" aria-live="polite"></div>
+    <div id="mtq-m-warnings"></div>
+
+    <div class="mtq-row">
+      <label>نموذج الإجابة:
+        <select id="mtq-m-keyplace">
+          <option value="last">في صفحة أخيرة</option>
+          <option value="separate">في ملف منفصل عند التصدير</option>
+          <option value="none">بدون نموذج إجابة</option>
+        </select>
+      </label>
+      <button type="button" class="mtq-main" id="mtq-m-generate">إنشاء الاختبار الشهري والنماذج</button>
+    </div>
+    <div class="mtq-row" id="mtq-m-model-btns" aria-label="اختيار نموذج الاختبار"></div>
+    <div class="mtq-row">
+      <button type="button" id="mtq-m-print">معاينة طباعة النموذج المحدد</button>
+      <button type="button" id="mtq-m-print-all">معاينة طباعة كل النماذج</button>
+      <button type="button" class="mtq-green" id="mtq-m-docx">تنزيل Word للنموذج المحدد</button>
+      <button type="button" id="mtq-m-docx-all">تنزيل Word لكل نموذج</button>
+      <button type="button" id="mtq-m-txt">تنزيل TXT للنموذج المحدد</button>
+    </div>
+    <div class="mtq-hint">عند تنزيل كل النماذج قد يطلب المتصفح السماح بتنزيل ملفات متعددة. راجع الورقة قبل الطباعة، فالمعلم هو المسؤول عن اعتماد الأسئلة والدرجات.</div>
+    <div class="mtq-sheetwrap"><div id="mtq-m-sheet" class="mtq-sheet"></div></div>
+  </div>
+
+  <div id="mtq-p-banks" class="mtq-panel" role="tabpanel">
+    <div class="mtq-h3">بنوك الأسئلة المحفوظة على هذا الجهاز</div>
+    <p class="mtq-help">احفظ مجموعة المصطلحات والأسئلة المقالية وإعدادات الاختبار الشهري باسم واضح مثل «حاسب آلي ـ أول إعدادي ـ ديسمبر»، ثم استعدها في أي وقت أو صدّرها JSON لنقلها إلى جهاز آخر.</p>
+    <div class="mtq-row">
+      <label style="flex:1 1 280px">اسم البنك
+        <input type="text" id="mtq-bank-name" placeholder="المادة / الصف / الشهر">
+      </label>
+      <button type="button" class="mtq-main" id="mtq-bank-save">حفظ البنك الحالي</button>
+    </div>
+    <div id="mtq-bank-list"></div>
+    <div class="mtq-row">
+      <button type="button" id="mtq-bank-export-all">تصدير كل البنوك JSON</button>
+      <label>استيراد بنوك JSON
+        <input type="file" id="mtq-bank-import" accept=".json,application/json">
+      </label>
+    </div>
+    <div class="mtq-hint">البنوك تُحفظ في متصفح هذا الجهاز فقط. صدّر نسخة JSON احتياطية إذا كنت ستغيّر الجهاز أو تمسح بيانات المتصفح.</div>
+  </div>
+
+  <div class="mtq-foot">
+    <svg class="mtq-logo" viewBox="0 0 96 96" aria-hidden="true">
+      <path d="M48 5 82 16v30c0 24-14 39-34 45C28 85 14 70 14 46V16Z" fill="#0b2a4a" stroke="#c79a2b" stroke-width="4"/>
+      <path d="M48 35c-7-6-16-8-25-6v34c9-2 18 0 25 6 7-6 16-8 25-6V29c-9-2-18 0-25 6Z" fill="#ffffff"/>
+      <path d="M48 35v34" stroke="#178a5b" stroke-width="3"/>
+      <path d="M48 12l2.7 6.2L57 21l-6.3 2.8L48 30l-2.7-6.2L39 21l6.3-2.8Z" fill="#c79a2b"/>
+    </svg>
+    <span><strong>أدوات عطيوى التعليمية</strong> ـ أدوات مجانية للمعلم والإداري ـ <a href="https://metewy.blogspot.com">metewy.blogspot.com</a></span>
+  </div>
+</div>
+
+<script>
+var MTQ_TOOL = (function () {
+  'use strict';
+
+  var MAX_LINES = 300;
+  var MAX_CHARS = 40000;
+  var KEY_TEXT = 'mtq_text_v1';
+  var KEY_PROG = 'mtq_progress_v1';
+  var KEY_STATE = 'mtq_state_v2';
+  var KEY_BANKS = 'mtq_banks_v1';
+  var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+  var MODEL_LABELS = ['أ', 'ب', 'ج', 'د'];
+  var DOTS = '..............................';
+  var BRAND_LINE = 'أدوات عطيوى التعليمية ـ أدوات مجانية للمعلم والإداري ـ metewy.blogspot.com';
+  var EDGE_LEFT = /^[^\w\u0621-\u064A\u064B-\u0652]+/;
+  var EDGE_RIGHT = /[^\w\u0621-\u064A\u064B-\u0652]+$/;
+
+  var EXAMPLE = [
+    'التعلم النشط : طريقة تعليم تجعل الطالب يشارك بفاعلية في بناء معرفته بدلًا من الاستماع فقط',
+    'الشاشة التفاعلية : شاشة تعمل باللمس وتسمح بالكتابة والشرح ومشاركة المحتوى مع الطلاب',
+    'التقويم التكويني : تقويم يتم أثناء الحصة لمتابعة تقدم الطلاب وتحسين تعلمهم',
+    'التقويم الختامي : تقويم يُجرى في نهاية الوحدة أو الفصل لقياس ما تحقق من أهداف',
+    'ما هو الذكاء الاصطناعي؟ فرع من علوم الحاسب يهدف إلى بناء أنظمة تقوم بمهام تحتاج إلى التفكير البشري',
+    'ما هي المنصة التعليمية؟ بيئة رقمية تجمع المحتوى والواجبات والتواصل بين المعلم والطلاب',
+    'ما الفرق بين الفصل المقلوب والتعلم المدمج؟ الفصل المقلوب يشاهد فيه الطالب الشرح في البيت، والتعلم المدمج يجمع بين الحضور والتعلم الإلكتروني',
+    'الاختبار الإلكتروني : اختبار يُقدَّم عبر الحاسب أو الإنترنت ويُصحَّح تلقائيًا',
+    'الحقيبة التدريبية : مجموعة منظمة من المواد والأنشطة لتدريب المعلمين على مهارة محددة',
+    'تساعد الأدوات الرقمية المعلم على توفير وقت إعداد الاختبارات والمتابعة.'
+  ].join('\n');
+
+  var EXAMPLE_ESSAY = [
+    'علل: يُفضَّل استخدام التقويم التكويني أثناء الحصة؟ لأنه يكشف مستوى فهم الطلاب أولًا بأول ويساعد المعلم على معالجة الصعوبات قبل نهاية الدرس | 2.5',
+    'ما النتائج المترتبة على توظيف المنصات التعليمية في متابعة الطلاب؟ تنظيم المحتوى والواجبات، وسرعة التواصل، ومتابعة التقدم وتقديم تغذية راجعة مستمرة | 2.5'
+  ].join('\n');
+
+  // ---------- helpers (pure) ----------
+  function clean(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+
+  function arabicDigitsToLatin(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066B/g, '.').replace(/\u060C/g, ',');
+  }
+
+  function toNumber(v, fallback) {
+    var n = parseFloat(arabicDigitsToLatin(v).replace(',', '.'));
+    return isFinite(n) ? n : (fallback || 0);
+  }
+
+  function formatMark(n) {
+    n = Math.round((Number(n) || 0) * 100) / 100;
+    return String(n).replace(/\.0+$/, '').replace(/(\.\d)0$/, '$1');
+  }
+
+  function markWord(n) {
+    n = Number(n) || 0;
+    if (n === 1) return 'درجة واحدة';
+    if (n === 2) return 'درجتان';
+    if (n > 2 && n <= 10 && Math.floor(n) === n) return formatMark(n) + ' درجات';
+    return formatMark(n) + ' درجة';
+  }
+
+  // Comparison key: ignores harakat, tatweel, punctuation, and common spelling variants.
+  function norm(s) {
+    return clean(s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0622\u0623\u0625]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[.,;!?\u061F\u060C:\uFF1A"'\u00AB\u00BB()\[\]\-\u2013]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function sample(arr, n, rng) {
+    return shuffle(arr, rng).slice(0, Math.max(0, n));
+  }
+
+  function pairsOf(items) {
+    return (items || []).filter(function (it) { return it.type !== 'sentence'; });
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  // One line -> item. Returns {type, left, right} or {error}.
+  function parseLine(raw) {
+    var line = clean(raw).replace(/^(?:[-*\u2022\u25CF]+|\d{1,3}[.)\-]\s+)\s*/, '');
+    if (!line) return null;
+    var colon = line.search(/[:\uFF1A]/);
+    var qm = line.search(/[?\u061F]/);
+    if (qm >= 0 && (colon < 0 || qm < colon)) {
+      if (clean(line.slice(0, qm)) === '') return { error: 'لا يوجد سؤال قبل علامة الاستفهام' };
+      var answer = clean(line.slice(qm + 1));
+      if (!answer) return { error: 'لا توجد إجابة بعد علامة الاستفهام' };
+      return { type: 'qa', left: clean(line.slice(0, qm + 1)), right: answer };
+    }
+    if (colon >= 0) {
+      var term = clean(line.slice(0, colon));
+      var def = clean(line.slice(colon + 1));
+      if (!term) return { error: 'لا يوجد مصطلح قبل النقطتين' };
+      if (!def) return { error: 'لا يوجد تعريف بعد النقطتين' };
+      return { type: 'term', left: term, right: def };
+    }
+    return { type: 'sentence', left: '', right: line };
+  }
+
+  function parseInput(text) {
+    var raw = String(text == null ? '' : text);
+    if (!clean(raw)) {
+      return { error: 'الخانة فاضية. اكتب أو الصق المصطلحات أولًا، أو اضغط «أدخل مثالًا جاهزًا».' };
+    }
+    if (raw.length > MAX_CHARS) {
+      return { error: 'النص طويل جدًا (الحد 40 ألف حرف). قسّمه إلى أجزاء وجرّب كل جزء على حدة.' };
+    }
+    var lines = raw.split(/\r?\n/);
+    var nonEmpty = lines.filter(function (l) { return clean(l) !== ''; });
+    if (nonEmpty.length > MAX_LINES) {
+      return { error: 'عدد السطور أكثر من ' + MAX_LINES + ' سطر. قسّم النص إلى أجزاء أصغر.' };
+    }
+    var items = [], skipped = [], duplicates = 0, seen = {};
+    lines.forEach(function (l, i) {
+      if (clean(l) === '') return;
+      var p = parseLine(l);
+      if (!p) return;
+      if (p.error) { skipped.push('السطر ' + (i + 1) + ': ' + p.error); return; }
+      if (p.left.length > 300 || p.right.length > 900) {
+        skipped.push('السطر ' + (i + 1) + ': السطر طويل جدًا'); return;
+      }
+      if (p.type !== 'sentence') {
+        var key = norm(p.left);
+        if (!key) { skipped.push('السطر ' + (i + 1) + ': لا توجد كلمات واضحة قبل الفاصل'); return; }
+        if (seen[key]) { duplicates++; return; }
+        seen[key] = true;
+      }
+      items.push(p);
+    });
+    if (!items.length) {
+      return {
+        error: 'لم نجد أي سطر بصيغة مفهومة. تأكد أن كل سطر بالشكل «المصطلح : التعريف» أو «سؤال ؟ إجابة».',
+        skipped: skipped
+      };
+    }
+    return { items: items, skipped: skipped, duplicates: duplicates };
+  }
+
+  // Essay lines: «السؤال ؟ الإجابة النموذجية» with optional «| الدرجة» at the end.
+  function parseEssayInput(text, unifiedMark) {
+    var raw = String(text == null ? '' : text);
+    var essays = [], skipped = [], seen = {};
+    unifiedMark = toNumber(unifiedMark, 0);
+    raw.split(/\r?\n/).forEach(function (lineRaw, i) {
+      var line = clean(lineRaw).replace(/^(?:[-*\u2022\u25CF]+|\d{1,3}[.)\-]\s+)\s*/, '');
+      if (!line) return;
+      var mark = unifiedMark;
+      var pipe = line.lastIndexOf('|');
+      if (pipe >= 0) {
+        var tail = clean(line.slice(pipe + 1));
+        if (/^[\d\u0660-\u0669\u06F0-\u06F9]+(?:[.,\u066B][\d\u0660-\u0669\u06F0-\u06F9]+)?$/.test(tail)) {
+          mark = toNumber(tail, unifiedMark);
+          line = clean(line.slice(0, pipe));
+        }
+      }
+      var qm = line.search(/[?\u061F]/);
+      if (qm < 0) {
+        skipped.push('سطر المقالي ' + (i + 1) + ': اكتبه بالشكل «السؤال ؟ الإجابة النموذجية»');
+        return;
+      }
+      var q = clean(line.slice(0, qm + 1));
+      var answer = clean(line.slice(qm + 1));
+      if (!clean(line.slice(0, qm)) || !answer) {
+        skipped.push('سطر المقالي ' + (i + 1) + ': السؤال أو الإجابة النموذجية ناقص');
+        return;
+      }
+      if (!(mark > 0) || mark > 100) {
+        skipped.push('سطر المقالي ' + (i + 1) + ': الدرجة غير صحيحة');
+        return;
+      }
+      var key = norm(q);
+      if (seen[key]) { skipped.push('سطر المقالي ' + (i + 1) + ': سؤال مكرر'); return; }
+      seen[key] = true;
+      essays.push({ q: q, answer: answer, mark: mark });
+    });
+    return { essays: essays, skipped: skipped };
+  }
+
+  function questionLabel(it) {
+    return it.type === 'qa' ? it.left : 'ما المقصود بـ «' + it.left + '»؟';
+  }
+
+  function statement(it, right) {
+    return it.type === 'qa'
+      ? 'السؤال: ' + it.left + ' — الإجابة: ' + right
+      : 'المصطلح «' + it.left + '» يعني: ' + right;
+  }
+
+  // Distractors: prefer answers close in length to the correct one, with a
+  // little randomness so repeated generations are not identical.
+  function pickDistractors(items, item, count, rng) {
+    var correctLen = Math.max(8, norm(item.right).length);
+    var used = {};
+    used[norm(item.right)] = true;
+    var pool = pairsOf(items).filter(function (o) { return o !== item; }).map(function (o) {
+      var len = norm(o.right).length;
+      return { right: o.right, score: Math.abs(len - correctLen) / correctLen + rng() * 0.35 };
+    }).sort(function (a, b) { return a.score - b.score; });
+    var out = [];
+    for (var i = 0; i < pool.length && out.length < count; i++) {
+      var key = norm(pool[i].right);
+      if (!key || used[key]) continue;
+      used[key] = true;
+      out.push(pool[i].right);
+    }
+    return out;
+  }
+
+  function buildMCQ(items, n, rng, mark) {
+    rng = rng || Math.random;
+    var P = pairsOf(items);
+    if (P.length < 3 || n <= 0) return [];
+    var chosen = sample(P, Math.min(n, P.length), rng);
+    var out = [];
+    chosen.forEach(function (it) {
+      var distractors = pickDistractors(items, it, 3, rng);
+      if (distractors.length < 1) return;
+      var opts = shuffle([it.right].concat(distractors), rng);
+      out.push({ type: 'mcq', q: questionLabel(it), opts: opts, ans: opts.indexOf(it.right), mark: mark || 1 });
+    });
+    return out;
+  }
+
+  function buildTF(items, n, rng, mark) {
+    rng = rng || Math.random;
+    var P = pairsOf(items);
+    if (P.length < 2 || n <= 0) return [];
+    return sample(P, Math.min(n, P.length), rng).map(function (it) {
+      var truth = rng() < 0.5;
+      var right = it.right;
+      if (!truth) {
+        var wrong = pickDistractors(items, it, 1, rng);
+        if (wrong.length) right = wrong[0];
+        else truth = true;
+      }
+      return { type: 'tf', stmt: statement(it, right), truth: truth, mark: mark || 1 };
+    });
+  }
+
+  function blankWord(text) {
+    var words = clean(text).split(' ');
+    var best = -1, bestLen = 0, bestCore = '';
+    words.forEach(function (w, i) {
+      var core = w.replace(EDGE_LEFT, '').replace(EDGE_RIGHT, '');
+      var len = norm(core).length;
+      if (len >= 3 && len > bestLen) { best = i; bestLen = len; bestCore = core; }
+    });
+    if (best < 0) return null;
+    var copy = words.slice();
+    copy[best] = copy[best].replace(bestCore, '______');
+    return { text: copy.join(' '), answer: bestCore };
+  }
+
+  function fillCandidates(items) {
+    var cands = [];
+    (items || []).forEach(function (it) {
+      if (it.type === 'term') {
+        cands.push({ type: 'fill', lead: 'اكتب المصطلح المناسب لهذا التعريف:', text: it.right, answer: it.left });
+      } else if (it.type === 'qa') {
+        var b1 = blankWord(it.right);
+        if (b1) cands.push({ type: 'fill', lead: it.left, text: 'أكمل الإجابة: ' + b1.text, answer: b1.answer });
+      } else {
+        var b2 = blankWord(it.right);
+        if (b2) cands.push({ type: 'fill', lead: '', text: 'أكمل الجملة: ' + b2.text, answer: b2.answer });
+      }
+    });
+    return cands;
+  }
+
+  function buildFill(items, n, rng, mark) {
+    rng = rng || Math.random;
+    if (n <= 0) return [];
+    return sample(fillCandidates(items), Math.min(n, fillCandidates(items).length), rng).map(function (f) {
+      f.mark = mark || 1;
+      return f;
+    });
+  }
+
+  function sectionTotal(section) {
+    return (section.questions || []).reduce(function (sum, q) { return sum + (Number(q.mark) || 0); }, 0);
+  }
+
+  function normalizeSettings(s) {
+    s = s || {};
+    function count(v) { return Math.max(0, Math.min(100, Math.floor(toNumber(v, 0)))); }
+    function mark(v) { return Math.max(0, Math.min(100, toNumber(v, 0))); }
+    return {
+      governorate: clean(s.governorate), administration: clean(s.administration), school: clean(s.school),
+      subject: clean(s.subject), grade: clean(s.grade), term: clean(s.term), month: clean(s.month),
+      year: clean(s.year), teacher: clean(s.teacher),
+      total: Math.max(0, toNumber(s.total, 0)), duration: Math.max(0, Math.floor(toNumber(s.duration, 0))),
+      models: Math.max(1, Math.min(4, Math.floor(toNumber(s.models, 2)) || 1)),
+      counts: {
+        mcq: count(s.counts && s.counts.mcq), tf: count(s.counts && s.counts.tf),
+        fill: count(s.counts && s.counts.fill), essay: count(s.counts && s.counts.essay)
+      },
+      marks: {
+        mcq: mark(s.marks && s.marks.mcq), tf: mark(s.marks && s.marks.tf),
+        fill: mark(s.marks && s.marks.fill), essay: mark(s.marks && s.marks.essay)
+      }
+    };
+  }
+
+  function configuredTotal(settings, essays) {
+    var s = normalizeSettings(settings);
+    var essayPart = (essays || []).slice(0, s.counts.essay).reduce(function (sum, e) {
+      return sum + (Number(e.mark) || s.marks.essay || 0);
+    }, 0);
+    if ((essays || []).length < s.counts.essay) {
+      essayPart += (s.counts.essay - (essays || []).length) * s.marks.essay;
+    }
+    return s.counts.mcq * s.marks.mcq + s.counts.tf * s.marks.tf +
+      s.counts.fill * s.marks.fill + essayPart;
+  }
+
+  function buildMonthlyBase(items, essays, settings, rng) {
+    rng = rng || Math.random;
+    var s = normalizeSettings(settings);
+    var P = pairsOf(items);
+    var warnings = [];
+    var specs = [
+      { key: 'mcq', title: 'اختر الإجابة الصحيحة مما بين القوسين', questions: buildMCQ(items, s.counts.mcq, rng, s.marks.mcq) },
+      { key: 'tf', title: 'ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة', questions: buildTF(items, s.counts.tf, rng, s.marks.tf) },
+      { key: 'fill', title: 'أكمل الفراغ بما يناسب', questions: buildFill(items, s.counts.fill, rng, s.marks.fill) },
+      {
+        key: 'essay', title: 'أجب عن الأسئلة الآتية',
+        questions: (essays || []).slice(0, s.counts.essay).map(function (e) {
+          return { type: 'essay', q: e.q, answer: e.answer, mark: Number(e.mark) || s.marks.essay };
+        })
+      }
+    ];
+    var labels = { mcq: 'الاختيار من متعدد', tf: 'صح أو خطأ', fill: 'ملء الفراغ', essay: 'المقالي القصير' };
+    specs.forEach(function (sec) {
+      var wanted = s.counts[sec.key];
+      if (wanted > 0 && sec.questions.length < wanted) {
+        var need = '';
+        if (sec.key === 'mcq') need = 'يحتاج 3 مصطلحات أو أسئلة على الأقل، والمتاح الآن ' + P.length + '.';
+        else if (sec.key === 'tf') need = 'يحتاج مصطلحين أو سؤالين على الأقل، والمتاح الآن ' + P.length + '.';
+        else if (sec.key === 'fill') need = 'المتاح من الجمل والمصطلحات الصالحة لملء الفراغ ' + fillCandidates(items).length + ' فقط.';
+        else if (sec.key === 'essay') need = 'أدخل أسئلة مقالية أكثر في خانة المقالي، والمتاح الآن ' + (essays || []).length + '.';
+        warnings.push('قسم ' + labels[sec.key] + ': طلبت ' + wanted + ' سؤالًا وتم إنشاء ' + sec.questions.length + ' فقط. ' + need);
+      }
+      if (wanted > 0 && !(s.marks[sec.key] > 0) && sec.key !== 'essay') {
+        warnings.push('قسم ' + labels[sec.key] + ': درجة السؤال صفر، راجع توزيع الدرجات.');
+      }
+    });
+    var sections = specs.filter(function (sec) { return sec.questions.length > 0; });
+    sections.forEach(function (sec) { sec.total = sectionTotal(sec); });
+    var actualTotal = sections.reduce(function (sum, sec) { return sum + sec.total; }, 0);
+    var configTotal = configuredTotal(s, essays);
+    if (Math.abs(configTotal - s.total) > 0.001) {
+      warnings.push('مجموع درجات الأقسام ' + formatMark(configTotal) + ' لا يساوي الدرجة الكلية ' + formatMark(s.total) + '. عدّل عدد الأسئلة أو درجاتها.');
+    }
+    if (Math.abs(actualTotal - configTotal) > 0.001) {
+      warnings.push('الدرجة الفعلية للأسئلة المنشأة ' + formatMark(actualTotal) + ' بسبب نقص البيانات المتاحة.');
+    }
+    if (!sections.length) warnings.push('لم يتم إنشاء أي قسم. أضف مصطلحات أو أسئلة أولًا، وحدد عدد أسئلة أكبر من صفر.');
+    return {
+      kind: 'monthly', settings: s, sections: sections, warnings: warnings,
+      total: actualTotal, configuredTotal: configTotal
+    };
+  }
+
+  function modelSignature(model) {
+    return model.sections.map(function (sec) {
+      return sec.questions.map(function (q) {
+        return (q.q || q.stmt || q.text || '') + '|' + (q.opts ? q.opts.join('~') : '');
+      }).join(';;');
+    }).join('##');
+  }
+
+  // Same questions, different order; MCQ options are shuffled and the key follows.
+  function variantModel(base, label, rng, avoidSignature) {
+    rng = rng || Math.random;
+    var best = null;
+    for (var attempt = 0; attempt < 12; attempt++) {
+      var model = clone(base);
+      model.modelLabel = label;
+      model.sections.forEach(function (sec) {
+        sec.questions = shuffle(sec.questions, rng);
+        sec.questions.forEach(function (q) {
+          if (q.type === 'mcq' && q.opts && q.opts.length > 1) {
+            var correct = q.opts[q.ans];
+            q.opts = shuffle(q.opts, rng);
+            q.ans = q.opts.indexOf(correct);
+          }
+        });
+        sec.total = sectionTotal(sec);
+      });
+      best = model;
+      if (!avoidSignature || modelSignature(model) !== avoidSignature) break;
+    }
+    if (avoidSignature && modelSignature(best) === avoidSignature) {
+      var changed = false;
+      best.sections.forEach(function (sec) {
+        if (!changed && sec.questions.length > 1) {
+          sec.questions.push(sec.questions.shift());
+          changed = true;
+        }
+        sec.questions.forEach(function (q) {
+          if (!changed && q.type === 'mcq' && q.opts.length > 1) {
+            var correct = q.opts[q.ans];
+            q.opts.push(q.opts.shift());
+            q.ans = q.opts.indexOf(correct);
+            changed = true;
+          }
+        });
+      });
+    }
+    return best;
+  }
+
+  function buildMonthlyModels(items, essays, settings, rng) {
+    rng = rng || Math.random;
+    var base = buildMonthlyBase(items, essays, settings, rng);
+    var models = [];
+    var previous = '';
+    for (var i = 0; i < base.settings.models; i++) {
+      var model = variantModel(base, MODEL_LABELS[i], rng, i === 0 ? '' : previous);
+      models.push(model);
+      previous = modelSignature(model);
+    }
+    return { base: base, models: models, warnings: base.warnings };
+  }
+
+  function buildRegularExam(items, title, rng) {
+    rng = rng || Math.random;
+    var warnings = [];
+    var P = pairsOf(items);
+    var sections = [
+      { key: 'mcq', title: 'اختر الإجابة الصحيحة', questions: buildMCQ(items, 10, rng, 1) },
+      { key: 'tf', title: 'اكتب صح أو خطأ أمام كل جملة', questions: buildTF(items, 10, rng, 1) },
+      { key: 'fill', title: 'أكمل الفراغ', questions: buildFill(items, 10, rng, 1) }
+    ].filter(function (sec) { return sec.questions.length > 0; });
+    if (P.length < 3) warnings.push('قسم الاختيار من متعدد يحتاج 3 مصطلحات على الأقل، فلم يُضَف أو جاء ناقصًا.');
+    if (P.length < 2) warnings.push('قسم صح وخطأ يحتاج مصطلحين على الأقل، فلم يُضَف.');
+    if (!fillCandidates(items).length) warnings.push('لم نجد جملًا صالحة لملء الفراغ، فلم يُضَف هذا القسم.');
+    sections.forEach(function (sec) { sec.total = sectionTotal(sec); });
+    return {
+      kind: 'regular', title: clean(title) || 'اختبار', modelLabel: '', sections: sections,
+      warnings: warnings, total: sections.reduce(function (a, s) { return a + s.total; }, 0),
+      settings: normalizeSettings({})
+    };
+  }
+
+
+  var ORDINALS = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+
+  function monthlyTitle(s) {
+    var parts = ['اختبار'];
+    if (s.month) parts.push('شهر ' + s.month);
+    else parts.push('شهري');
+    if (s.subject) parts.push('في مادة ' + s.subject);
+    return parts.join(' ');
+  }
+
+  function examBlocks(model, options) {
+    options = options || {};
+    var includeKey = !!options.includeKey;
+    var keyOnly = !!options.keyOnly;
+    var blocks = [];
+    var s = model.settings || normalizeSettings({});
+    var title = model.kind === 'monthly' ? monthlyTitle(s) : (model.title || 'اختبار');
+    if (model.modelLabel) title += ' ـ نموذج (' + model.modelLabel + ')';
+
+    if (!keyOnly) {
+      if (model.kind === 'monthly') {
+        var institution = [s.governorate, s.administration, s.school].filter(Boolean).join('\n');
+        var side = [];
+        if (model.modelLabel) side.push('النموذج: (' + model.modelLabel + ')');
+        side.push('الدرجة الكلية: ' + formatMark(model.total || s.total));
+        if (s.duration) side.push('زمن الاختبار: ' + s.duration + ' دقيقة');
+        blocks.push({ k: 'table', rows: [[institution || 'المدرسة: ' + DOTS, side.join('\n')]], widths: [65, 35], border: false, boldFirst: true });
+        blocks.push({ k: 'title', t: title });
+        var subtitle = [s.grade, s.term, s.year ? 'العام الدراسي ' + s.year : ''].filter(Boolean).join(' ـ ');
+        if (subtitle) blocks.push({ k: 'subtitle', t: subtitle });
+        blocks.push({
+          k: 'table', border: true,
+          rows: [
+            ['الاسم: ' + DOTS, 'الصف / الفصل: ' + (s.grade || DOTS)],
+            ['التاريخ: ' + DOTS, 'رقم الجلوس: ' + DOTS]
+          ]
+        });
+        if (s.teacher) blocks.push({ k: 'p', t: 'معلم المادة: ' + s.teacher });
+        blocks.push({ k: 'p', t: 'أجب عن جميع الأسئلة الآتية، وراعِ وضوح الخط وتنظيم الإجابة.' });
+      } else {
+        blocks.push({ k: 'title', t: title });
+        blocks.push({ k: 'meta', t: 'الاسم: ' + DOTS + '     التاريخ: ' + DOTS });
+      }
+
+      model.sections.forEach(function (sec, si) {
+        blocks.push({
+          k: 'sec',
+          t: 'السؤال ' + (ORDINALS[si] || (si + 1)) + ': ' + sec.title +
+            '  (' + markWord(sec.total) + ')'
+        });
+        sec.questions.forEach(function (q, qi) {
+          var markSuffix = '  [' + markWord(q.mark) + ']';
+          if (q.type === 'mcq') {
+            blocks.push({ k: 'q', t: (qi + 1) + ') ' + q.q + markSuffix });
+            blocks.push({ k: 'opts', opts: q.opts.map(function (o, oi) { return LETTERS[oi] + ') ' + o; }) });
+          } else if (q.type === 'tf') {
+            blocks.push({ k: 'q', t: (qi + 1) + ') ' + q.stmt + markSuffix });
+            blocks.push({ k: 'sub', t: '(     ) صح        (     ) خطأ' });
+          } else if (q.type === 'fill') {
+            if (q.lead) {
+              blocks.push({ k: 'q', t: (qi + 1) + ') ' + q.lead + markSuffix });
+              blocks.push({ k: 'sub', t: q.text });
+            } else {
+              blocks.push({ k: 'q', t: (qi + 1) + ') ' + q.text + markSuffix });
+            }
+            blocks.push({ k: 'sub', t: 'الإجابة: ' + DOTS });
+          } else if (q.type === 'essay') {
+            blocks.push({ k: 'q', t: (qi + 1) + ') ' + q.q + markSuffix });
+            blocks.push({ k: 'blanklines', n: q.mark >= 4 ? 5 : (q.mark >= 2 ? 4 : 3) });
+          }
+        });
+      });
+      blocks.push({ k: 'center', t: 'انتهت الأسئلة، مع أطيب التمنيات بالتوفيق.' });
+      blocks.push({ k: 'brandfoot', t: BRAND_LINE });
+    }
+
+    if (includeKey || keyOnly) {
+      if (!keyOnly) blocks.push({ k: 'pb', t: '' });
+      blocks.push({ k: 'keyhead', t: 'نموذج إجابة ' + title });
+      if (model.kind === 'monthly') {
+        var keyMeta = [s.subject ? 'المادة: ' + s.subject : '', s.grade ? 'الصف: ' + s.grade : '',
+          s.month ? 'الشهر: ' + s.month : '', 'الدرجة الكلية: ' + formatMark(model.total || s.total)]
+          .filter(Boolean).join(' ـ ');
+        blocks.push({ k: 'center', t: keyMeta });
+      }
+      model.sections.forEach(function (sec, si) {
+        blocks.push({
+          k: 'sec',
+          t: 'إجابة السؤال ' + (ORDINALS[si] || (si + 1)) + ': ' + sec.title +
+            '  (' + markWord(sec.total) + ')'
+        });
+        sec.questions.forEach(function (q, qi) {
+          if (q.type === 'mcq') {
+            blocks.push({ k: 'key', t: (qi + 1) + ') ' + LETTERS[q.ans] + ') ' + q.opts[q.ans] + '  [' + markWord(q.mark) + ']' });
+          } else if (q.type === 'tf') {
+            blocks.push({ k: 'key', t: (qi + 1) + ') ' + (q.truth ? 'صح ✓' : 'خطأ ✗') + '  [' + markWord(q.mark) + ']' });
+          } else if (q.type === 'fill') {
+            blocks.push({ k: 'key', t: (qi + 1) + ') ' + q.answer + '  [' + markWord(q.mark) + ']' });
+          } else if (q.type === 'essay') {
+            blocks.push({ k: 'key', t: (qi + 1) + ') ' + q.q + '  [' + markWord(q.mark) + ']' });
+            blocks.push({ k: 'sub', t: 'الإجابة النموذجية: ' + q.answer });
+          }
+        });
+      });
+      blocks.push({ k: 'brandfoot', t: BRAND_LINE });
+    }
+    return blocks;
+  }
+
+  function blocksToText(blocks) {
+    return blocks.map(function (b) {
+      if (b.k === 'pb') return '\r\n------------------------------\r\n';
+      if (b.k === 'table') return b.rows.map(function (r) { return r.join(' | '); }).join('\r\n');
+      if (b.k === 'opts') return b.opts.map(function (o) { return '    ' + o; }).join('\r\n');
+      if (b.k === 'blanklines') {
+        var lines = [];
+        for (var i = 0; i < b.n; i++) lines.push('    ' + DOTS + DOTS);
+        return lines.join('\r\n');
+      }
+      return b.t || '';
+    }).join('\r\n');
+  }
+
+  function csvEscape(s) {
+    s = String(s);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function toCSV(items) {
+    var rows = [['المصطلح أو السؤال', 'التعريف أو الإجابة']];
+    pairsOf(items).forEach(function (it) { rows.push([it.left, it.right]); });
+    return '\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
+  }
+
+  // ---------- ZIP writer (stored) + DOCX ----------
+  var CRC_TABLE = null;
+  function crc32(bytes) {
+    if (!CRC_TABLE) {
+      CRC_TABLE = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) {
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function concatBytes(parts) {
+    var total = parts.reduce(function (a, p) { return a + p.length; }, 0);
+    var out = new Uint8Array(total);
+    var offset = 0;
+    parts.forEach(function (p) { out.set(p, offset); offset += p.length; });
+    return out;
+  }
+
+  function zipStore(files) {
+    var encoder = new TextEncoder();
+    var localParts = [], centralParts = [], offset = 0;
+    var now = new Date();
+    var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((Math.floor(now.getSeconds() / 2)) & 31);
+    var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) |
+      (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+    files.forEach(function (file) {
+      var name = encoder.encode(file.name);
+      var data = typeof file.data === 'string' ? encoder.encode(file.data) : file.data;
+      var crc = crc32(data);
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true); // UTF-8 names
+      local.setUint16(8, 0, true); // stored
+      local.setUint16(10, dosTime, true);
+      local.setUint16(12, dosDate, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, data.length, true);
+      local.setUint32(22, data.length, true);
+      local.setUint16(26, name.length, true);
+      local.setUint16(28, 0, true);
+      var localBytes = concatBytes([new Uint8Array(local.buffer), name, data]);
+      localParts.push(localBytes);
+
+      var central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      central.setUint16(6, 20, true);
+      central.setUint16(8, 0x0800, true);
+      central.setUint16(10, 0, true);
+      central.setUint16(12, dosTime, true);
+      central.setUint16(14, dosDate, true);
+      central.setUint32(16, crc, true);
+      central.setUint32(20, data.length, true);
+      central.setUint32(24, data.length, true);
+      central.setUint16(28, name.length, true);
+      central.setUint32(42, offset, true);
+      centralParts.push(concatBytes([new Uint8Array(central.buffer), name]));
+      offset += localBytes.length;
+    });
+    var centralSize = centralParts.reduce(function (a, p) { return a + p.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return concatBytes(localParts.concat(centralParts, [new Uint8Array(end.buffer)]));
+  }
+
+  function xmlEscape(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+
+  function docxRun(text, opts) {
+    opts = opts || {};
+    var size = opts.size || 28; // half-points: 14pt
+    var rPr = '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+      (opts.bold ? '<w:b/><w:bCs/>' : '') +
+      (opts.color ? '<w:color w:val="' + opts.color + '"/>' : '') +
+      '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/><w:rtl/>' +
+      '<w:lang w:val="ar-EG" w:bidi="ar-EG"/></w:rPr>';
+    var pieces = String(text == null ? '' : text).split('\n');
+    var inner = pieces.map(function (piece, i) {
+      return (i ? '<w:br/>' : '') + '<w:t xml:space="preserve">' + xmlEscape(piece) + '</w:t>';
+    }).join('');
+    return '<w:r>' + rPr + inner + '</w:r>';
+  }
+
+  function docxParagraph(text, opts) {
+    opts = opts || {};
+    var align = opts.align || 'right';
+    var pPr = '<w:pPr><w:bidi/>' +
+      (opts.keepNext ? '<w:keepNext/>' : '') +
+      (opts.pageBreakBefore ? '<w:pageBreakBefore/>' : '') +
+      '<w:spacing w:before="' + (opts.before || 0) + '" w:after="' + (opts.after == null ? 80 : opts.after) + '" w:line="360" w:lineRule="auto"/>' +
+      (opts.indent ? '<w:ind w:right="' + opts.indent + '"/>' : '') +
+      (opts.shading ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shading + '"/>' : '') +
+      (opts.bottomBorder ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="C79A2B"/></w:pBdr>' : '') +
+      '<w:jc w:val="' + align + '"/></w:pPr>';
+    return '<w:p>' + pPr + docxRun(text, opts) + '</w:p>';
+  }
+
+  function docxTable(rows, options) {
+    options = options || {};
+    var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }).concat([1]));
+    var totalWidth = 10206; // A4 width minus 1.27cm margins, in twips
+    var widths = options.widths && options.widths.length === cols
+      ? options.widths.map(function (w) { return Math.round(totalWidth * w / 100); })
+      : rows[0].map(function () { return Math.floor(totalWidth / cols); });
+    var borders = options.border === false
+      ? '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>'
+      : '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="8A97A5"/><w:left w:val="single" w:sz="6" w:color="8A97A5"/><w:bottom w:val="single" w:sz="6" w:color="8A97A5"/><w:right w:val="single" w:sz="6" w:color="8A97A5"/><w:insideH w:val="single" w:sz="6" w:color="8A97A5"/><w:insideV w:val="single" w:sz="6" w:color="8A97A5"/></w:tblBorders>';
+    var grid = widths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('');
+    var body = rows.map(function (row, ri) {
+      var cells = [];
+      for (var ci = 0; ci < cols; ci++) {
+        var shading = options.shadeFirstRow && ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="FBF0CF"/>' : '';
+        cells.push('<w:tc><w:tcPr><w:tcW w:w="' + widths[ci] + '" w:type="dxa"/>' + shading +
+          '<w:tcMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/><w:left w:w="100" w:type="dxa"/></w:tcMar></w:tcPr>' +
+          docxParagraph(row[ci] || '', {
+            size: options.size || 28, after: 40,
+            bold: !!(options.boldFirst && ci === 0) || !!(options.shadeFirstRow && ri === 0)
+          }) + '</w:tc>');
+      }
+      return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cells.join('') + '</w:tr>';
+    }).join('');
+    return '<w:tbl><w:tblPr><w:tblW w:w="' + totalWidth + '" w:type="dxa"/><w:bidiVisual/>' +
+      '<w:jc w:val="center"/>' + borders + '</w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' + body + '</w:tbl>' +
+      docxParagraph('', { size: 14, after: 40 });
+  }
+
+  function blocksToDocxBody(blocks) {
+    return blocks.map(function (b) {
+      switch (b.k) {
+        case 'title': return docxParagraph(b.t, { align: 'center', bold: true, size: 36, color: '0B2A4A', before: 120, after: 100, keepNext: true });
+        case 'subtitle': return docxParagraph(b.t, { align: 'center', bold: true, size: 30, after: 120, keepNext: true });
+        case 'center': return docxParagraph(b.t, { align: 'center', size: 28, before: 100, after: 80 });
+        case 'meta': return docxParagraph(b.t, { size: 28, after: 140 });
+        case 'sec': return docxParagraph(b.t, { bold: true, size: 30, color: '0B2A4A', before: 220, after: 100, keepNext: true, bottomBorder: true, shading: 'F3F7FA' });
+        case 'q': return docxParagraph(b.t, { size: 28, before: 80, after: 50, keepNext: true });
+        case 'opts': {
+          var rows = [];
+          for (var i = 0; i < b.opts.length; i += 2) rows.push([b.opts[i], b.opts[i + 1] || '']);
+          return docxTable(rows, { border: false, widths: [50, 50], size: 28 });
+        }
+        case 'sub': return docxParagraph(b.t, { size: 28, indent: 420, after: 60 });
+        case 'key': return docxParagraph(b.t, { size: 28, indent: 240, after: 60 });
+        case 'keyhead': return docxParagraph(b.t, { align: 'center', bold: true, size: 34, color: '0B2A4A', before: 120, after: 120, keepNext: true });
+        case 'blanklines': {
+          var out = '';
+          for (var j = 0; j < b.n; j++) {
+            out += '<w:p><w:pPr><w:bidi/><w:spacing w:before="0" w:after="160" w:line="360" w:lineRule="auto"/>' +
+              '<w:ind w:right="420"/><w:pBdr><w:bottom w:val="dotted" w:sz="6" w:space="2" w:color="8A97A5"/></w:pBdr>' +
+              '<w:jc w:val="right"/></w:pPr>' + docxRun(' ', { size: 28 }) + '</w:p>';
+          }
+          return out;
+        }
+        case 'table': return docxTable(b.rows, { border: b.border, widths: b.widths, boldFirst: b.boldFirst, size: 28 });
+        case 'brandfoot': return docxParagraph(b.t, { align: 'center', size: 18, color: '526579', before: 260, after: 0 });
+        case 'pb': return '<w:p><w:pPr><w:bidi/><w:pageBreakBefore/></w:pPr></w:p>';
+        default: return docxParagraph(b.t || '', { size: 28, after: 80 });
+      }
+    }).join('');
+  }
+
+  function makeDocxBytes(blocks) {
+    var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' +
+      blocksToDocxBody(blocks) +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rId2"/>' +
+      '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="850" w:bottom="720" w:left="850" w:header="420" w:footer="420"/>' +
+      '<w:cols w:space="708"/><w:docGrid w:linePitch="360"/></w:sectPr></w:body></w:document>';
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+      '<w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="ar-EG" w:bidi="ar-EG"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:bidi/><w:spacing w:after="80" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>' +
+      '<w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr>' +
+      '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="28"/><w:szCs w:val="28"/><w:rtl/></w:rPr></w:style></w:styles>';
+    var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      docxParagraph(BRAND_LINE, { align: 'center', size: 16, color: '526579', after: 0 }) + '</w:ftr>';
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>';
+    return zipStore([
+      { name: '[Content_Types].xml', data: contentTypes },
+      { name: '_rels/.rels', data: rootRels },
+      { name: 'word/document.xml', data: documentXml },
+      { name: 'word/styles.xml', data: stylesXml },
+      { name: 'word/footer1.xml', data: footerXml },
+      { name: 'word/_rels/document.xml.rels', data: docRels }
+    ]);
+  }
+
+
+  // ---------- import: CSV / XLSX / DOCX / pasted tables (no libraries) ----------
+  function decodeTextBytes(bytes) {
+    var view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (view.length >= 3 && view[0] === 0xEF && view[1] === 0xBB && view[2] === 0xBF) {
+      return new TextDecoder('utf-8').decode(view.slice(3));
+    }
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(view);
+    } catch (e) {
+      try { return new TextDecoder('windows-1256').decode(view); }
+      catch (e2) { return new TextDecoder('utf-8').decode(view); }
+    }
+  }
+
+  function detectDelimiter(text) {
+    var first = String(text || '').split(/\r?\n/).filter(function (l) { return clean(l); })[0] || '';
+    var counts = [
+      { d: '\t', n: (first.match(/\t/g) || []).length },
+      { d: ';', n: (first.match(/;/g) || []).length },
+      { d: ',', n: (first.match(/,/g) || []).length }
+    ].sort(function (a, b) { return b.n - a.n; });
+    return counts[0].n ? counts[0].d : '\t';
+  }
+
+  function parseDelimited(text, delimiter) {
+    text = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    delimiter = delimiter || detectDelimiter(text);
+    var rows = [], row = [], cell = '', quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; }
+          else quoted = false;
+        } else cell += ch;
+      } else if (ch === '"' && cell === '') {
+        quoted = true;
+      } else if (ch === delimiter) {
+        row.push(clean(cell)); cell = '';
+      } else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(clean(cell)); cell = '';
+        if (row.some(function (c) { return c !== ''; })) rows.push(row);
+        row = [];
+      } else cell += ch;
+    }
+    row.push(clean(cell));
+    if (row.some(function (c) { return c !== ''; })) rows.push(row);
+    return rows;
+  }
+
+  function xmlDecode(s) {
+    return String(s == null ? '' : s)
+      .replace(/&#x([0-9a-fA-F]+);/g, function (_, h) { return String.fromCodePoint(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (_, d) { return String.fromCodePoint(parseInt(d, 10)); })
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  }
+
+  function xmlTexts(xml) {
+    var out = [], re = /<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g, m;
+    while ((m = re.exec(xml))) out.push(xmlDecode(m[1]));
+    return out;
+  }
+
+  function xmlAttrs(tag) {
+    var attrs = {}, re = /([\w:.-]+)\s*=\s*"([^"]*)"|([\w:.-]+)\s*=\s*'([^']*)'/g, m;
+    while ((m = re.exec(tag))) attrs[m[1] || m[3]] = xmlDecode(m[2] != null ? m[2] : m[4]);
+    return attrs;
+  }
+
+  function inflateRaw(bytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      return Promise.reject(new Error('هذا المتصفح لا يدعم فك ضغط ملفات Excel وWord. جرّب متصفحًا حديثًا أو الصق الجدول مباشرة.'));
+    }
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+  }
+
+  // Minimal ZIP reader for .xlsx/.docx (stored + deflate entries).
+  function unzipEntries(buffer) {
+    var bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var eocd = -1;
+    for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return Promise.reject(new Error('الملف ليس بصيغة ZIP صالحة، فلا يمكن قراءته كـ Excel أو Word.'));
+    var count = view.getUint16(eocd + 10, true);
+    var offset = view.getUint32(eocd + 16, true);
+    var entries = [];
+    for (var n = 0; n < count; n++) {
+      if (view.getUint32(offset, true) !== 0x02014b50) break;
+      var method = view.getUint16(offset + 10, true);
+      var compSize = view.getUint32(offset + 20, true);
+      var nameLen = view.getUint16(offset + 28, true);
+      var extraLen = view.getUint16(offset + 30, true);
+      var commentLen = view.getUint16(offset + 32, true);
+      var localOffset = view.getUint32(offset + 42, true);
+      var name = new TextDecoder('utf-8').decode(bytes.slice(offset + 46, offset + 46 + nameLen));
+      entries.push({ name: name, method: method, compSize: compSize, localOffset: localOffset });
+      offset += 46 + nameLen + extraLen + commentLen;
+    }
+    var result = new Map();
+    var chain = Promise.resolve();
+    entries.forEach(function (entry) {
+      chain = chain.then(function () {
+        var lo = entry.localOffset;
+        if (view.getUint32(lo, true) !== 0x04034b50) return null;
+        var lNameLen = view.getUint16(lo + 26, true);
+        var lExtraLen = view.getUint16(lo + 28, true);
+        var start = lo + 30 + lNameLen + lExtraLen;
+        var data = bytes.slice(start, start + entry.compSize);
+        if (entry.method === 0) { result.set(entry.name, data); return null; }
+        if (entry.method === 8) {
+          return inflateRaw(data).then(function (out) { result.set(entry.name, out); });
+        }
+        return null;
+      });
+    });
+    return chain.then(function () { return result; });
+  }
+
+  function entryText(entries, name) {
+    var data = entries.get(name);
+    return data ? new TextDecoder('utf-8').decode(data) : '';
+  }
+
+  function columnIndex(ref) {
+    var letters = String(ref || '').match(/^[A-Z]+/i);
+    if (!letters) return -1;
+    var idx = 0;
+    letters[0].toUpperCase().split('').forEach(function (ch) {
+      idx = idx * 26 + (ch.charCodeAt(0) - 64);
+    });
+    return idx - 1;
+  }
+
+  function parseXlsx(buffer) {
+    return unzipEntries(buffer).then(function (entries) {
+      var shared = [];
+      var sharedXml = entryText(entries, 'xl/sharedStrings.xml');
+      if (sharedXml) {
+        var siRe = /<(?:\w+:)?si(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?si>/g, m;
+        while ((m = siRe.exec(sharedXml))) shared.push(clean(xmlTexts(m[1]).join('')));
+      }
+      var sheetPath = '';
+      var workbookXml = entryText(entries, 'xl/workbook.xml');
+      var relsXml = entryText(entries, 'xl/_rels/workbook.xml.rels');
+      var rels = {};
+      var relRe = /<Relationship\b([^>]*)\/?>/g, rm;
+      while ((rm = relRe.exec(relsXml))) {
+        var ra = xmlAttrs(rm[1]);
+        if (ra.Id && ra.Target) rels[ra.Id] = ra.Target;
+      }
+      var sheetMatch = workbookXml.match(/<(?:\w+:)?sheet\b([^>]*)\/?>/);
+      if (sheetMatch) {
+        var sa = xmlAttrs(sheetMatch[1]);
+        var target = rels[sa['r:id']] || rels[sa.id] || '';
+        if (target) {
+          target = target.replace(/^\//, '');
+          if (target.indexOf('xl/') !== 0) target = 'xl/' + target.replace(/^\.\//, '');
+          sheetPath = target.replace(/xl\/worksheets\/\.\.\//g, 'xl/');
+        }
+      }
+      if (!sheetPath || !entries.has(sheetPath)) {
+        sheetPath = Array.from(entries.keys()).filter(function (name) {
+          return /^xl\/worksheets\/[^/]+\.xml$/.test(name);
+        }).sort()[0] || '';
+      }
+      if (!sheetPath) throw new Error('لم نجد ورقة عمل داخل ملف Excel.');
+      var sheetXml = entryText(entries, sheetPath);
+      var rows = [];
+      var rowRe = /<(?:\w+:)?row\b[^>]*>([\s\S]*?)<\/(?:\w+:)?row>/g, rowMatch;
+      while ((rowMatch = rowRe.exec(sheetXml))) {
+        var cells = [];
+        var cellRe = /<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g, cellMatch;
+        while ((cellMatch = cellRe.exec(rowMatch[1]))) {
+          var attrs = xmlAttrs(cellMatch[1]);
+          var inner = cellMatch[2] || '';
+          var idx = columnIndex(attrs.r);
+          if (idx < 0) idx = cells.length;
+          var value = '';
+          if (attrs.t === 'inlineStr') value = clean(xmlTexts(inner).join(''));
+          else {
+            var vMatch = inner.match(/<(?:\w+:)?v(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?v>/);
+            var rawValue = vMatch ? xmlDecode(vMatch[1]) : '';
+            if (attrs.t === 's') value = shared[parseInt(rawValue, 10)] || '';
+            else if (attrs.t === 'b') value = rawValue === '1' ? 'صح' : 'خطأ';
+            else value = clean(rawValue);
+          }
+          while (cells.length < idx) cells.push('');
+          cells[idx] = clean(value);
+        }
+        while (cells.length && cells[cells.length - 1] === '') cells.pop();
+        if (cells.some(function (c) { return c !== ''; })) rows.push(cells);
+      }
+      if (!rows.length) throw new Error('ورقة Excel فارغة أو لا تحتوي صفوفًا قابلة للقراءة.');
+      return rows;
+    });
+  }
+
+  function docxCellText(cellXml) {
+    var paragraphs = [], pRe = /<(?:\w+:)?p\b[^>]*>([\s\S]*?)<\/(?:\w+:)?p>/g, m;
+    while ((m = pRe.exec(cellXml))) {
+      var text = clean(xmlTexts(m[1]).join(''));
+      if (text) paragraphs.push(text);
+    }
+    if (!paragraphs.length) {
+      var all = clean(xmlTexts(cellXml).join(' '));
+      if (all) paragraphs.push(all);
+    }
+    return clean(paragraphs.join(' '));
+  }
+
+  function parseDocx(buffer) {
+    return unzipEntries(buffer).then(function (entries) {
+      var xml = entryText(entries, 'word/document.xml');
+      if (!xml) throw new Error('لم نجد محتوى مستند Word داخل الملف.');
+      var rows = [];
+      var tblRe = /<(?:\w+:)?tbl\b[^>]*>([\s\S]*?)<\/(?:\w+:)?tbl>/g, tblMatch;
+      while ((tblMatch = tblRe.exec(xml))) {
+        var trRe = /<(?:\w+:)?tr\b[^>]*>([\s\S]*?)<\/(?:\w+:)?tr>/g, trMatch;
+        while ((trMatch = trRe.exec(tblMatch[1]))) {
+          var cells = [];
+          var tcRe = /<(?:\w+:)?tc\b[^>]*>([\s\S]*?)<\/(?:\w+:)?tc>/g, tcMatch;
+          while ((tcMatch = tcRe.exec(trMatch[1]))) cells.push(docxCellText(tcMatch[1]));
+          while (cells.length && cells[cells.length - 1] === '') cells.pop();
+          if (cells.some(function (c) { return c !== ''; })) rows.push(cells);
+        }
+      }
+      if (rows.length) return rows;
+      var lines = [], pRe = /<(?:\w+:)?p\b[^>]*>([\s\S]*?)<\/(?:\w+:)?p>/g, pMatch;
+      while ((pMatch = pRe.exec(xml))) {
+        var text = clean(xmlTexts(pMatch[1]).join(''));
+        if (text) lines.push([text]);
+      }
+      if (!lines.length) throw new Error('مستند Word فارغ أو لا يحتوي جدولًا أو فقرات قابلة للقراءة.');
+      return lines;
+    });
+  }
+
+  function parseImportData(fileName, buffer) {
+    var name = String(fileName || '').toLowerCase();
+    if (/\.xlsx$/.test(name)) return parseXlsx(buffer);
+    if (/\.docx$/.test(name)) return parseDocx(buffer);
+    if (/\.csv$/.test(name) || /\.txt$/.test(name)) {
+      return Promise.resolve(parseDelimited(decodeTextBytes(buffer)));
+    }
+    return Promise.reject(new Error('صيغة الملف غير مدعومة. استخدم ‎.xlsx‎ أو ‎.csv‎ أو ‎.docx‎.'));
+  }
+
+  function rowsToText(rows, target, skipHeader) {
+    var data = (rows || []).slice(skipHeader ? 1 : 0);
+    var lines = [];
+    data.forEach(function (row) {
+      var cells = (row || []).map(clean);
+      if (!cells.some(Boolean)) return;
+      if (cells.length === 1) { lines.push(cells[0]); return; }
+      var left = cells[0];
+      var right = cells[1] || '';
+      var extra = cells.slice(2).filter(Boolean);
+      if (!left || !right) {
+        lines.push(cells.filter(Boolean).join(' : '));
+        return;
+      }
+      if (target === 'essay') {
+        var question = /[?\u061F]\s*$/.test(left) ? left : left + '؟';
+        var mark = extra.length && /^[\d\u0660-\u0669]+(?:[.,][\d\u0660-\u0669]+)?$/.test(extra[0]) ? extra[0] : '';
+        var answer = mark ? right : [right].concat(extra).join(' ـ ');
+        lines.push(question + ' ' + answer + (mark ? ' | ' + arabicDigitsToLatin(mark) : ''));
+      } else if (/[?\u061F]\s*$/.test(left)) {
+        lines.push(left + ' ' + [right].concat(extra).join(' ـ '));
+      } else {
+        lines.push(left + ' : ' + [right].concat(extra).join(' ـ '));
+      }
+    });
+    return lines.join('\n');
+  }
+
+  // ---------- question banks ----------
+  function serializeBanks(banks) {
+    return JSON.stringify({ app: 'metewy-quiz-flashcards', version: 1, exportedAt: new Date().toISOString(), banks: banks || [] }, null, 2);
+  }
+
+  function parseBanksJson(text) {
+    var data = JSON.parse(String(text || ''));
+    var list = Array.isArray(data) ? data : data.banks;
+    if (!Array.isArray(list)) throw new Error('ملف JSON لا يحتوي قائمة بنوك أسئلة.');
+    return list.filter(function (b) { return b && typeof b === 'object'; }).map(function (b, i) {
+      return {
+        id: clean(b.id) || ('bank-' + Date.now() + '-' + i),
+        name: clean(b.name) || ('بنك أسئلة ' + (i + 1)),
+        createdAt: clean(b.createdAt), updatedAt: clean(b.updatedAt),
+        text: String(b.text || ''), essay: String(b.essay || ''),
+        settings: normalizeSettings(b.settings || {})
+      };
+    });
+  }
+
+  var LOGIC = {
+    norm: norm, parseLine: parseLine, parseInput: parseInput, parseEssayInput: parseEssayInput,
+    buildMCQ: buildMCQ, buildTF: buildTF, buildFill: buildFill, blankWord: blankWord,
+    fillCandidates: fillCandidates, pickDistractors: pickDistractors,
+    normalizeSettings: normalizeSettings, configuredTotal: configuredTotal,
+    buildMonthlyBase: buildMonthlyBase, buildMonthlyModels: buildMonthlyModels,
+    buildRegularExam: buildRegularExam, variantModel: variantModel, modelSignature: modelSignature,
+    examBlocks: examBlocks, blocksToText: blocksToText, toCSV: toCSV,
+    crc32: crc32, zipStore: zipStore, makeDocxBytes: makeDocxBytes,
+    parseDelimited: parseDelimited, rowsToText: rowsToText, parseImportData: parseImportData,
+    parseXlsx: parseXlsx, parseDocx: parseDocx, unzipEntries: unzipEntries,
+    serializeBanks: serializeBanks, parseBanksJson: parseBanksJson,
+    shuffle: shuffle, formatMark: formatMark, EXAMPLE: EXAMPLE, EXAMPLE_ESSAY: EXAMPLE_ESSAY,
+    BRAND_LINE: BRAND_LINE
+  };
+
+
+  // ---------- UI (runs only when the tool is on the page) ----------
+  if (typeof document === 'undefined' || !document.getElementById('mtq-wrap')) {
+    return LOGIC;
+  }
+
+  var S = {
+    items: [],
+    flash: { deck: [], order: [], status: [], idx: 0, flipped: false, filter: 'all' },
+    quiz: null, tf: null, fill: null, exam: null,
+    monthlyModels: [], monthlySelected: 0, monthlyWarnings: [],
+    importPreview: null, banks: [],
+    theme: 'auto', saveOn: false, uid: 0
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function on(id, evt, fn) { $(id).addEventListener(evt, fn); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function setMsgs(list) {
+    var box = $('mtq-msgs');
+    box.textContent = '';
+    (list || []).forEach(function (m) { box.appendChild(el('div', 'mtq-msg mtq-msg-' + m.type, m.text)); });
+  }
+
+  function skippedMsgs(skipped) {
+    if (!skipped || !skipped.length) return [];
+    return [{ type: 'warn', text: 'تم تجاهل ' + skipped.length + ' سطر لأن صيغته غير واضحة: ' + skipped.slice(0, 5).join(' | ') + '.' }];
+  }
+
+  function storeGet(k) {
+    try { return typeof localStorage !== 'undefined' ? localStorage.getItem(k) : null; } catch (e) { return null; }
+  }
+  function storeSet(k, v) {
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem(k, v); } catch (e) { /* storage blocked */ }
+  }
+  function storeDel(k) {
+    try { if (typeof localStorage !== 'undefined') localStorage.removeItem(k); } catch (e) { /* storage blocked */ }
+  }
+
+  function loadProgress() {
+    if (!S.saveOn) return {};
+    try {
+      var o = JSON.parse(storeGet(KEY_PROG) || '{}');
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveProgress() {
+    if (!S.saveOn) return;
+    var map = {};
+    S.flash.deck.forEach(function (it, i) {
+      if (S.flash.status[i]) map[norm(it.left)] = S.flash.status[i];
+    });
+    storeSet(KEY_PROG, JSON.stringify(map));
+  }
+
+  function saveState() {
+    if (!S.saveOn) return;
+    storeSet(KEY_TEXT, $('mtq-input').value);
+    storeSet(KEY_STATE, JSON.stringify({
+      text: $('mtq-input').value, essay: $('mtq-essay').value,
+      settings: gatherSettings(), examTitle: $('mtq-ex-title').value
+    }));
+    saveProgress();
+  }
+
+  // ----- theme -----
+  function pageThemeHint() {
+    var nodes = [document.documentElement, document.body];
+    var light = false;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n) continue;
+      var s = (n.className || '') + ' ' + (n.getAttribute('data-theme') || '') + ' ' +
+        (n.getAttribute('data-mode') || '') + ' ' + (n.getAttribute('data-color-scheme') || '');
+      if (/(^|[\s_-])dark($|[\s_-])/i.test(s)) return 'dark';
+      if (/(^|[\s_-])light($|[\s_-])/i.test(s)) light = true;
+    }
+    return light ? 'light' : '';
+  }
+
+  function isDark() {
+    if (S.theme === 'dark') return true;
+    if (S.theme === 'light') return false;
+    var hint = pageThemeHint();
+    if (hint) return hint === 'dark';
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function applyTheme() {
+    var d = isDark();
+    $('mtq-wrap').classList.toggle('mtq-dark', d);
+    $('mtq-theme').textContent = d ? 'الوضع الفاتح' : 'الوضع الداكن';
+  }
+
+  function activeTab(name) {
+    Array.prototype.forEach.call(document.querySelectorAll('#mtq-wrap [data-tab]'), function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    ['cards', 'quiz', 'practice', 'exam', 'monthly', 'banks'].forEach(function (n) {
+      $('mtq-p-' + n).classList.toggle('mtq-on', n === name);
+    });
+  }
+
+  // ----- monthly settings -----
+  function gatherSettings() {
+    return normalizeSettings({
+      governorate: $('mtq-m-gov').value, administration: $('mtq-m-admin').value,
+      school: $('mtq-m-school').value, subject: $('mtq-m-subject').value,
+      grade: $('mtq-m-grade').value, term: $('mtq-m-term').value, month: $('mtq-m-month').value,
+      year: $('mtq-m-year').value, teacher: $('mtq-m-teacher').value,
+      total: $('mtq-m-total').value, duration: $('mtq-m-duration').value, models: $('mtq-m-models').value,
+      counts: {
+        mcq: $('mtq-m-mcq-count').value, tf: $('mtq-m-tf-count').value,
+        fill: $('mtq-m-fill-count').value, essay: $('mtq-m-essay-count').value
+      },
+      marks: {
+        mcq: $('mtq-m-mcq-mark').value, tf: $('mtq-m-tf-mark').value,
+        fill: $('mtq-m-fill-mark').value, essay: $('mtq-m-essay-mark').value
+      }
+    });
+  }
+
+  function setSettings(raw) {
+    var s = normalizeSettings(raw || {});
+    $('mtq-m-gov').value = s.governorate;
+    $('mtq-m-admin').value = s.administration;
+    $('mtq-m-school').value = s.school;
+    $('mtq-m-subject').value = s.subject;
+    $('mtq-m-grade').value = s.grade;
+    $('mtq-m-term').value = s.term;
+    $('mtq-m-month').value = s.month;
+    $('mtq-m-year').value = s.year;
+    $('mtq-m-teacher').value = s.teacher;
+    $('mtq-m-total').value = s.total || '';
+    $('mtq-m-duration').value = s.duration || '';
+    $('mtq-m-models').value = String(s.models || 2);
+    $('mtq-m-mcq-count').value = s.counts.mcq;
+    $('mtq-m-tf-count').value = s.counts.tf;
+    $('mtq-m-fill-count').value = s.counts.fill;
+    $('mtq-m-essay-count').value = s.counts.essay;
+    $('mtq-m-mcq-mark').value = s.marks.mcq;
+    $('mtq-m-tf-mark').value = s.marks.tf;
+    $('mtq-m-fill-mark').value = s.marks.fill;
+    $('mtq-m-essay-mark').value = s.marks.essay;
+    updateMonthlySummary();
+  }
+
+  function currentEssays(settings) {
+    return parseEssayInput($('mtq-essay').value, settings ? settings.marks.essay : toNumber($('mtq-m-essay-mark').value, 0));
+  }
+
+  function updateMonthlySummary() {
+    var s = gatherSettings();
+    var essayResult = currentEssays(s);
+    var subtotals = {
+      mcq: s.counts.mcq * s.marks.mcq,
+      tf: s.counts.tf * s.marks.tf,
+      fill: s.counts.fill * s.marks.fill,
+      essay: essayResult.essays.slice(0, s.counts.essay).reduce(function (a, e) { return a + e.mark; }, 0) +
+        Math.max(0, s.counts.essay - essayResult.essays.length) * s.marks.essay
+    };
+    ['mcq', 'tf', 'fill', 'essay'].forEach(function (key) {
+      $('mtq-m-' + key + '-subtotal').textContent = formatMark(subtotals[key]);
+    });
+    var configTotal = configuredTotal(s, essayResult.essays);
+    var diff = configTotal - s.total;
+    var summary = $('mtq-m-summary');
+    var pairs = pairsOf(S.items).length;
+    var fillAvailable = fillCandidates(S.items).length;
+    var notes = [];
+    if (s.counts.mcq > 0 && pairs < 3) notes.push('الاختيار من متعدد يحتاج 3 مصطلحات على الأقل، والمتاح ' + pairs + '.');
+    else if (s.counts.mcq > pairs && pairs >= 3) notes.push('أسئلة الاختيار من متعدد المطلوبة أكثر من المصطلحات المتاحة (' + pairs + ').');
+    if (s.counts.tf > 0 && pairs < 2) notes.push('صح أو خطأ يحتاج مصطلحين على الأقل، والمتاح ' + pairs + '.');
+    else if (s.counts.tf > pairs && pairs >= 2) notes.push('أسئلة صح أو خطأ المطلوبة أكثر من المصطلحات المتاحة (' + pairs + ').');
+    if (s.counts.fill > fillAvailable) notes.push('أسئلة ملء الفراغ المطلوبة أكثر من المتاح (' + fillAvailable + ').');
+    if (s.counts.essay > essayResult.essays.length) notes.push('الأسئلة المقالية المتاحة ' + essayResult.essays.length + ' من ' + s.counts.essay + ' مطلوبة.');
+    if (essayResult.skipped.length) notes.push(essayResult.skipped.slice(0, 3).join(' | '));
+
+    if (Math.abs(diff) <= 0.001) {
+      summary.className = 'mtq-summary mtq-oksum';
+      summary.textContent = 'مجموع درجات الأقسام ' + formatMark(configTotal) + ' يساوي الدرجة الكلية ' + formatMark(s.total) + ' ✓' +
+        (notes.length ? ' تنبيهات البيانات: ' + notes.join(' ') : '');
+    } else {
+      summary.className = 'mtq-summary mtq-badsum';
+      summary.textContent = 'تنبيه: مجموع درجات الأقسام ' + formatMark(configTotal) + ' لا يساوي الدرجة الكلية ' + formatMark(s.total) +
+        ' (الفرق ' + formatMark(Math.abs(diff)) + (diff > 0 ? ' زيادة' : ' نقص') + '). عدّل عدد الأسئلة أو درجاتها.' +
+        (notes.length ? ' ' + notes.join(' ') : '');
+    }
+    return { settings: s, essays: essayResult.essays, skipped: essayResult.skipped, configTotal: configTotal, notes: notes };
+  }
+
+  // ----- flashcards -----
+  function buildFlash() {
+    var F = S.flash;
+    F.deck = pairsOf(S.items);
+    F.order = F.deck.map(function (_, i) { return i; });
+    var prog = loadProgress();
+    F.status = F.deck.map(function (it) { return prog[norm(it.left)] || ''; });
+    F.idx = 0;
+    F.flipped = false;
+  }
+
+  function visibleCards() {
+    var F = S.flash;
+    return F.order.filter(function (di) { return F.filter === 'all' || F.status[di] !== 'known'; });
+  }
+
+  function renderFlash() {
+    var F = S.flash, box = $('mtq-card'), counter = $('mtq-counter');
+    var known = 0, review = 0;
+    F.status.forEach(function (s) { if (s === 'known') known++; else if (s === 'review') review++; });
+    $('mtq-stats').textContent = F.deck.length
+      ? 'عرفتها: ' + known + '   |   تحتاج مراجعة: ' + review + '   |   لم تُقيَّم بعد: ' + (F.deck.length - known - review)
+      : '';
+    counter.textContent = '';
+    box.textContent = '';
+    box.className = 'mtq-card-face';
+    if (!S.items.length) { box.textContent = 'اضغط «ابدأ وأنشئ المواد» بعد كتابة النص.'; return; }
+    if (!F.deck.length) {
+      box.textContent = 'لا توجد بطاقات بعد. البطاقات تُنشأ من السطور بالشكل «المصطلح : التعريف» أو «سؤال ؟ إجابة».';
+      return;
+    }
+    var v = visibleCards();
+    if (!v.length) {
+      box.textContent = 'ممتاز! عرفت كل البطاقات. اضغط «ابدأ المراجعة من جديد» لتبدأ مرة أخرى.';
+      return;
+    }
+    if (F.idx >= v.length) F.idx = 0;
+    if (F.idx < 0) F.idx = v.length - 1;
+    var di = v[F.idx], it = F.deck[di];
+    counter.textContent = 'البطاقة ' + (F.idx + 1) + ' من ' + v.length;
+    if (F.status[di] === 'known') box.classList.add('mtq-k');
+    if (F.status[di] === 'review') box.classList.add('mtq-r');
+    var label = F.flipped ? (it.type === 'qa' ? 'الإجابة' : 'التعريف') : (it.type === 'qa' ? 'السؤال' : 'المصطلح');
+    box.appendChild(el('div', 'mtq-card-label', label));
+    var txt = el('div', 'mtq-card-text', F.flipped ? it.right : it.left);
+    txt.setAttribute('dir', 'auto');
+    box.appendChild(txt);
+  }
+
+  function flipCard() { S.flash.flipped = !S.flash.flipped; renderFlash(); }
+
+  function moveCard(d) {
+    var v = visibleCards();
+    if (!v.length) return;
+    S.flash.idx = (S.flash.idx + d + v.length) % v.length;
+    S.flash.flipped = false;
+    renderFlash();
+  }
+
+  function markCard(st) {
+    var F = S.flash, v = visibleCards();
+    if (!v.length) return;
+    F.status[v[F.idx]] = st;
+    saveProgress();
+    var removed = (st === 'known' && F.filter === 'review');
+    if (!removed) F.idx = (F.idx + 1) % v.length;
+    F.flipped = false;
+    renderFlash();
+  }
+
+  // ----- quiz -----
+  function fillQuizSelect(P) {
+    var sel = $('mtq-quiz-n'), prev = sel.value;
+    sel.textContent = '';
+    [5, 10, 15, 20].forEach(function (v) {
+      if (v < P) {
+        var o = el('option', '', v + ' سؤال');
+        o.value = String(v);
+        sel.appendChild(o);
+      }
+    });
+    var all = el('option', '', 'كل المصطلحات (' + P + ')');
+    all.value = '0';
+    sel.appendChild(all);
+    var hasPrev = Array.prototype.some.call(sel.options, function (o) { return o.value === prev; });
+    sel.value = hasPrev ? prev : (P > 10 ? '10' : '0');
+  }
+
+  function renderQuiz() {
+    var body = $('mtq-quiz-body');
+    body.textContent = '';
+    $('mtq-quiz-score').textContent = '';
+    S.quiz = null;
+    if (!S.items.length) { body.appendChild(el('div', 'mtq-msg mtq-msg-info', 'اضغط «ابدأ وأنشئ المواد» أولًا.')); return; }
+    var P = pairsOf(S.items).length;
+    fillQuizSelect(P);
+    if (P < 3) {
+      body.appendChild(el('div', 'mtq-msg mtq-msg-warn', 'هذا الاختبار يحتاج 3 مصطلحات على الأقل بالشكل «المصطلح : التعريف». أضف مصطلحات أخرى ثم اضغط «ابدأ».'));
+      return;
+    }
+    var n = parseInt($('mtq-quiz-n').value, 10) || P;
+    S.quiz = buildMCQ(S.items, Math.min(n, P), Math.random, 1);
+    S.uid++;
+    var group = 'mtq-mcq-' + S.uid;
+    S.quiz.forEach(function (q, qi) {
+      var box = el('div', 'mtq-q');
+      box.appendChild(el('div', 'mtq-q-title', (qi + 1) + ') ' + q.q));
+      q.opts.forEach(function (o, oi) {
+        var lab = el('label', 'mtq-opt');
+        var r = document.createElement('input');
+        r.type = 'radio'; r.name = group + '-' + qi; r.value = String(oi);
+        lab.appendChild(r);
+        lab.appendChild(document.createTextNode(' ' + LETTERS[oi] + ') ' + o));
+        box.appendChild(lab);
+      });
+      box.appendChild(el('div', 'mtq-fb', ''));
+      body.appendChild(box);
+    });
+  }
+
+  function checkQuiz() {
+    if (!S.quiz || !S.quiz.length) return;
+    var body = $('mtq-quiz-body'), score = 0, unanswered = 0;
+    S.quiz.forEach(function (q, qi) {
+      var box = body.children[qi];
+      var radios = box.querySelectorAll('input[type=radio]'), chosen = -1;
+      Array.prototype.forEach.call(radios, function (r, k) {
+        r.disabled = true;
+        if (r.checked) chosen = k;
+      });
+      var fb = box.querySelector('.mtq-fb');
+      fb.className = 'mtq-fb';
+      radios[q.ans].parentNode.classList.add('mtq-right');
+      if (chosen < 0) {
+        unanswered++;
+        fb.textContent = 'لم تُجب. الإجابة الصحيحة: ' + q.opts[q.ans];
+        fb.classList.add('mtq-wrong');
+      } else if (chosen === q.ans) {
+        score++;
+        fb.textContent = 'إجابة صحيحة';
+        fb.classList.add('mtq-right');
+      } else {
+        radios[chosen].parentNode.classList.add('mtq-wrong');
+        fb.textContent = 'إجابة خاطئة. الإجابة الصحيحة: ' + q.opts[q.ans];
+        fb.classList.add('mtq-wrong');
+      }
+    });
+    var total = S.quiz.length;
+    var text = 'نتيجتك: ' + score + ' من ' + total;
+    if (unanswered) text += ' (لم تُجب عن ' + unanswered + ')';
+    text += score === total ? '. ممتاز!' : (score >= total * 0.6 ? '. أحسنت، راجع الأخطاء.' : '. راجع البطاقات ثم جرّب اختبارًا جديدًا.');
+    $('mtq-quiz-score').textContent = '';
+    $('mtq-quiz-score').appendChild(el('div', 'mtq-score', text));
+  }
+
+  // ----- true/false and fill -----
+  function renderPractice() {
+    var tfBox = $('mtq-tf-body'), fillBox = $('mtq-fill-body');
+    tfBox.textContent = ''; fillBox.textContent = '';
+    $('mtq-practice-score').textContent = '';
+    S.tf = null; S.fill = null;
+    if (!S.items.length) {
+      tfBox.appendChild(el('div', 'mtq-msg mtq-msg-info', 'اضغط «ابدأ وأنشئ المواد» أولًا.'));
+      return;
+    }
+    var P = pairsOf(S.items).length;
+    if (P < 2) {
+      tfBox.appendChild(el('div', 'mtq-msg mtq-msg-warn', 'أسئلة صح وخطأ تحتاج مصطلحين على الأقل بالشكل «المصطلح : التعريف».'));
+    } else {
+      S.tf = buildTF(S.items, 10, Math.random, 1);
+      S.tf.forEach(function (s, i) {
+        var box = el('div', 'mtq-q');
+        box.appendChild(el('div', 'mtq-q-title', (i + 1) + ') ' + s.stmt));
+        S.uid++;
+        var group = 'mtq-tf-' + S.uid;
+        [['صح', 1], ['خطأ', 0]].forEach(function (pair) {
+          var lab = el('label', 'mtq-opt');
+          var r = document.createElement('input');
+          r.type = 'radio'; r.name = group; r.value = String(pair[1]);
+          lab.appendChild(r);
+          lab.appendChild(document.createTextNode(' ' + pair[0]));
+          box.appendChild(lab);
+        });
+        box.appendChild(el('div', 'mtq-fb', ''));
+        tfBox.appendChild(box);
+      });
+    }
+    S.fill = buildFill(S.items, 10, Math.random, 1);
+    if (!S.fill.length) {
+      fillBox.appendChild(el('div', 'mtq-msg mtq-msg-info', 'لا توجد جمل كافية لملء الفراغ. أضف مصطلحات أو جملًا عادية.'));
+    } else {
+      S.fill.forEach(function (f, i) {
+        var box = el('div', 'mtq-q');
+        box.appendChild(el('div', 'mtq-q-title', (i + 1) + ') ' + (f.lead || '')));
+        box.appendChild(el('div', '', f.text));
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.className = 'mtq-ans'; inp.placeholder = 'اكتب الإجابة هنا';
+        inp.setAttribute('aria-label', 'إجابة السؤال ' + (i + 1));
+        var row = el('div', 'mtq-row');
+        row.appendChild(inp);
+        box.appendChild(row);
+        box.appendChild(el('div', 'mtq-fb', ''));
+        fillBox.appendChild(box);
+      });
+    }
+  }
+
+  function checkPractice() {
+    var tfOk = 0, tfTotal = 0, flOk = 0, flTotal = 0;
+    var tfBox = $('mtq-tf-body'), fillBox = $('mtq-fill-body');
+    (S.tf || []).forEach(function (s, i) {
+      var box = tfBox.children[i];
+      if (!box) return;
+      tfTotal++;
+      var val = null;
+      Array.prototype.forEach.call(box.querySelectorAll('input[type=radio]'), function (r) {
+        r.disabled = true;
+        if (r.checked) val = Number(r.value);
+      });
+      var fb = box.querySelector('.mtq-fb');
+      fb.className = 'mtq-fb';
+      if (val === (s.truth ? 1 : 0)) {
+        tfOk++; fb.textContent = 'إجابة صحيحة'; fb.classList.add('mtq-right');
+      } else {
+        fb.textContent = (val === null ? 'لم تُجب. ' : 'إجابة خاطئة. ') + 'الجملة ' + (s.truth ? 'صحيحة' : 'خاطئة');
+        fb.classList.add('mtq-wrong');
+      }
+    });
+    (S.fill || []).forEach(function (f, i) {
+      var box = fillBox.children[i];
+      if (!box) return;
+      flTotal++;
+      var inp = box.querySelector('input[type=text]');
+      inp.disabled = true;
+      var fb = box.querySelector('.mtq-fb');
+      fb.className = 'mtq-fb';
+      if (norm(inp.value) && norm(inp.value) === norm(f.answer)) {
+        flOk++; fb.textContent = 'إجابة صحيحة'; fb.classList.add('mtq-right');
+      } else {
+        fb.textContent = 'الإجابة الصحيحة: ' + f.answer;
+        fb.classList.add('mtq-wrong');
+      }
+    });
+    var score = $('mtq-practice-score');
+    score.textContent = '';
+    if (tfTotal || flTotal) {
+      var parts = [];
+      if (tfTotal) parts.push('صح وخطأ: ' + tfOk + ' من ' + tfTotal);
+      if (flTotal) parts.push('ملء الفراغ: ' + flOk + ' من ' + flTotal);
+      score.appendChild(el('div', 'mtq-score', parts.join('   |   ')));
+    }
+  }
+
+
+  // ----- sheets, downloads, printing -----
+  function renderBlocksInto(box, blocks) {
+    blocks.forEach(function (b) {
+      if (b.k === 'pb') { box.appendChild(el('div', 'mtq-pagebreak')); return; }
+      if (b.k === 'table') {
+        var table = el('table', b.border === false ? 'mtq-noborder' : '');
+        b.rows.forEach(function (row) {
+          var tr = el('tr');
+          row.forEach(function (cell) {
+            var td = el('td');
+            String(cell || '').split('\n').forEach(function (line, i) {
+              if (i) td.appendChild(document.createElement('br'));
+              td.appendChild(document.createTextNode(line));
+            });
+            tr.appendChild(td);
+          });
+          table.appendChild(tr);
+        });
+        box.appendChild(table);
+        return;
+      }
+      if (b.k === 'opts') {
+        var opts = el('div', 'mtq-s-opts');
+        b.opts.forEach(function (o) {
+          var node = el('div', '', o);
+          node.setAttribute('dir', 'auto');
+          opts.appendChild(node);
+        });
+        box.appendChild(opts);
+        return;
+      }
+      if (b.k === 'blanklines') {
+        for (var i = 0; i < b.n; i++) box.appendChild(el('div', 'mtq-blankline'));
+        return;
+      }
+      var cls = {
+        title: 'mtq-s-title', subtitle: 'mtq-s-subtitle', center: 'mtq-s-center',
+        meta: 'mtq-s-meta', sec: 'mtq-s-sec', q: 'mtq-s-q', sub: 'mtq-s-sub',
+        key: 'mtq-s-sub', keyhead: 'mtq-s-keyhead', brandfoot: 'mtq-s-brandfoot'
+      }[b.k] || '';
+      var node = el('div', cls, b.t || '');
+      if (b.k === 'sub' || b.k === 'key') node.setAttribute('dir', 'auto');
+      box.appendChild(node);
+    });
+  }
+
+  function renderRegularSheet() {
+    var box = $('mtq-sheet');
+    box.textContent = '';
+    if (!S.exam) {
+      box.appendChild(el('div', 'mtq-msg mtq-msg-info', 'اضغط «ابدأ وأنشئ المواد» أولًا لإنشاء ورقة الامتحان.'));
+      return;
+    }
+    S.exam.title = clean($('mtq-ex-title').value) || 'اختبار';
+    renderBlocksInto(box, examBlocks(S.exam, { includeKey: $('mtq-ex-keyplace').value === 'last' }));
+    S.exam.warnings.forEach(function (w) { box.appendChild(el('div', 'mtq-s-sub', 'ملحوظة: ' + w)); });
+  }
+
+  function renderExam() {
+    S.exam = S.items.length ? buildRegularExam(S.items, $('mtq-ex-title').value, Math.random) : null;
+    renderRegularSheet();
+  }
+
+  function selectedMonthlyModel() {
+    return S.monthlyModels[S.monthlySelected] || null;
+  }
+
+  function renderMonthlySheet(allModels) {
+    var box = $('mtq-m-sheet');
+    box.textContent = '';
+    if (!S.monthlyModels.length) {
+      box.appendChild(el('div', 'mtq-msg mtq-msg-info', 'اضغط «إنشاء الاختبار الشهري والنماذج» لمعاينة الورقة هنا.'));
+      return;
+    }
+    var includeKey = $('mtq-m-keyplace').value === 'last';
+    var models = allModels ? S.monthlyModels : [selectedMonthlyModel()];
+    models.forEach(function (model, i) {
+      if (i) box.appendChild(el('div', 'mtq-pagebreak'));
+      renderBlocksInto(box, examBlocks(model, { includeKey: includeKey }));
+    });
+  }
+
+  function renderMonthlyWarnings() {
+    var box = $('mtq-m-warnings');
+    box.textContent = '';
+    S.monthlyWarnings.forEach(function (w) {
+      box.appendChild(el('div', 'mtq-msg mtq-msg-warn', w));
+    });
+  }
+
+  function renderModelButtons() {
+    var box = $('mtq-m-model-btns');
+    box.textContent = '';
+    if (!S.monthlyModels.length) return;
+    box.appendChild(el('strong', '', 'النموذج المعروض:'));
+    S.monthlyModels.forEach(function (model, i) {
+      var b = el('button', i === S.monthlySelected ? 'mtq-model-on' : '', 'نموذج (' + model.modelLabel + ')');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', i === S.monthlySelected ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        S.monthlySelected = i;
+        renderModelButtons();
+        renderMonthlySheet(false);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function download(filename, data, mime) {
+    var blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1200);
+  }
+
+  function safeFilename(name, fallback) {
+    var cleaned = clean(name).replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, '-');
+    return cleaned || fallback;
+  }
+
+  function modelBaseName(model) {
+    if (model.kind === 'monthly') {
+      var s = model.settings;
+      return safeFilename(['اختبار', s.month ? 'شهر-' + s.month : 'شهري', s.subject, s.grade,
+        model.modelLabel ? 'نموذج-' + model.modelLabel : ''].filter(Boolean).join('-'), 'اختبار-شهري');
+    }
+    return safeFilename(model.title || 'اختبار', 'اختبار');
+  }
+
+  function exportModelDocx(model, keyPlace) {
+    if (!model) return;
+    var base = modelBaseName(model);
+    if (keyPlace === 'separate') {
+      download(base + '.docx',
+        new Blob([makeDocxBytes(examBlocks(model, { includeKey: false }))],
+          { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+      setTimeout(function () {
+        download(base + '-نموذج-الإجابة.docx',
+          new Blob([makeDocxBytes(examBlocks(model, { keyOnly: true }))],
+            { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+      }, 450);
+    } else {
+      download(base + '.docx',
+        new Blob([makeDocxBytes(examBlocks(model, { includeKey: keyPlace === 'last' }))],
+          { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+    }
+  }
+
+  function exportModelTxt(model, keyPlace) {
+    if (!model) return;
+    var base = modelBaseName(model);
+    if (keyPlace === 'separate') {
+      download(base + '.txt', '\uFEFF' + blocksToText(examBlocks(model, { includeKey: false })), 'text/plain;charset=utf-8');
+      setTimeout(function () {
+        download(base + '-نموذج-الإجابة.txt', '\uFEFF' + blocksToText(examBlocks(model, { keyOnly: true })), 'text/plain;charset=utf-8');
+      }, 450);
+    } else {
+      download(base + '.txt', '\uFEFF' + blocksToText(examBlocks(model, { includeKey: keyPlace === 'last' })), 'text/plain;charset=utf-8');
+    }
+  }
+
+  function printSheet(box, after) {
+    var old = $('mtq-print-overlay');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var overlay = el('div', 'mtq-print-overlay');
+    overlay.id = 'mtq-print-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-label', 'معاينة الطباعة');
+    var toolbar = el('div', 'mtq-print-toolbar');
+    toolbar.appendChild(el('span', '', 'معاينة الطباعة: استخدم أمر الطباعة في المتصفح (Ctrl+P على الكمبيوتر، أو المشاركة ثم طباعة على الهاتف). ستُطبع الورقة المعروضة فقط.'));
+    var close = el('button', 'mtq-main', 'إغلاق المعاينة');
+    close.type = 'button';
+    toolbar.appendChild(close);
+    overlay.appendChild(toolbar);
+    var clone = box.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.classList.add('mtq-print-target');
+    overlay.appendChild(clone);
+    $('mtq-wrap').appendChild(overlay);
+    document.body.classList.add('mtq-print-now');
+    var done = function () {
+      document.body.classList.remove('mtq-print-now');
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      if (after) after();
+    };
+    close.addEventListener('click', done);
+    overlay.scrollTop = 0;
+    close.focus();
+  }
+
+  // ----- build from text -----
+  function buildAll(text, switchToCards) {
+    var res = parseInput(text);
+    if (res.error) {
+      setMsgs([{ type: 'err', text: res.error }].concat(skippedMsgs(res.skipped)));
+      return false;
+    }
+    S.items = res.items;
+    var P = pairsOf(S.items).length;
+    var sentences = S.items.length - P;
+    var msgs = [{ type: 'ok', text: 'تم التحليل: ' + P + ' مصطلح أو سؤال' + (sentences ? ' و' + sentences + ' جملة عادية' : '') + '.' }];
+    if (res.duplicates) msgs.push({ type: 'info', text: 'تم تجاهل ' + res.duplicates + ' مصطلح مكرر.' });
+    msgs = msgs.concat(skippedMsgs(res.skipped));
+    if (P < 3) msgs.push({ type: 'warn', text: 'تنبيه نقص بيانات: الاختبار متعدد الخيارات يحتاج 3 مصطلحات على الأقل، والمتاح ' + P + '. الصح والخطأ يحتاج مصطلحين.' });
+    setMsgs(msgs);
+    buildFlash();
+    renderFlash();
+    renderQuiz();
+    renderPractice();
+    renderExam();
+    updateMonthlySummary();
+    saveState();
+    if (switchToCards !== false) activeTab('cards');
+    return true;
+  }
+
+  function ensureBuilt() {
+    if (clean($('mtq-input').value)) return buildAll($('mtq-input').value, false);
+    setMsgs([{ type: 'warn', text: 'أدخل المصطلحات أو الأسئلة أولًا، أو استوردها من ملف.' }]);
+    return false;
+  }
+
+  function clearAll() {
+    S.items = [];
+    S.monthlyModels = [];
+    S.monthlyWarnings = [];
+    $('mtq-input').value = '';
+    setMsgs([]);
+    buildFlash();
+    renderFlash();
+    renderQuiz();
+    renderPractice();
+    renderExam();
+    renderModelButtons();
+    renderMonthlySheet(false);
+    renderMonthlyWarnings();
+    updateMonthlySummary();
+    saveState();
+  }
+
+  function generateMonthly() {
+    if (!ensureBuilt()) return false;
+    var summary = updateMonthlySummary();
+    var result = buildMonthlyModels(S.items, summary.essays, summary.settings, Math.random);
+    S.monthlyModels = result.models;
+    S.monthlySelected = 0;
+    S.monthlyWarnings = result.warnings.concat(skippedMsgs(summary.skipped).map(function (m) { return m.text; }));
+    renderModelButtons();
+    renderMonthlySheet(false);
+    renderMonthlyWarnings();
+    saveState();
+    var model = selectedMonthlyModel();
+    if (model && model.sections.length) {
+      setMsgs([{
+        type: S.monthlyWarnings.length ? 'warn' : 'ok',
+        text: 'تم إنشاء ' + S.monthlyModels.length + ' نموذج للاختبار الشهري. الدرجة الفعلية لكل نموذج ' +
+          formatMark(model.total) + '، والدرجة الكلية المطلوبة ' + formatMark(summary.settings.total) + '.' +
+          (S.monthlyWarnings.length ? ' راجع التنبيهات أسفل إعدادات الاختبار.' : '')
+      }]);
+      return true;
+    }
+    setMsgs([{ type: 'err', text: 'تعذر إنشاء الاختبار الشهري. راجع التنبيهات وعدد الأسئلة والبيانات المتاحة.' }]);
+    return false;
+  }
+
+  function ensureMonthly() {
+    if (S.monthlyModels.length && selectedMonthlyModel() && selectedMonthlyModel().sections.length) return true;
+    return generateMonthly();
+  }
+
+  // ----- import UI -----
+  function renderImportPreview() {
+    var box = $('mtq-import-preview');
+    box.textContent = '';
+    if (!S.importPreview) return;
+    var preview = S.importPreview;
+    var skip = $('mtq-import-skip').checked;
+    var usable = Math.max(0, preview.rows.length - (skip ? 1 : 0));
+    box.appendChild(el('div', 'mtq-msg mtq-msg-info',
+      'معاينة ' + preview.source + ': وجدنا ' + preview.rows.length + ' صفًا، وسيتم اعتماد ' + usable +
+      ' صفًا في ' + ($('mtq-import-target').value === 'essay' ? 'الأسئلة المقالية' : 'المصطلحات والأسئلة') +
+      ' بطريقة ' + ($('mtq-import-mode').value === 'replace' ? 'الاستبدال' : 'الإضافة') + '.'));
+    var table = el('table', 'mtq-table');
+    var head = el('tr');
+    ['العمود الأول', 'العمود الثاني', 'العمود الثالث'].forEach(function (h) { head.appendChild(el('th', '', h)); });
+    table.appendChild(head);
+    preview.rows.slice(0, 12).forEach(function (row, i) {
+      var tr = el('tr');
+      for (var c = 0; c < 3; c++) {
+        tr.appendChild(el('td', '', (skip && i === 0 ? '(عناوين ـ سيُتجاهل) ' : '') + (row[c] || '')));
+      }
+      table.appendChild(tr);
+    });
+    box.appendChild(table);
+    if (preview.rows.length > 12) {
+      box.appendChild(el('div', 'mtq-hint', 'تُعرض أول 12 صفًا فقط في المعاينة، وسيُعتمد العدد الكامل عند الضغط على زر الاعتماد.'));
+    }
+    var row = el('div', 'mtq-row');
+    var approve = el('button', 'mtq-main', 'اعتماد الاستيراد');
+    approve.type = 'button';
+    approve.addEventListener('click', approveImport);
+    var cancel = el('button', '', 'إلغاء');
+    cancel.type = 'button';
+    cancel.addEventListener('click', function () {
+      S.importPreview = null;
+      renderImportPreview();
+    });
+    row.appendChild(approve);
+    row.appendChild(cancel);
+    box.appendChild(row);
+  }
+
+  function setImportPreview(rows, source) {
+    rows = (rows || []).filter(function (r) { return r && r.some(function (c) { return clean(c); }); }).slice(0, 500);
+    if (!rows.length) {
+      setMsgs([{ type: 'err', text: 'لم نجد صفوفًا صالحة للاستيراد. تأكد أن العمود الأول للمصطلح أو السؤال والثاني للتعريف أو الإجابة.' }]);
+      return;
+    }
+    S.importPreview = { rows: rows, source: source };
+    renderImportPreview();
+    setMsgs([{ type: 'info', text: 'ظهرت معاينة الاستيراد أسفل خانة الاستيراد. راجعها ثم اضغط «اعتماد الاستيراد».' }]);
+  }
+
+  function approveImport() {
+    if (!S.importPreview) return;
+    var target = $('mtq-import-target').value;
+    var mode = $('mtq-import-mode').value;
+    var text = rowsToText(S.importPreview.rows, target, $('mtq-import-skip').checked);
+    if (!clean(text)) {
+      setMsgs([{ type: 'err', text: 'لا توجد بيانات قابلة للاعتماد بعد تجاهل صف العناوين.' }]);
+      return;
+    }
+    var field = target === 'essay' ? $('mtq-essay') : $('mtq-input');
+    field.value = mode === 'replace' || !clean(field.value) ? text : clean(field.value) + '\n' + text;
+    var count = text.split('\n').filter(Boolean).length;
+    S.importPreview = null;
+    renderImportPreview();
+    if (target === 'terms') {
+      buildAll(field.value, false);
+      setMsgs([{ type: 'ok', text: 'تم اعتماد استيراد ' + count + ' سطرًا في المصطلحات والأسئلة، وتم إنشاء المواد.' }]);
+    } else {
+      updateMonthlySummary();
+      saveState();
+      setMsgs([{ type: 'ok', text: 'تم اعتماد استيراد ' + count + ' سؤالًا مقاليًا. راجع الدرجات في تبويب الاختبار الشهري.' }]);
+      activeTab('monthly');
+    }
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      setMsgs([{ type: 'err', text: 'حجم الملف أكبر من 10 ميجابايت. قسّم البيانات إلى ملفات أصغر.' }]);
+      return;
+    }
+    file.arrayBuffer().then(function (buffer) {
+      return parseImportData(file.name, buffer);
+    }).then(function (rows) {
+      setImportPreview(rows, 'ملف ' + file.name);
+    }).catch(function (err) {
+      setMsgs([{ type: 'err', text: 'تعذرت قراءة الملف: ' + (err && err.message ? err.message : err) }]);
+    });
+  }
+
+  // ----- banks UI -----
+  function loadBanks() {
+    try {
+      var raw = storeGet(KEY_BANKS);
+      S.banks = raw ? parseBanksJson(raw) : [];
+    } catch (e) { S.banks = []; }
+    renderBanks();
+  }
+
+  function persistBanks() {
+    storeSet(KEY_BANKS, serializeBanks(S.banks));
+    renderBanks();
+  }
+
+  function defaultBankName() {
+    var s = gatherSettings();
+    return [s.subject, s.grade, s.month ? 'شهر ' + s.month : ''].filter(Boolean).join(' ـ ') || 'بنك أسئلة';
+  }
+
+  function saveBank() {
+    var name = clean($('mtq-bank-name').value) || defaultBankName();
+    var now = new Date().toISOString();
+    var existing = S.banks.filter(function (b) { return norm(b.name) === norm(name); })[0];
+    var bank = {
+      id: existing ? existing.id : ('bank-' + Date.now()),
+      name: name,
+      createdAt: existing ? existing.createdAt : now,
+      updatedAt: now,
+      text: $('mtq-input').value,
+      essay: $('mtq-essay').value,
+      settings: gatherSettings()
+    };
+    if (existing) S.banks[S.banks.indexOf(existing)] = bank;
+    else S.banks.unshift(bank);
+    $('mtq-bank-name').value = name;
+    persistBanks();
+    setMsgs([{ type: 'ok', text: existing ? 'تم تحديث بنك الأسئلة «' + name + '» على هذا الجهاز.' : 'تم حفظ بنك الأسئلة «' + name + '» على هذا الجهاز.' }]);
+  }
+
+  function loadBank(bank) {
+    $('mtq-input').value = bank.text || '';
+    $('mtq-essay').value = bank.essay || '';
+    $('mtq-bank-name').value = bank.name || '';
+    setSettings(bank.settings || {});
+    S.monthlyModels = [];
+    renderModelButtons();
+    renderMonthlySheet(false);
+    if (clean(bank.text)) buildAll(bank.text, false);
+    else {
+      S.items = [];
+      buildFlash(); renderFlash(); renderQuiz(); renderPractice(); renderExam(); updateMonthlySummary();
+    }
+    saveState();
+    setMsgs([{ type: 'ok', text: 'تمت استعادة بنك الأسئلة «' + bank.name + '».' }]);
+    activeTab('monthly');
+  }
+
+  function renderBanks() {
+    var box = $('mtq-bank-list');
+    if (!box) return;
+    box.textContent = '';
+    if (!S.banks.length) {
+      box.appendChild(el('div', 'mtq-msg mtq-msg-info', 'لا توجد بنوك محفوظة بعد. أدخل الأسئلة ثم اضغط «حفظ البنك الحالي».'));
+      return;
+    }
+    S.banks.forEach(function (bank) {
+      var row = el('div', 'mtq-bank');
+      var name = el('div', 'mtq-bank-name');
+      name.appendChild(document.createTextNode(bank.name));
+      var meta = el('div', 'mtq-bank-meta',
+        (bank.text ? bank.text.split('\n').filter(function (l) { return clean(l); }).length : 0) + ' سطر مصطلحات/أسئلة' +
+        (bank.updatedAt ? ' ـ آخر تحديث ' + bank.updatedAt.slice(0, 10) : ''));
+      name.appendChild(meta);
+      row.appendChild(name);
+      var load = el('button', 'mtq-main', 'استعادة');
+      load.type = 'button';
+      load.addEventListener('click', function () { loadBank(bank); });
+      var exp = el('button', '', 'تصدير JSON');
+      exp.type = 'button';
+      exp.addEventListener('click', function () {
+        download(safeFilename(bank.name, 'بنك-أسئلة') + '.json', serializeBanks([bank]), 'application/json;charset=utf-8');
+      });
+      var del = el('button', '', 'حذف');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        S.banks = S.banks.filter(function (b) { return b.id !== bank.id; });
+        persistBanks();
+        setMsgs([{ type: 'ok', text: 'تم حذف بنك الأسئلة «' + bank.name + '» من هذا الجهاز.' }]);
+      });
+      row.appendChild(load);
+      row.appendChild(exp);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  function importBanksFile(file) {
+    if (!file) return;
+    file.text().then(function (text) {
+      var imported = parseBanksJson(text);
+      if (!imported.length) throw new Error('لا توجد بنوك صالحة في الملف.');
+      imported.forEach(function (bank) {
+        var existing = S.banks.filter(function (b) { return norm(b.name) === norm(bank.name); })[0];
+        if (existing) {
+          bank.id = existing.id;
+          S.banks[S.banks.indexOf(existing)] = bank;
+        } else S.banks.unshift(bank);
+      });
+      persistBanks();
+      setMsgs([{ type: 'ok', text: 'تم استيراد ' + imported.length + ' بنك أسئلة وحفظه على هذا الجهاز.' }]);
+    }).catch(function (err) {
+      setMsgs([{ type: 'err', text: 'تعذر استيراد بنوك الأسئلة: ' + (err && err.message ? err.message : err) }]);
+    });
+  }
+
+
+  function init() {
+    on('mtq-build', 'click', function () { buildAll($('mtq-input').value, true); });
+    on('mtq-example', 'click', function () {
+      $('mtq-input').value = EXAMPLE;
+      if (!clean($('mtq-essay').value)) $('mtq-essay').value = EXAMPLE_ESSAY;
+      if (!clean($('mtq-m-subject').value)) $('mtq-m-subject').value = 'تكنولوجيا التعليم';
+      if (!clean($('mtq-m-grade').value)) $('mtq-m-grade').value = 'الصف الأول الإعدادي';
+      if (!clean($('mtq-m-month').value)) $('mtq-m-month').value = 'ديسمبر';
+      buildAll(EXAMPLE, true);
+      updateMonthlySummary();
+    });
+    on('mtq-clear', 'click', clearAll);
+    on('mtq-theme', 'click', function () {
+      S.theme = isDark() ? 'light' : 'dark';
+      applyTheme();
+    });
+    $('mtq-save').addEventListener('change', function () {
+      S.saveOn = this.checked;
+      if (S.saveOn) {
+        saveState();
+        setMsgs([{ type: 'ok', text: 'سيُحفظ النص والإعدادات والتقدم على هذا الجهاز فقط.' }]);
+      } else {
+        setMsgs([{ type: 'info', text: 'لن يُحفظ شيء جديد بعد الآن. المحفوظ سابقًا ما زال على الجهاز، اضغط «امسح ما هو محفوظ» لحذفه.' }]);
+      }
+    });
+    on('mtq-forget', 'click', function () {
+      storeDel(KEY_TEXT);
+      storeDel(KEY_PROG);
+      storeDel(KEY_STATE);
+      $('mtq-save').checked = false;
+      S.saveOn = false;
+      setMsgs([{ type: 'ok', text: 'تم حذف النص والإعدادات والتقدم المحفوظ من هذا الجهاز. بنوك الأسئلة المحفوظة لم تُحذف.' }]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#mtq-wrap [data-tab]'), function (b) {
+      b.addEventListener('click', function () { activeTab(b.getAttribute('data-tab')); });
+    });
+
+    // flashcards
+    on('mtq-prev', 'click', function () { moveCard(-1); });
+    on('mtq-next', 'click', function () { moveCard(1); });
+    on('mtq-flip', 'click', flipCard);
+    on('mtq-known', 'click', function () { markCard('known'); });
+    on('mtq-again', 'click', function () { markCard('review'); });
+    on('mtq-shuffle', 'click', function () {
+      S.flash.order = shuffle(S.flash.order, Math.random);
+      S.flash.idx = 0;
+      S.flash.flipped = false;
+      renderFlash();
+    });
+    on('mtq-reset', 'click', function () {
+      S.flash.status = S.flash.deck.map(function () { return ''; });
+      S.flash.idx = 0;
+      S.flash.flipped = false;
+      saveProgress();
+      renderFlash();
+    });
+    $('mtq-filter').addEventListener('change', function () {
+      S.flash.filter = this.value;
+      S.flash.idx = 0;
+      S.flash.flipped = false;
+      renderFlash();
+    });
+    var card = $('mtq-card');
+    card.addEventListener('click', flipCard);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); }
+      else if (e.key === 'ArrowLeft') moveCard(1);
+      else if (e.key === 'ArrowRight') moveCard(-1);
+    });
+
+    // quiz and practice
+    on('mtq-quiz-new', 'click', renderQuiz);
+    on('mtq-quiz-check', 'click', function () {
+      if (!S.quiz) { setMsgs([{ type: 'warn', text: 'أنشئ المواد أولًا، ثم أجب عن الأسئلة.' }]); return; }
+      checkQuiz();
+    });
+    $('mtq-quiz-n').addEventListener('change', renderQuiz);
+    on('mtq-practice-new', 'click', renderPractice);
+    on('mtq-practice-check', 'click', checkPractice);
+
+    // regular exam
+    on('mtq-ex-new', 'click', function () { if (ensureBuilt()) renderExam(); });
+    on('mtq-print', 'click', function () {
+      if (!S.exam && !ensureBuilt()) return;
+      renderRegularSheet();
+      printSheet($('mtq-sheet'));
+    });
+    $('mtq-ex-title').addEventListener('input', function () { renderRegularSheet(); saveState(); });
+    $('mtq-ex-keyplace').addEventListener('change', renderRegularSheet);
+    on('mtq-dl-docx', 'click', function () {
+      if (!S.exam && !ensureBuilt()) return;
+      exportModelDocx(S.exam, $('mtq-ex-keyplace').value);
+      setMsgs([{ type: 'ok', text: 'بدأ تنزيل ملف Word. افتحه في Microsoft Word أو LibreOffice للتعديل والطباعة.' }]);
+    });
+    on('mtq-dl-txt', 'click', function () {
+      if (!S.exam && !ensureBuilt()) return;
+      exportModelTxt(S.exam, $('mtq-ex-keyplace').value);
+    });
+    on('mtq-dl-csv', 'click', function () {
+      if (!pairsOf(S.items).length && !ensureBuilt()) return;
+      if (!pairsOf(S.items).length) {
+        setMsgs([{ type: 'warn', text: 'ملف CSV يُنشأ من المصطلحات بالشكل «المصطلح : التعريف». أضف مصطلحات أولًا.' }]);
+        return;
+      }
+      download('بطاقات-الحفظ.csv', toCSV(S.items), 'text/csv;charset=utf-8');
+    });
+
+    // monthly exam: live summary and persistence
+    [
+      'mtq-m-gov', 'mtq-m-admin', 'mtq-m-school', 'mtq-m-subject', 'mtq-m-grade', 'mtq-m-term',
+      'mtq-m-month', 'mtq-m-year', 'mtq-m-total', 'mtq-m-duration', 'mtq-m-teacher', 'mtq-m-models',
+      'mtq-m-mcq-count', 'mtq-m-mcq-mark', 'mtq-m-tf-count', 'mtq-m-tf-mark',
+      'mtq-m-fill-count', 'mtq-m-fill-mark', 'mtq-m-essay-count', 'mtq-m-essay-mark', 'mtq-essay'
+    ].forEach(function (id) {
+      $(id).addEventListener('input', function () { updateMonthlySummary(); saveState(); });
+      $(id).addEventListener('change', function () { updateMonthlySummary(); saveState(); });
+    });
+    on('mtq-m-generate', 'click', generateMonthly);
+    $('mtq-m-keyplace').addEventListener('change', function () { renderMonthlySheet(false); });
+    on('mtq-m-print', 'click', function () {
+      if (!ensureMonthly()) return;
+      renderMonthlySheet(false);
+      printSheet($('mtq-m-sheet'));
+    });
+    on('mtq-m-print-all', 'click', function () {
+      if (!ensureMonthly()) return;
+      renderMonthlySheet(true);
+      printSheet($('mtq-m-sheet'), function () { renderMonthlySheet(false); });
+    });
+    on('mtq-m-docx', 'click', function () {
+      if (!ensureMonthly()) return;
+      exportModelDocx(selectedMonthlyModel(), $('mtq-m-keyplace').value);
+      setMsgs([{ type: 'ok', text: 'بدأ تنزيل ملف Word للنموذج (' + selectedMonthlyModel().modelLabel + ').' }]);
+    });
+    on('mtq-m-docx-all', 'click', function () {
+      if (!ensureMonthly()) return;
+      S.monthlyModels.forEach(function (model, i) {
+        setTimeout(function () { exportModelDocx(model, $('mtq-m-keyplace').value); }, i * 900);
+      });
+      setMsgs([{ type: 'info', text: 'بدأ تنزيل ملفات Word لكل نموذج. إذا منع المتصفح التنزيلات المتعددة، اسمح بها لهذا الموقع أو نزّل كل نموذج على حدة.' }]);
+    });
+    on('mtq-m-txt', 'click', function () {
+      if (!ensureMonthly()) return;
+      exportModelTxt(selectedMonthlyModel(), $('mtq-m-keyplace').value);
+    });
+
+    // import
+    $('mtq-import-file').addEventListener('change', function () {
+      handleImportFile(this.files && this.files[0]);
+      this.value = '';
+    });
+    on('mtq-import-paste-btn', 'click', function () {
+      var rows = parseDelimited($('mtq-import-paste').value);
+      setImportPreview(rows, 'الجدول الملصق');
+    });
+    ['mtq-import-target', 'mtq-import-mode', 'mtq-import-skip'].forEach(function (id) {
+      $(id).addEventListener('change', renderImportPreview);
+    });
+
+    // banks
+    on('mtq-bank-save', 'click', saveBank);
+    on('mtq-bank-export-all', 'click', function () {
+      if (!S.banks.length) {
+        setMsgs([{ type: 'warn', text: 'لا توجد بنوك أسئلة محفوظة لتصديرها بعد.' }]);
+        return;
+      }
+      download('بنوك-الأسئلة.json', serializeBanks(S.banks), 'application/json;charset=utf-8');
+    });
+    $('mtq-bank-import').addEventListener('change', function () {
+      importBanksFile(this.files && this.files[0]);
+      this.value = '';
+    });
+
+    // restore saved state
+    var restored = false;
+    try {
+      var state = JSON.parse(storeGet(KEY_STATE) || 'null');
+      if (state && typeof state === 'object') {
+        $('mtq-input').value = state.text || '';
+        $('mtq-essay').value = state.essay || '';
+        if (state.examTitle) $('mtq-ex-title').value = state.examTitle;
+        if (state.settings) setSettings(state.settings);
+        restored = !!clean(state.text);
+      }
+    } catch (e) { /* corrupted saved state is ignored */ }
+    if (!restored) {
+      var savedText = storeGet(KEY_TEXT);
+      if (savedText) {
+        $('mtq-input').value = savedText;
+        restored = true;
+      }
+    }
+    if (restored) {
+      $('mtq-save').checked = true;
+      S.saveOn = true;
+      setMsgs([{ type: 'info', text: 'تم استرجاع النص والإعدادات المحفوظة على هذا الجهاز. اضغط «ابدأ وأنشئ المواد».' }]);
+    }
+    $('mtq-input').addEventListener('input', function () {
+      saveState();
+      updateMonthlySummary();
+    });
+
+    S.flash.deck = [];
+    renderFlash();
+    renderQuiz();
+    renderPractice();
+    renderExam();
+    renderModelButtons();
+    renderMonthlySheet(false);
+    renderMonthlyWarnings();
+    loadBanks();
+    updateMonthlySummary();
+    applyTheme();
+    activeTab('cards');
+    try {
+      var obs = new MutationObserver(applyTheme);
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'data-color-scheme'] });
+      if (document.body) obs.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'data-color-scheme'] });
+    } catch (e) { /* older browsers */ }
+    if (window.matchMedia) {
+      try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { /* older browsers */ }
+    }
+  }
+
+  init();
+  LOGIC.init = init;
+  return LOGIC;
+})();
+</script>
+<!-- ===== نهاية الأداة ===== -->
+</body>
+</html>
